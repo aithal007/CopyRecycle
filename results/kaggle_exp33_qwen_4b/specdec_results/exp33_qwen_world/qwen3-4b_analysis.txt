@@ -1,0 +1,156 @@
+Exp33 qwen (world): qwen3-4b fp16 on Tesla T4 x 1; official Goose (c5c8bb3, default GooseConfig) vs ours; greedy, 128 new tokens.
+[world] target qwen3-4b; corpus answers per language: {'English': 400, 'Russian': 400, 'Arabic': 400, 'Thai': 400, 'Japanese': 400, 'Korean': 400, 'Vietnamese': 400}; variants ['goose_off', 'goose_off_keep', 'goose', 'ours_g', 'ours_g_nc']; ours budget 64; official GooseConfig GooseConfig(node_budget=60, max_branch_depth=6, adjacency_top_k=10, min_score=0.01, spine_branch_ratio=0.5, max_chain=20, max_extended_chain=100, long_match=8, ema_alpha=0.3, ngram_lengths=(5, 4, 3), spine_ratio_tiers=(0.15, 0.3, 0.5), use_bigram=True, use_context_match=True, use_adjacency=True, use_prefill_harvest=True, use_confidence=True, topology='spine', branching_factor=3)
+
+PHASE news
+English (40 prompts, news; plain reply in English script: n/a; mean prompt 344 tokens)
+   goose_off 1.87x [1.79, 1.97]   tau 2.06   drafts 28.68   plain 0%   identical 95%
+   goose_off_keep 1.93x [1.86, 2.01]   tau 2.18   drafts 41.27   plain 0%   identical 92%
+   goose     1.98x [1.88, 2.07]   tau 2.36   drafts 57.89   plain 9%   identical 95%
+   ours_g    1.88x [1.77, 1.98]   tau 2.27   drafts 56.33   plain 8%   identical 90%
+   ours_g_nc 1.96x [1.87, 2.06]   tau 2.35   drafts 55.75   plain 11%   identical 95%
+   ratio ours_g_nc/goose_off: 1.048 [1.016, 1.076]
+   ratio ours_g_nc/goose_off_keep: 1.015 [0.977, 1.049]
+   ratio ours_g/goose_off: 1.003 [0.970, 1.034]
+   ratio goose/goose_off: 1.054 [1.022, 1.086]
+Russian (40 prompts, news; plain reply in Russian script: n/a; mean prompt 347 tokens)
+   goose_off 2.31x [2.20, 2.44]   tau 2.54   drafts 26.69   plain 0%   identical 95%
+   goose_off_keep 2.34x [2.23, 2.46]   tau 2.67   drafts 45.43   plain 0%   identical 95%
+   goose     2.57x [2.42, 2.71]   tau 3.15   drafts 61.32   plain 3%   identical 95%
+   ours_g    2.55x [2.41, 2.69]   tau 3.14   drafts 59.89   plain 2%   identical 95%
+   ours_g_nc 2.59x [2.44, 2.74]   tau 3.16   drafts 59.02   plain 4%   identical 90%
+   ratio ours_g_nc/goose_off: 1.120 [1.093, 1.147]
+   ratio ours_g_nc/goose_off_keep: 1.106 [1.078, 1.135]
+   ratio ours_g/goose_off: 1.102 [1.072, 1.134]
+   ratio goose/goose_off: 1.109 [1.081, 1.139]
+Arabic (40 prompts, news; plain reply in Arabic script: n/a; mean prompt 352 tokens)
+   goose_off 2.22x [2.10, 2.37]   tau 2.52   drafts 41.34   plain 0%   identical 90%
+   goose_off_keep 2.12x [2.01, 2.27]   tau 2.46   drafts 54.11   plain 0%   identical 92%
+   goose     2.32x [2.18, 2.49]   tau 2.80   drafts 61.77   plain 2%   identical 92%
+   ours_g    2.27x [2.14, 2.44]   tau 2.77   drafts 60.04   plain 1%   identical 78%
+   ours_g_nc 2.33x [2.21, 2.50]   tau 2.83   drafts 59.47   plain 3%   identical 95%
+   ratio ours_g_nc/goose_off: 1.051 [1.029, 1.074]
+   ratio ours_g_nc/goose_off_keep: 1.098 [1.068, 1.132]
+   ratio ours_g/goose_off: 1.021 [0.992, 1.051]
+   ratio goose/goose_off: 1.044 [1.019, 1.069]
+Thai (40 prompts, news; plain reply in Thai script: n/a; mean prompt 352 tokens)
+   goose_off 3.22x [3.05, 3.42]   tau 3.75   drafts 40.92   plain 0%   identical 95%
+   goose_off_keep 3.16x [3.00, 3.37]   tau 3.78   drafts 50.36   plain 0%   identical 98%
+   goose     3.29x [3.08, 3.55]   tau 4.11   drafts 62.76   plain 1%   identical 98%
+   ours_g    3.55x [3.36, 3.79]   tau 4.54   drafts 61.81   plain 0%   identical 98%
+   ours_g_nc 3.47x [3.28, 3.72]   tau 4.38   drafts 61.39   plain 1%   identical 95%
+   ratio ours_g_nc/goose_off: 1.079 [1.048, 1.112]
+   ratio ours_g_nc/goose_off_keep: 1.098 [1.062, 1.132]
+   ratio ours_g/goose_off: 1.103 [1.074, 1.133]
+   ratio goose/goose_off: 1.022 [0.986, 1.058]
+Japanese (40 prompts, news; plain reply in Japanese script: n/a; mean prompt 352 tokens)
+   goose_off 2.51x [2.39, 2.63]   tau 2.85   drafts 34.65   plain 0%   identical 95%
+   goose_off_keep 2.55x [2.45, 2.66]   tau 3.00   drafts 48.94   plain 0%   identical 98%
+   goose     2.77x [2.64, 2.90]   tau 3.43   drafts 62.13   plain 2%   identical 88%
+   ours_g    2.76x [2.62, 2.90]   tau 3.40   drafts 59.67   plain 1%   identical 90%
+   ours_g_nc 2.73x [2.60, 2.86]   tau 3.36   drafts 59.94   plain 3%   identical 88%
+   ratio ours_g_nc/goose_off: 1.087 [1.056, 1.119]
+   ratio ours_g_nc/goose_off_keep: 1.070 [1.037, 1.101]
+   ratio ours_g/goose_off: 1.099 [1.062, 1.136]
+   ratio goose/goose_off: 1.104 [1.071, 1.140]
+Korean (40 prompts, news; plain reply in Korean script: n/a; mean prompt 352 tokens)
+   goose_off 2.58x [2.46, 2.71]   tau 2.92   drafts 37.09   plain 0%   identical 92%
+   goose_off_keep 2.59x [2.47, 2.73]   tau 3.04   drafts 52.94   plain 0%   identical 90%
+   goose     2.77x [2.62, 2.93]   tau 3.41   drafts 62.62   plain 1%   identical 95%
+   ours_g    2.76x [2.61, 2.92]   tau 3.44   drafts 60.10   plain 0%   identical 95%
+   ours_g_nc 2.84x [2.66, 3.02]   tau 3.49   drafts 59.94   plain 2%   identical 95%
+   ratio ours_g_nc/goose_off: 1.101 [1.063, 1.136]
+   ratio ours_g_nc/goose_off_keep: 1.093 [1.051, 1.135]
+   ratio ours_g/goose_off: 1.071 [1.040, 1.097]
+   ratio goose/goose_off: 1.075 [1.051, 1.097]
+Vietnamese (40 prompts, news; plain reply in Vietnamese script: n/a; mean prompt 351 tokens)
+   goose_off 2.35x [2.25, 2.45]   tau 2.67   drafts 34.99   plain 0%   identical 92%
+   goose_off_keep 2.30x [2.21, 2.40]   tau 2.69   drafts 48.57   plain 0%   identical 88%
+   goose     2.48x [2.36, 2.61]   tau 3.06   drafts 62.64   plain 1%   identical 85%
+   ours_g    2.51x [2.40, 2.63]   tau 3.14   drafts 59.86   plain 0%   identical 90%
+   ours_g_nc 2.52x [2.40, 2.66]   tau 3.12   drafts 60.72   plain 1%   identical 90%
+   ratio ours_g_nc/goose_off: 1.073 [1.044, 1.101]
+   ratio ours_g_nc/goose_off_keep: 1.097 [1.063, 1.133]
+   ratio ours_g/goose_off: 1.069 [1.042, 1.093]
+   ratio goose/goose_off: 1.058 [1.027, 1.084]
+
+PHASE chat
+English (34 prompts, chat; plain reply in English script: n/a; mean prompt 54 tokens)
+   goose_off 1.41x [1.31, 1.51]   tau 1.44   drafts 13.23   plain 0%   identical 97%
+   goose_off_keep 1.70x [1.59, 1.81]   tau 1.80   drafts 41.23   plain 0%   identical 97%
+   goose     1.78x [1.66, 1.92]   tau 2.00   drafts 55.49   plain 12%   identical 94%
+   ours_g    1.77x [1.63, 1.96]   tau 2.01   drafts 51.08   plain 11%   identical 94%
+   ours_g_nc 1.64x [1.52, 1.77]   tau 1.85   drafts 50.46   plain 15%   identical 97%
+   ratio ours_g_nc/goose_off: 1.166 [1.118, 1.223]
+   ratio ours_g_nc/goose_off_keep: 0.963 [0.920, 1.020]
+   ratio ours_g/goose_off: 1.259 [1.180, 1.383]
+   ratio goose/goose_off: 1.268 [1.217, 1.325]
+Russian (33 prompts, chat; plain reply in Russian script: n/a; mean prompt 84 tokens)
+   goose_off 1.41x [1.30, 1.55]   tau 1.44   drafts 11.48   plain 0%   identical 94%
+   goose_off_keep 1.66x [1.55, 1.80]   tau 1.79   drafts 52.30   plain 0%   identical 100%
+   goose     1.84x [1.70, 2.01]   tau 2.09   drafts 62.28   plain 1%   identical 100%
+   ours_g    2.71x [2.15, 3.55]   tau 3.14   drafts 58.16   plain 1%   identical 100%
+   ours_g_nc 1.76x [1.61, 1.93]   tau 2.00   drafts 54.69   plain 2%   identical 94%
+   ratio ours_g_nc/goose_off: 1.249 [1.184, 1.314]
+   ratio ours_g_nc/goose_off_keep: 1.057 [1.006, 1.107]
+   ratio ours_g/goose_off: 1.931 [1.545, 2.562]
+   ratio goose/goose_off: 1.309 [1.237, 1.373]
+Arabic (37 prompts, chat; plain reply in Arabic script: n/a; mean prompt 64 tokens)
+   goose_off 1.70x [1.53, 1.90]   tau 1.78   drafts 24.73   plain 0%   identical 97%
+   goose_off_keep 1.81x [1.66, 1.99]   tau 1.94   drafts 56.13   plain 0%   identical 89%
+   goose     1.93x [1.74, 2.16]   tau 2.22   drafts 61.68   plain 2%   identical 92%
+   ours_g    2.26x [1.89, 2.78]   tau 2.64   drafts 56.64   plain 2%   identical 97%
+   ours_g_nc 1.83x [1.65, 2.04]   tau 2.09   drafts 54.45   plain 3%   identical 92%
+   ratio ours_g_nc/goose_off: 1.073 [1.022, 1.137]
+   ratio ours_g_nc/goose_off_keep: 1.008 [0.967, 1.058]
+   ratio ours_g/goose_off: 1.325 [1.181, 1.581]
+   ratio goose/goose_off: 1.136 [1.081, 1.200]
+Thai (38 prompts, chat; plain reply in Thai script: n/a; mean prompt 87 tokens)
+   goose_off 1.89x [1.73, 2.07]   tau 2.00   drafts 29.49   plain 0%   identical 89%
+   goose_off_keep 2.23x [2.10, 2.40]   tau 2.43   drafts 54.19   plain 0%   identical 92%
+   goose     2.15x [2.00, 2.33]   tau 2.44   drafts 62.87   plain 1%   identical 89%
+   ours_g    3.39x [2.80, 4.41]   tau 4.12   drafts 59.66   plain 1%   identical 89%
+   ours_g_nc 2.30x [2.12, 2.52]   tau 2.63   drafts 57.18   plain 1%   identical 92%
+   ratio ours_g_nc/goose_off: 1.216 [1.131, 1.326]
+   ratio ours_g_nc/goose_off_keep: 1.028 [0.973, 1.101]
+   ratio ours_g/goose_off: 1.793 [1.488, 2.338]
+   ratio goose/goose_off: 1.136 [1.076, 1.207]
+Japanese (32 prompts, chat; plain reply in Japanese script: n/a; mean prompt 105 tokens)
+   goose_off 1.73x [1.65, 1.83]   tau 1.83   drafts 23.95   plain 2%   identical 100%
+   goose_off_keep 1.92x [1.82, 2.02]   tau 2.09   drafts 51.48   plain 0%   identical 97%
+   goose     2.06x [1.94, 2.21]   tau 2.39   drafts 61.93   plain 2%   identical 97%
+   ours_g    2.24x [2.10, 2.38]   tau 2.60   drafts 56.69   plain 2%   identical 97%
+   ours_g_nc 2.08x [1.95, 2.23]   tau 2.38   drafts 57.87   plain 3%   identical 100%
+   ratio ours_g_nc/goose_off: 1.198 [1.147, 1.255]
+   ratio ours_g_nc/goose_off_keep: 1.085 [1.054, 1.128]
+   ratio ours_g/goose_off: 1.293 [1.228, 1.356]
+   ratio goose/goose_off: 1.187 [1.135, 1.249]
+Korean (39 prompts, chat; plain reply in Korean script: n/a; mean prompt 91 tokens)
+   goose_off 1.73x [1.56, 1.91]   tau 1.81   drafts 20.14   plain 0%   identical 95%
+   goose_off_keep 2.04x [1.88, 2.23]   tau 2.23   drafts 55.81   plain 0%   identical 92%
+   goose     2.25x [2.06, 2.49]   tau 2.61   drafts 62.64   plain 1%   identical 92%
+   ours_g    3.36x [2.78, 4.20]   tau 4.09   drafts 57.65   plain 0%   identical 92%
+   ours_g_nc 2.17x [1.98, 2.41]   tau 2.49   drafts 55.84   plain 1%   identical 97%
+   ratio ours_g_nc/goose_off: 1.257 [1.186, 1.327]
+   ratio ours_g_nc/goose_off_keep: 1.062 [1.027, 1.107]
+   ratio ours_g/goose_off: 1.948 [1.632, 2.421]
+   ratio goose/goose_off: 1.306 [1.241, 1.368]
+Vietnamese (37 prompts, chat; plain reply in Vietnamese script: n/a; mean prompt 71 tokens)
+   goose_off 1.64x [1.56, 1.73]   tau 1.69   drafts 18.40   plain 0%   identical 92%
+   goose_off_keep 1.86x [1.78, 1.97]   tau 2.00   drafts 53.99   plain 0%   identical 92%
+   goose     2.04x [1.93, 2.17]   tau 2.30   drafts 62.54   plain 1%   identical 92%
+   ours_g    2.04x [1.94, 2.17]   tau 2.36   drafts 54.97   plain 2%   identical 95%
+   ours_g_nc 1.90x [1.81, 2.02]   tau 2.16   drafts 55.50   plain 2%   identical 92%
+   ratio ours_g_nc/goose_off: 1.162 [1.128, 1.196]
+   ratio ours_g_nc/goose_off_keep: 1.024 [0.992, 1.056]
+   ratio ours_g/goose_off: 1.248 [1.196, 1.303]
+   ratio goose/goose_off: 1.244 [1.202, 1.284]
+
+OURS_G >= OFFICIAL GOOSE (news, ours_g_nc >= 0.98 x best_off): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+OURS_G >= OFFICIAL GOOSE (chat, ours_g >= best_off): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+OFFICIAL EXACT: 15/15 goose_off differing outputs first differ at a near-tie -> PASS
+REIMPL GAP (news, diagnostic): geomean goose / goose_off 1.068 -> FAITHFUL
+REIMPL GAP (chat, diagnostic): geomean goose / goose_off 1.217 -> NOT FAITHFUL
+FLOOR: below 0.97x in none -> PASS
+EXACT (ours): 65/65 differing outputs first differ at a near-tie -> PASS
+GEOMEAN news: goose_off 2.511x, goose_off_keep 2.492x, goose 2.683x, ours_g 2.705x, ours_g_nc 2.725x, best_off 2.526x
+GEOMEAN chat: goose_off 1.676x, goose_off_keep 1.912x, goose 2.040x, ours_g 2.615x, ours_g_nc 1.996x, best_off 1.912x

@@ -1,0 +1,31 @@
+Exp28: qwen3-4b fp16 on Tesla T4; cross-language store sharing, drafter = exp25 ours; greedy.
+store answers per variant: {'own': 1200, 'own+other': 2400, 'other': 1200, 'none': 0}
+
+PHASE chat
+Hindi (36 prompts, Aya; plain reply in Hindi script: n/a; mean prompt 96 tokens)
+   own       2.98x [2.38, 3.82]   tau 3.39   drafts 33.77   plain 10%   identical 92%
+   own+other 2.90x [2.30, 3.73]   tau 3.32   drafts 34.42   plain 10%   identical 94%
+   other     2.06x [1.76, 2.40]   tau 2.31   drafts 31.51   plain 16%   identical 94%
+   none      1.97x [1.71, 2.26]   tau 2.17   drafts 26.58   plain 20%   identical 94%
+   ratio own+other/own: 0.972 [0.925, 1.015]
+   ratio other/none: 1.049 [0.995, 1.117]
+Marathi (39 prompts, Aya; plain reply in Marathi script: n/a; mean prompt 107 tokens)
+   own       3.58x [3.11, 4.21]   tau 4.36   drafts 38.54   plain 2%   identical 97%
+   own+other 3.61x [3.15, 4.21]   tau 4.49   drafts 40.14   plain 2%   identical 97%
+   other     2.84x [2.47, 3.31]   tau 3.37   drafts 38.04   plain 2%   identical 95%
+   none      2.74x [2.39, 3.22]   tau 3.21   drafts 30.89   plain 7%   identical 97%
+   ratio own+other/own: 1.008 [0.977, 1.038]
+   ratio other/none: 1.037 [0.947, 1.123]
+Bengali (40 prompts, Aya; plain reply in Bengali script: n/a; mean prompt 150 tokens)
+   own       3.93x [3.55, 4.50]   tau 4.84   drafts 41.50   plain 1%   identical 98%
+   own+other 3.96x [3.58, 4.52]   tau 4.83   drafts 41.60   plain 1%   identical 98%
+   other     2.84x [2.57, 3.29]   tau 3.34   drafts 34.73   plain 2%   identical 95%
+   none      2.90x [2.63, 3.37]   tau 3.40   drafts 33.52   plain 5%   identical 92%
+   ratio own+other/own: 1.006 [0.997, 1.018]
+   ratio other/none: 0.979 [0.959, 0.995]
+
+OTHER HELPS (Devanagari): Hindi other 2.06 vs none 1.97, Marathi other 2.84 vs none 2.74 -> PASS
+SHARING ADDS: own+other >= 1.02 x own in none -> FAIL
+SCRIPT CONTROL (Bengali other 2.84 <= 1.02 x none 2.90) -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT: 9/9 differing outputs at near-ties -> PASS

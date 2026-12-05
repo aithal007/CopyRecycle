@@ -1,0 +1,80 @@
+Exp24 abl (world): qwen3-4b fp16 on Tesla T4; variants ['LW', 'LW_freq', 'LW_nohead', 'LW_nocorpus', 'LW_c100', 'LW_human', 'LWS2']; greedy, 32 new tokens.
+[world] target Qwen/Qwen3-4B, head AngelSlim/Qwen3-4B_eagle3, repaired head from /kaggle/input/specdec-heads/4b/exp17_world
+[world] calibration: t_step 59.0 ms, LAMBDA 0.0041
+[world] corpus answers per language: {'English': 400, 'Russian': 400, 'Arabic': 400, 'Thai': 400, 'Japanese': 400, 'Korean': 400, 'Vietnamese': 400}
+[world] human answers per language: {'English': 4, 'Russian': 4, 'Arabic': 4, 'Thai': 4, 'Japanese': 4, 'Korean': 4, 'Vietnamese': 4}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (1 prompts, XL-Sum; plain reply in English script: 99%; mean prompt 352 tokens)
+   LW        1.99x [1.99, 1.99]   tau 2.91   drafts 10.27   plain 0%   identical 100%
+   LW_freq   1.93x [1.93, 1.93]   tau 2.82   drafts 10.18   plain 0%   identical 100%
+   LW_nohead 1.90x [1.90, 1.90]   tau 2.46   drafts 9.62   plain 15%   identical 100%
+   LW_nocorpus 1.61x [1.61, 1.61]   tau 2.91   drafts 10.36   plain 0%   identical 100%
+   LW_c100   1.96x [1.96, 1.96]   tau 2.91   drafts 10.27   plain 0%   identical 100%
+   LW_human  1.97x [1.97, 1.97]   tau 2.91   drafts 10.82   plain 0%   identical 100%
+   LWS2      1.91x [1.91, 1.91]   tau 2.91   drafts 10.27   plain 0%   identical 100%
+   ratio LW/LW_freq: 1.028 [1.028, 1.028]
+   ratio LW/LW_nocorpus: 1.235 [1.235, 1.235]
+   ratio LW/LW_c100: 1.014 [1.014, 1.014]
+   ratio LW/LW_human: 1.010 [1.010, 1.010]
+   ratio LW/LW_nohead: 1.046 [1.046, 1.046]
+   ratio LWS2/LW: 0.960 [0.960, 0.960]
+Russian (1 prompts, XL-Sum; plain reply in Russian script: 100%; mean prompt 352 tokens)
+   LW        2.20x [2.20, 2.20]   tau 3.44   drafts 12.56   plain 0%   identical 100%
+   LW_freq   2.29x [2.29, 2.29]   tau 3.44   drafts 12.44   plain 0%   identical 100%
+   LW_nohead 2.58x [2.58, 2.58]   tau 3.44   drafts 12.33   plain 0%   identical 100%
+   LW_nocorpus 2.24x [2.24, 2.24]   tau 3.44   drafts 8.22   plain 22%   identical 100%
+   LW_c100   2.28x [2.28, 2.28]   tau 3.44   drafts 12.33   plain 0%   identical 100%
+   LW_human  2.25x [2.25, 2.25]   tau 3.44   drafts 9.22   plain 22%   identical 100%
+   LWS2      2.29x [2.29, 2.29]   tau 3.44   drafts 12.56   plain 0%   identical 100%
+   ratio LW/LW_freq: 0.960 [0.960, 0.960]
+   ratio LW/LW_nocorpus: 0.983 [0.983, 0.983]
+   ratio LW/LW_c100: 0.966 [0.966, 0.966]
+   ratio LW/LW_human: 0.978 [0.978, 0.978]
+   ratio LW/LW_nohead: 0.853 [0.853, 0.853]
+   ratio LWS2/LW: 1.043 [1.043, 1.043]
+
+PHASE B: in domain (Aya test prompts)
+English (1 prompts, Aya; plain reply in English script: n/a; mean prompt 45 tokens)
+   LW        1.57x [1.57, 1.57]   tau 1.82   drafts 8.06   plain 18%   identical 100%
+   LW_freq   1.57x [1.57, 1.57]   tau 1.82   drafts 7.71   plain 18%   identical 100%
+   LW_nohead 1.34x [1.34, 1.34]   tau 1.43   drafts 8.43   plain 13%   identical 100%
+   LW_nocorpus 1.40x [1.40, 1.40]   tau 1.63   drafts 2.37   plain 63%   identical 100%
+   LW_c100   1.41x [1.41, 1.41]   tau 1.63   drafts 5.42   plain 37%   identical 100%
+   LW_human  1.41x [1.41, 1.41]   tau 1.63   drafts 4.11   plain 47%   identical 100%
+   LWS2      1.53x [1.53, 1.53]   tau 1.82   drafts 7.65   plain 18%   identical 100%
+   ratio LW/LW_freq: 0.999 [0.999, 0.999]
+   ratio LW/LW_nocorpus: 1.118 [1.118, 1.118]
+   ratio LW/LW_c100: 1.114 [1.114, 1.114]
+   ratio LW/LW_human: 1.112 [1.112, 1.112]
+   ratio LW/LW_nohead: 1.176 [1.176, 1.176]
+   ratio LWS2/LW: 0.971 [0.971, 0.971]
+Russian (1 prompts, Aya; plain reply in Russian script: n/a; mean prompt 48 tokens)
+   LW        1.31x [1.31, 1.31]   tau 1.45   drafts 9.36   plain 0%   identical 100%
+   LW_freq   1.32x [1.32, 1.32]   tau 1.45   drafts 9.18   plain 0%   identical 100%
+   LW_nohead 1.42x [1.42, 1.42]   tau 1.45   drafts 8.73   plain 0%   identical 100%
+   LW_nocorpus 0.96x [0.96, 0.96]   tau 1.07   drafts 2.13   plain 73%   identical 100%
+   LW_c100   1.11x [1.11, 1.11]   tau 1.23   drafts 8.31   plain 8%   identical 100%
+   LW_human  1.01x [1.01, 1.01]   tau 1.14   drafts 5.00   plain 43%   identical 100%
+   LWS2      0.93x [0.93, 0.93]   tau 1.00   drafts 3.25   plain 69%   identical 100%
+   ratio LW/LW_freq: 0.989 [0.989, 0.989]
+   ratio LW/LW_nocorpus: 1.360 [1.360, 1.360]
+   ratio LW/LW_c100: 1.179 [1.179, 1.179]
+   ratio LW/LW_human: 1.294 [1.294, 1.294]
+   ratio LW/LW_nohead: 0.920 [0.920, 0.920]
+   ratio LWS2/LW: 0.708 [0.708, 0.708]
+
+PPM > FREQ (IN) (LW >= 1.02 x LW_freq): none (0 of 1, need 0) -> PASS
+PPM NO HARM (OOD) (LW >= 0.98 x LW_freq): none (0 of 1, need 0) -> PASS
+CORPUS HELPS (IN) (LW >= 1.05 x LW_nocorpus): ['Russian'] (1 of 1, need 0) -> PASS
+MORE DATA (IN) (nocorpus <= c100 <= LW): ['Russian'] (1 of 1, need 0) -> PASS
+MODEL > HUMAN (IN) (LW >= LW_human): ['Russian'] (1 of 1, need 0) -> PASS
+HEAD HELPS ENGLISH (LW 1.57x >= 1.02 x LW_nohead 1.34x) -> PASS
+GATE FIX (OOD) (LWS2 >= 0.98 x LW): ['Russian'] (1 of 2, need 1) -> PASS
+GATE FIX (IN) (LWS2 >= 0.98 x LW): none (0 of 2, need 1) -> FAIL
+FLOOR: below 0.97x in ['Russian B LW_nocorpus', 'Russian B LWS2'] -> FAIL
+EXACT: every output identical to plain greedy -> PASS
+GEOMEAN A over NE languages: LW 2.199x, LW_freq 2.291x, LW_nohead 2.578x, LW_nocorpus 2.237x, LW_c100 2.276x, LW_human 2.249x, LWS2 2.294x
+GEOMEAN B over NE languages: LW 1.309x, LW_freq 1.324x, LW_nohead 1.423x, LW_nocorpus 0.962x, LW_c100 1.110x, LW_human 1.012x, LWS2 0.927x

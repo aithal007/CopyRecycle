@@ -1,0 +1,19 @@
+Exp32 llama (world): llama3.2-3b fp16 on Tesla T4 x 1; separate TR matrix per variant; greedy.
+[world] target llama3.2-3b; corpus answers per language: {}; variants ['sssd64', 'goose', 'ours_g_nc']; budget 64
+
+PHASE news
+English (1 prompts, news; plain reply in English script: n/a; mean prompt 370 tokens)
+   sssd64    1.29x [1.29, 1.29]   tau 1.85   drafts 39.95   plain 25%   identical 100%
+   goose     1.50x [1.50, 1.50]   tau 2.31   drafts 51.31   plain 19%   identical 100%
+   ours_g_nc 1.87x [1.87, 1.87]   tau 3.08   drafts 57.50   plain 8%   identical 100%
+   ratio ours_g_nc/goose: 1.244 [1.244, 1.244]
+Russian (1 prompts, news; plain reply in Russian script: n/a; mean prompt 370 tokens)
+   sssd64    3.85x [3.85, 3.85]   tau 7.00   drafts 29.20   plain 40%   identical 100%
+   goose     3.20x [3.20, 3.20]   tau 6.00   drafts 42.33   plain 33%   identical 100%
+   ours_g_nc 3.20x [3.20, 3.20]   tau 6.00   drafts 42.33   plain 33%   identical 100%
+   ratio ours_g_nc/goose: 1.001 [1.001, 1.001]
+
+OURS_G >= GOOSE (news, ours_g_nc >= 0.98 x goose): ['Russian'] (1 of 1, need -1) -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT: 0/0 differing outputs first differ at a near-tie -> PASS
+GEOMEAN news: sssd64 3.854x, goose 3.199x, ours_g_nc 3.203x

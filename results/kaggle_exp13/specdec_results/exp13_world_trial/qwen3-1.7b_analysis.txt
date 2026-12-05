@@ -1,0 +1,29 @@
+Exp13 (world): qwen3-1.7b fp16 on Tesla T4, max chain 7, greedy, 32 new tokens.
+DEV threshold choice (mean over languages of log pooled speedup):
+   base_ad   thr 0.0: 0.910x  thr 0.4: 0.927x  -> 0.4
+   lora_ad   thr 0.0: 0.963x  thr 0.4: 1.268x  -> 0.4
+   ngram_ad  thr 0.0: 1.202x  thr 0.4: 1.131x  -> 0.0
+   q06_ad    thr 0.0: 0.416x  thr 0.4: 0.612x  -> 0.4
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+English (1 prompts)
+   base      1.12x [1.12, 1.12]   tau 1.63   drafts 7.00   plain 0%   identical 100%
+   lora      1.09x [1.09, 1.09]   tau 1.68   drafts 7.00   plain 0%   identical 100%
+   base_ad   1.21x [1.21, 1.21]   tau 1.35   drafts 1.13   plain 61%   identical 100%
+   lora_ad   1.27x [1.27, 1.27]   tau 1.52   drafts 1.19   plain 62%   identical 100%
+   ngram_ad  1.06x [1.06, 1.06]   tau 1.03   drafts 1.40   plain 80%   identical 100%
+   q06_ad    0.62x [0.62, 0.62]   tau 1.89   drafts 1.50   plain 50%   identical 0%
+Russian (1 prompts)
+   base      0.74x [0.74, 0.74]   tau 1.10   drafts 7.00   plain 0%   identical 0%
+   lora      0.84x [0.84, 0.84]   tau 1.28   drafts 7.00   plain 0%   identical 0%
+   base_ad   0.94x [0.94, 0.94]   tau 1.00   drafts 0.22   plain 87%   identical 100%
+   lora_ad   1.04x [1.04, 1.04]   tau 1.15   drafts 0.70   plain 70%   identical 100%
+   ngram_ad  1.03x [1.03, 1.03]   tau 1.05   drafts 1.91   plain 73%   identical 100%
+   q06_ad    0.48x [0.48, 0.48]   tau 1.44   drafts 1.69   plain 62%   identical 100%
+
+FLOOR: lora_ad < 0.97x in none -> PASS
+WORLD: lora_ad lower bound > 1.0x in ['Russian'] (need 4 of 6) -> FAIL
+EXACT: 3/3 differing outputs first differ at a near-tie (gap < 0.1, our token = target's 2nd choice); median gap 0.016 -> PASS
+   plain reference reproducible in the untimed pass: 100%
+REPLICATE: fixed-chain lora differs from exp12 by > 0.10x in ['English 1.09 vs 1.36', 'Russian 0.84 vs 1.08']

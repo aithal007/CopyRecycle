@@ -1,0 +1,37 @@
+Exp27 sample (world): qwen3-4b fp16 on Tesla T4; variants ['pld', 'sssd64', 'ours']; sampling T=0.7, top-p 0.8, top-k 20, 32 new tokens.
+[world] target Qwen/Qwen3-4B; corpus answers: 2800; word starts 53055
+
+PHASE news
+English (1 prompts, news; plain reply in English script: n/a; mean prompt 0 tokens)
+   pld       1.87x [1.87, 1.87]   tau 1.94   drafts 5.25   plain 25%   identical 0%
+   sssd64    1.58x [1.58, 1.58]   tau 1.94   drafts 41.88   plain 25%   identical 100%
+   ours      1.86x [1.86, 1.86]   tau 2.29   drafts 31.50   plain 14%   identical 0%
+   ratio ours/sssd64: 1.176 [1.176, 1.176]
+   ratio ours/pld: 0.995 [0.995, 0.995]
+Russian (1 prompts, news; plain reply in Russian script: n/a; mean prompt 0 tokens)
+   pld       2.13x [2.13, 2.13]   tau 2.58   drafts 5.25   plain 25%   identical 0%
+   sssd64    1.39x [1.39, 1.39]   tau 2.00   drafts 49.94   plain 0%   identical 0%
+   ours      3.08x [3.08, 3.08]   tau 5.33   drafts 40.83   plain 0%   identical 0%
+   ratio ours/sssd64: 2.209 [2.209, 2.209]
+   ratio ours/pld: 1.447 [1.447, 1.447]
+
+PHASE chat
+English (1 prompts, chat; plain reply in English script: n/a; mean prompt 0 tokens)
+   pld       1.15x [1.15, 1.15]   tau 1.19   drafts 2.08   plain 69%   identical 0%
+   sssd64    1.21x [1.21, 1.21]   tau 1.41   drafts 34.91   plain 14%   identical 0%
+   ours      1.25x [1.25, 1.25]   tau 1.48   drafts 25.76   plain 10%   identical 0%
+   ratio ours/sssd64: 1.032 [1.032, 1.032]
+   ratio ours/pld: 1.087 [1.087, 1.087]
+Russian (1 prompts, chat; plain reply in Russian script: n/a; mean prompt 0 tokens)
+   pld       0.96x [0.96, 0.96]   tau 1.00   drafts 0.70   plain 90%   identical 0%
+   sssd64    1.02x [1.02, 1.02]   tau 1.33   drafts 53.33   plain 0%   identical 0%
+   ours      1.02x [1.02, 1.02]   tau 1.33   drafts 32.00   plain 0%   identical 0%
+   ratio ours/sssd64: 1.000 [1.000, 1.000]
+   ratio ours/pld: 1.065 [1.065, 1.065]
+
+FLOOR: below 0.97x in ['chat Russian pld'] -> FAIL
+OURS >= EQUAL BUDGET (chat): ['Russian'] (1 of 1, need 0) -> PASS
+OURS KEEPS NEWS (news): ['Russian'] (1 of 1, need 0) -> PASS
+SAMPLING KEEPS GAIN (geomean NE chat ours 1.018x >= 1.3x) -> FAIL
+GEOMEAN news over NE languages: pld 2.129x, sssd64 1.394x, ours 3.080x
+GEOMEAN chat over NE languages: pld 0.956x, sssd64 1.018x, ours 1.018x

@@ -1,0 +1,30 @@
+Exp27 llama (world): llama3.2-3b fp16 on Tesla T4; variants ['pld', 'sssd64', 'ours']; greedy, 32 new tokens.
+[world] target unsloth/Llama-3.2-3B-Instruct; corpus answers: 0; word starts 57909
+
+PHASE news
+English (1 prompts, news; plain reply in English script: n/a; mean prompt 370 tokens)
+   pld       1.21x [1.21, 1.21]   tau 1.61   drafts 5.48   plain 22%   identical 100%
+   sssd64    1.20x [1.20, 1.20]   tau 1.85   drafts 39.95   plain 25%   identical 100%
+   ours      1.27x [1.27, 1.27]   tau 1.85   drafts 24.00   plain 25%   identical 100%
+   ratio ours/sssd64: 1.054 [1.054, 1.054]
+   ratio ours/pld: 1.043 [1.043, 1.043]
+Russian (1 prompts, news; plain reply in Russian script: n/a; mean prompt 370 tokens)
+   pld       2.71x [2.71, 2.71]   tau 4.38   drafts 5.25   plain 25%   identical 100%
+   sssd64    3.33x [3.33, 3.33]   tau 7.00   drafts 29.20   plain 40%   identical 100%
+   ours      3.33x [3.33, 3.33]   tau 7.00   drafts 19.20   plain 40%   identical 100%
+   ratio ours/sssd64: 0.998 [0.998, 0.998]
+   ratio ours/pld: 1.229 [1.229, 1.229]
+
+PHASE translation
+Russian|tr (1 prompts, translation; plain reply in Russian|tr script: n/a; mean prompt 179 tokens)
+   pld       0.95x [0.95, 0.95]   tau 1.00   drafts 0.23   plain 97%   identical 100%
+   sssd64    0.98x [0.98, 0.98]   tau 1.00   drafts 2.06   plain 97%   identical 100%
+   ours      1.01x [1.01, 1.01]   tau 1.00   drafts 1.03   plain 97%   identical 100%
+   ratio ours/sssd64: 1.030 [1.030, 1.030]
+   ratio ours/pld: 1.065 [1.065, 1.065]
+
+FLOOR: below 0.97x in ['translation Russian|tr pld'] -> FAIL
+OURS >= EQUAL BUDGET (news): none (0 of 1, need -1) -> PASS
+EXACT: every output identical to plain greedy -> PASS
+GEOMEAN news over NE languages: pld 2.705x, sssd64 3.332x, ours 3.326x
+GEOMEAN translation over NE languages: pld 0.946x, sssd64 0.977x, ours 1.007x

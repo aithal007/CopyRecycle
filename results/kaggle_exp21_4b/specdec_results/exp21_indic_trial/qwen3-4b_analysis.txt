@@ -1,0 +1,61 @@
+Exp21 (indic): qwen3-4b fp16 on Tesla T4, draft trees (PLD + head [+ corpus n-gram]) verified in one pass, max chain 7, greedy, 32 new tokens.
+[indic] target Qwen/Qwen3-4B, head AngelSlim/Qwen3-4B_eagle3, repaired head from /kaggle/input/datasets/kaggle-user/specdec-heads/4b/exp17_indic
+head settings: {'English': 0.4, 'Hindi': 0.4, 'Bengali': 0.4, 'Tamil': 'fx', 'Telugu': 'fx', 'Marathi': 0.4, 'Hinglish': 0.4}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round (tree size) | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (1 prompts, XL-Sum; plain reply in English script: 99%; mean prompt 352 tokens)
+   pld       1.90x [1.90, 1.90]   tau 2.21   drafts 6.00   plain 14%   identical 100%
+   big_pl    1.73x [1.73, 1.73]   tau 2.46   drafts 2.31   plain 8%   identical 100%
+   mix       1.81x [1.81, 1.81]   tau 2.21   drafts 6.64   plain 0%   identical 100%
+   tree2     1.98x [1.98, 1.98]   tau 2.91   drafts 7.09   plain 0%   identical 100%
+   tree3     1.95x [1.95, 1.95]   tau 2.91   drafts 7.27   plain 0%   identical 100%
+   ratio tree2/mix: 1.099 [1.099, 1.099]
+   ratio tree3/tree2: 0.983 [0.983, 0.983]
+   ratio tree2/big_pl: 1.150 [1.150, 1.150]
+   ratio tree3/pld: 1.025 [1.025, 1.025]
+Hindi (1 prompts, XL-Sum; plain reply in Hindi script: 100%; mean prompt 352 tokens)
+   pld       3.87x [3.87, 3.87]   tau 7.40   drafts 7.00   plain 0%   identical 100%
+   big_pl    1.96x [1.96, 1.96]   tau 3.40   drafts 3.60   plain 0%   identical 100%
+   mix       3.66x [3.66, 3.66]   tau 7.40   drafts 7.00   plain 0%   identical 100%
+   tree2     3.18x [3.18, 3.18]   tau 7.40   drafts 9.40   plain 0%   identical 100%
+   tree3     3.15x [3.15, 3.15]   tau 7.40   drafts 12.20   plain 0%   identical 100%
+   ratio tree2/mix: 0.867 [0.867, 0.867]
+   ratio tree3/tree2: 0.991 [0.991, 0.991]
+   ratio tree2/big_pl: 1.625 [1.625, 1.625]
+   ratio tree3/pld: 0.813 [0.813, 0.813]
+
+PHASE B: in domain (Aya test prompts)
+English (1 prompts, Aya; plain reply in English script: n/a; mean prompt 45 tokens)
+   pld       1.13x [1.13, 1.13]   tau 1.27   drafts 1.85   plain 73%   identical 100%
+   big_pl    1.49x [1.49, 1.49]   tau 1.94   drafts 1.53   plain 47%   identical 100%
+   mix       1.45x [1.45, 1.45]   tau 1.83   drafts 2.22   plain 50%   identical 100%
+   tree2     1.50x [1.50, 1.50]   tau 1.94   drafts 2.53   plain 47%   identical 100%
+   tree3     1.49x [1.49, 1.49]   tau 1.94   drafts 2.53   plain 47%   identical 100%
+   ratio tree2/mix: 1.032 [1.032, 1.032]
+   ratio tree3/tree2: 0.994 [0.994, 0.994]
+   ratio tree2/big_pl: 1.008 [1.008, 1.008]
+   ratio tree3/pld: 1.324 [1.324, 1.324]
+Hindi (1 prompts, Aya; plain reply in Hindi script: n/a; mean prompt 63 tokens)
+   pld       2.56x [2.56, 2.56]   tau 2.82   drafts 4.18   plain 36%   identical 100%
+   big_pl    1.90x [1.90, 1.90]   tau 2.38   drafts 2.23   plain 54%   identical 100%
+   mix       2.49x [2.49, 2.49]   tau 2.82   drafts 4.36   plain 27%   identical 100%
+   tree2     2.24x [2.24, 2.24]   tau 2.82   drafts 5.09   plain 27%   identical 100%
+   tree3     4.22x [4.22, 4.22]   tau 6.60   drafts 11.20   plain 0%   identical 100%
+   ratio tree2/mix: 0.902 [0.902, 0.902]
+   ratio tree3/tree2: 1.880 [1.880, 1.880]
+   ratio tree2/big_pl: 1.179 [1.179, 1.179]
+   ratio tree3/pld: 1.645 [1.645, 1.645]
+
+TREE GAIN (IN) (tree2 >= 1.02 x mix): none (0 of 1, need 0) -> PASS
+TREE KEEP (OOD) (tree2 >= 0.98 x mix): none (0 of 1, need 0) -> PASS
+ENGLISH FIX (tree2 1.50x >= 0.98 x big_pl 1.49x) -> PASS
+NGRAM GAIN (IN) (tree3 >= 1.02 x tree2): ['Hindi'] (1 of 1, need 0) -> PASS
+NGRAM NO HARM (OOD): tree3 < 0.97 x tree2 in none -> PASS
+BEST (IN) (max(tree2, tree3) >= 0.97 x max(pld, big_pl, mix)): ['English', 'Hindi'] (2 of 2, need 1) -> PASS
+BEST (OOD) (max(tree2, tree3) >= 0.97 x max(pld, big_pl, mix)): ['English'] (1 of 2, need 1) -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT: every output identical to plain greedy -> PASS
+GAINS A (descriptive): English tree2/mix 1.10 [1.10, 1.10], tree3/tree2 0.98 [0.98, 0.98]; Hindi tree2/mix 0.87 [0.87, 0.87], tree3/tree2 0.99 [0.99, 0.99]
+GAINS B (descriptive): English tree2/mix 1.03 [1.03, 1.03], tree3/tree2 0.99 [0.99, 0.99]; Hindi tree2/mix 0.90 [0.90, 0.90], tree3/tree2 1.88 [1.88, 1.88]

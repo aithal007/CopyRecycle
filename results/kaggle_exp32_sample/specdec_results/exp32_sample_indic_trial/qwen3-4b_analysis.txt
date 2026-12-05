@@ -1,0 +1,41 @@
+Exp32 sample (indic): qwen3-4b fp16 on Tesla T4 x 1; separate TR matrix per variant; sampling T=0.7 top-p 0.8 top-k 20.
+[indic] target qwen3-4b; corpus answers per language: {'English': 400, 'Hindi': 400, 'Bengali': 400, 'Tamil': 400, 'Telugu': 400, 'Marathi': 400, 'Hinglish': 400}; variants ['sssd64', 'ours', 'goose', 'ours_g']; budget 64
+
+PHASE news
+English (1 prompts, news; plain reply in English script: n/a; mean prompt 0 tokens)
+   sssd64    1.71x [1.71, 1.71]   tau 1.94   drafts 41.88   plain 25%   identical 100%
+   ours      1.99x [1.99, 1.99]   tau 2.29   drafts 31.50   plain 14%   identical 0%
+   goose     2.13x [2.13, 2.13]   tau 2.92   drafts 52.75   plain 17%   identical 0%
+   ours_g    2.02x [2.02, 2.02]   tau 2.75   drafts 57.00   plain 8%   identical 0%
+   ratio ours_g/goose: 0.950 [0.950, 0.950]
+   ratio ours_g/ours: 1.017 [1.017, 1.017]
+Hindi (1 prompts, news; plain reply in Hindi script: n/a; mean prompt 0 tokens)
+   sssd64    4.69x [4.69, 4.69]   tau 12.67   drafts 64.00   plain 0%   identical 0%
+   ours      3.97x [3.97, 3.97]   tau 8.00   drafts 51.75   plain 0%   identical 0%
+   goose     4.48x [4.48, 4.48]   tau 10.33   drafts 63.33   plain 0%   identical 0%
+   ours_g    4.37x [4.37, 4.37]   tau 16.00   drafts 63.33   plain 0%   identical 100%
+   ratio ours_g/goose: 0.975 [0.975, 0.975]
+   ratio ours_g/ours: 1.100 [1.100, 1.100]
+
+PHASE chat
+English (1 prompts, chat; plain reply in English script: n/a; mean prompt 0 tokens)
+   sssd64    1.23x [1.23, 1.23]   tau 1.41   drafts 34.91   plain 14%   identical 0%
+   ours      1.22x [1.22, 1.22]   tau 1.48   drafts 25.76   plain 10%   identical 0%
+   goose     1.38x [1.38, 1.38]   tau 1.89   drafts 48.28   plain 22%   identical 0%
+   ours_g    1.27x [1.27, 1.27]   tau 1.55   drafts 36.60   plain 20%   identical 0%
+   ratio ours_g/goose: 0.918 [0.918, 0.918]
+   ratio ours_g/ours: 1.036 [1.036, 1.036]
+Hindi (1 prompts, chat; plain reply in Hindi script: n/a; mean prompt 0 tokens)
+   sssd64    5.68x [5.68, 5.68]   tau 10.00   drafts 56.00   plain 0%   identical 0%
+   ours      5.64x [5.64, 5.64]   tau 10.00   drafts 39.25   plain 0%   identical 0%
+   goose     4.64x [4.64, 4.64]   tau 6.20   drafts 56.80   plain 0%   identical 0%
+   ours_g    6.68x [6.68, 6.68]   tau 12.67   drafts 59.33   plain 0%   identical 0%
+   ratio ours_g/goose: 1.438 [1.438, 1.438]
+   ratio ours_g/ours: 1.183 [1.183, 1.183]
+
+OURS_G >= GOOSE (news, ours_g >= 0.98 x goose): none (0 of 1, need 0) -> PASS
+OURS_G >= GOOSE (chat): ['Hindi'] (1 of 1, need 0) -> PASS
+OURS_G >= OURS (chat, ours_g >= 0.98 x ours): ['Hindi'] (1 of 1, need 0) -> PASS
+FLOOR: below 0.97x in none -> PASS
+GEOMEAN news: sssd64 4.687x, ours 3.970x, goose 4.479x, ours_g 4.367x
+GEOMEAN chat: sssd64 5.677x, ours 5.643x, goose 4.642x, ours_g 6.676x

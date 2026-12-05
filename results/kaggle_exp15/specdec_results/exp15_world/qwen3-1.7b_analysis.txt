@@ -1,0 +1,69 @@
+Exp15 (world): target qwen3-1.7b fp16 on Tesla T4, draft Qwen/Qwen3-0.6B, max chain 7, greedy, 128 new tokens.
+[world] training prompts per language (source counts): {'English': {'aya': 600, 'wiki': 0}, 'Russian': {'aya': 312, 'wiki': 288}, 'Arabic': {'aya': 600, 'wiki': 0}, 'Thai': {'aya': 498, 'wiki': 102}, 'Japanese': {'aya': 600, 'wiki': 0}, 'Korean': {'aya': 235, 'wiki': 365}, 'Vietnamese': {'aya': 600, 'wiki': 0}}
+DEV choice (fine-tuned 0.6B, pooled speedup over plain):
+   global: thr 0.0: 0.477x  thr 0.2: 0.539x  thr 0.4: 0.619x  thr 0.6: 0.657x  thr 0.8: 0.665x  -> 0.8
+   English    0.0:0.44 0.2:0.48 0.4:0.57 0.6:0.63 0.8:0.63 -> 0.8
+   Russian    0.0:0.49 0.2:0.55 0.4:0.63 0.6:0.68 0.8:0.70 -> 0.8
+   Arabic     0.0:0.52 0.2:0.61 0.4:0.68 0.6:0.68 0.8:0.69 -> 0.8
+   Thai       0.0:0.52 0.2:0.58 0.4:0.65 0.6:0.69 0.8:0.70 -> 0.8
+   Japanese   0.0:0.44 0.2:0.51 0.4:0.58 0.6:0.62 0.8:0.63 -> 0.8
+   Korean     0.0:0.47 0.2:0.54 0.4:0.63 0.6:0.64 0.8:0.64 -> 0.8
+   Vietnamese 0.0:0.45 0.2:0.52 0.4:0.60 0.6:0.66 0.8:0.66 -> 0.8
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+English (39 prompts)  ft_pl thr 0.8   exp13 lora_ad 1.37x
+   ngram_ad  1.11x [1.08, 1.15]   tau 1.12   drafts 0.39   plain 78%   identical 95%
+   q06_fx    0.42x [0.39, 0.47]   tau 3.30   drafts 7.00   plain 0%   identical 92%
+   q06_ad    0.63x [0.60, 0.66]   tau 2.35   drafts 2.00   plain 41%   identical 97%
+   ft_fx     0.38x [0.34, 0.42]   tau 2.94   drafts 7.00   plain 0%   identical 92%
+   ft_ad     0.64x [0.62, 0.67]   tau 1.89   drafts 1.09   plain 56%   identical 92%
+   ft_pl     0.64x [0.62, 0.67]   tau 1.89   drafts 1.09   plain 56%   identical 92%
+Russian (38 prompts)  ft_pl thr 0.8   exp13 lora_ad 1.20x
+   ngram_ad  1.10x [1.07, 1.13]   tau 1.10   drafts 0.27   plain 82%   identical 89%
+   q06_fx    0.48x [0.44, 0.54]   tau 3.76   drafts 7.00   plain 0%   identical 89%
+   q06_ad    0.69x [0.66, 0.73]   tau 2.88   drafts 2.45   plain 35%   identical 89%
+   ft_fx     0.47x [0.42, 0.54]   tau 3.69   drafts 7.00   plain 0%   identical 89%
+   ft_ad     0.69x [0.66, 0.74]   tau 2.33   drafts 1.51   plain 47%   identical 92%
+   ft_pl     0.70x [0.66, 0.74]   tau 2.33   drafts 1.51   plain 47%   identical 92%
+Arabic (39 prompts)  ft_pl thr 0.8   exp13 lora_ad 1.11x
+   ngram_ad  1.11x [1.08, 1.13]   tau 1.11   drafts 0.29   plain 80%   identical 92%
+   q06_fx    0.37x [0.35, 0.40]   tau 2.89   drafts 7.00   plain 0%   identical 92%
+   q06_ad    0.62x [0.60, 0.65]   tau 1.94   drafts 1.33   plain 54%   identical 90%
+   ft_fx     0.34x [0.32, 0.37]   tau 2.65   drafts 7.00   plain 0%   identical 92%
+   ft_ad     0.62x [0.60, 0.65]   tau 1.65   drafts 0.76   plain 67%   identical 90%
+   ft_pl     0.62x [0.60, 0.65]   tau 1.65   drafts 0.76   plain 67%   identical 90%
+Thai (38 prompts)  ft_pl thr 0.8   exp13 lora_ad 1.30x
+   ngram_ad  1.17x [1.14, 1.20]   tau 1.17   drafts 0.27   plain 78%   identical 92%
+   q06_fx    0.48x [0.45, 0.50]   tau 3.74   drafts 7.00   plain 0%   identical 97%
+   q06_ad    0.67x [0.65, 0.69]   tau 2.75   drafts 2.36   plain 32%   identical 87%
+   ft_fx     0.42x [0.39, 0.46]   tau 3.31   drafts 7.00   plain 0%   identical 97%
+   ft_ad     0.68x [0.66, 0.70]   tau 2.22   drafts 1.39   plain 47%   identical 95%
+   ft_pl     0.68x [0.66, 0.70]   tau 2.22   drafts 1.39   plain 47%   identical 95%
+Japanese (39 prompts)  ft_pl thr 0.8   exp13 lora_ad 1.06x
+   ngram_ad  1.18x [1.14, 1.23]   tau 1.18   drafts 0.45   plain 74%   identical 95%
+   q06_fx    0.38x [0.35, 0.42]   tau 3.01   drafts 7.00   plain 0%   identical 92%
+   q06_ad    0.62x [0.59, 0.65]   tau 2.24   drafts 1.86   plain 45%   identical 87%
+   ft_fx     0.37x [0.34, 0.40]   tau 2.87   drafts 7.00   plain 0%   identical 92%
+   ft_ad     0.63x [0.62, 0.66]   tau 1.86   drafts 1.04   plain 58%   identical 90%
+   ft_pl     0.63x [0.61, 0.65]   tau 1.86   drafts 1.04   plain 58%   identical 90%
+Korean (39 prompts)  ft_pl thr 0.8   exp13 lora_ad 1.23x
+   ngram_ad  1.11x [1.08, 1.14]   tau 1.11   drafts 0.21   plain 83%   identical 95%
+   q06_fx    0.37x [0.34, 0.39]   tau 2.88   drafts 7.00   plain 0%   identical 97%
+   q06_ad    0.63x [0.61, 0.65]   tau 2.08   drafts 1.52   plain 47%   identical 92%
+   ft_fx     0.36x [0.33, 0.40]   tau 2.85   drafts 7.00   plain 0%   identical 97%
+   ft_ad     0.64x [0.62, 0.66]   tau 1.80   drafts 0.93   plain 60%   identical 87%
+   ft_pl     0.64x [0.62, 0.66]   tau 1.80   drafts 0.93   plain 60%   identical 87%
+Vietnamese (40 prompts)  ft_pl thr 0.8   exp13 lora_ad 1.11x
+   ngram_ad  1.12x [1.09, 1.15]   tau 1.12   drafts 0.22   plain 82%   identical 100%
+   q06_fx    0.37x [0.35, 0.40]   tau 2.92   drafts 7.00   plain 0%   identical 95%
+   q06_ad    0.64x [0.62, 0.66]   tau 2.17   drafts 1.58   plain 42%   identical 98%
+   ft_fx     0.34x [0.32, 0.36]   tau 2.64   drafts 7.00   plain 0%   identical 95%
+   ft_ad     0.63x [0.62, 0.65]   tau 1.76   drafts 0.87   plain 59%   identical 98%
+   ft_pl     0.63x [0.61, 0.65]   tau 1.76   drafts 0.87   plain 59%   identical 98%
+
+FT TAU: ft_fx tau >= q06_fx tau + 0.3 in none (need 4 of 6) -> FAIL
+FT SPEED: best fine-tuned >= 1.10 x q06_ad in none (need 4 of 6) -> FAIL
+VS OURS: exp13 lora_ad faster than the best fine-tuned 0.6B in ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (need 5 of 6; ties < 0.05x: none) -> PASS
+(descriptive) fine-tuned 0.6B lower bound > 1.0x in none
+EXACT (descriptive): 76/77 differing outputs first differ at a near-tie; median gap 0.016

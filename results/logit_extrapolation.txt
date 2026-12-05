@@ -1,0 +1,23 @@
+Qwen2.5-0.5B-Instruct, CPU, 8 prose + 8 code documents of 512 tokens. Predicting the target distribution at t+1.
+alpha = expected acceptance of one drafted token (exact sampling, T=1); greedy = argmax agreement; top50 = mass of p on q's top 50.
+
+[prose]     alpha  greedy      KL   top50
+  persistence z_t                     0.089   0.030   6.849   0.322
+  order 2: 2z_t - z_t-1               0.053   0.031  13.929   0.218
+  order 3: 3z_t - 3z_t-1 + z_t-2      0.023   0.018  25.081   0.127
+  mean of last 3                      0.129   0.047   4.880   0.377
+  n-gram drafter (order 3, prefix)    0.098   0.150     nan     nan
+  running unigram of prefix           0.085     nan     nan     nan
+
+[code]     alpha  greedy      KL   top50
+  persistence z_t                     0.073   0.039   9.553   0.339
+  order 2: 2z_t - z_t-1               0.050   0.036  18.932   0.231
+  order 3: 3z_t - 3z_t-1 + z_t-2      0.032   0.026  32.090   0.141
+  mean of last 3                      0.100   0.055   6.062   0.396
+  n-gram drafter (order 3, prefix)    0.169   0.193     nan     nan
+  running unigram of prefix           0.052     nan     nan     nan
+
+prose: order 3 vs persistence: top50 -60.5%, KL -266.2% (report's bar: +10% or +5%) -> FAIL
+prose: best extrapolation alpha 0.129 vs best simple drafter 0.098 -> PASS
+code: order 3 vs persistence: top50 -58.3%, KL -235.9% (report's bar: +10% or +5%) -> FAIL
+code: best extrapolation alpha 0.100 vs best simple drafter 0.169 -> FAIL

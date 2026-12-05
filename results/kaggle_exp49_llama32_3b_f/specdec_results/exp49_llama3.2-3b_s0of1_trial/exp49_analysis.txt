@@ -1,0 +1,45 @@
+Exp46 final benchmark: folders ['/kaggle/working/specdec_results/exp49_llama3.2-3b_s0of1_trial']
+
+NEWS|Amharic (1 prompts, exp46; plain reply in NEWS|Amharic script: n/a; mean prompt 371 tokens)
+   pld       2.73x [2.73, 2.73]   tau 3.88   drafts 7.00   plain 0%   identical 100%
+   goose_off 2.77x [2.77, 2.77]   tau 5.17   drafts 54.33   plain 0%   identical 100%
+   tr        1.63x [1.63, 1.63]   tau 2.67   drafts 64.00   plain 0%   identical 100%
+   L4        2.82x [2.82, 2.82]   tau 8.00   drafts 61.50   plain 0%   identical 100%
+   L4cap     2.81x [2.81, 2.81]   tau 8.00   drafts 61.33   plain 0%   identical 100%
+   ratio L4cap/pld: 1.027 [1.027, 1.027]
+   ratio L4cap/goose_off: 1.015 [1.015, 1.015]
+   ratio L4cap/tr: 1.723 [1.723, 1.723]
+   ratio L4cap/L4: 0.997 [0.997, 0.997]
+CHAT|Amharic (1 prompts, exp46; plain reply in CHAT|Amharic script: n/a; mean prompt 158 tokens)
+   pld       4.29x [4.29, 4.29]   tau 6.33   drafts 7.00   plain 0%   identical 100%
+   goose_off 5.94x [5.94, 5.94]   tau 10.33   drafts 44.67   plain 0%   identical 100%
+   tr        1.86x [1.86, 1.86]   tau 2.75   drafts 64.00   plain 0%   identical 100%
+   L4        6.89x [6.89, 6.89]   tau 19.00   drafts 64.00   plain 0%   identical 100%
+   L4cap     7.27x [7.27, 7.27]   tau 19.00   drafts 63.50   plain 0%   identical 100%
+   ratio L4cap/pld: 1.695 [1.695, 1.695]
+   ratio L4cap/goose_off: 1.223 [1.223, 1.223]
+   ratio L4cap/tr: 3.910 [3.910, 3.910]
+   ratio L4cap/L4: 1.055 [1.055, 1.055]
+TRANS|Amharic (1 prompts, exp46; plain reply in TRANS|Amharic script: n/a; mean prompt 164 tokens)
+   pld       0.99x [0.99, 0.99]   tau 1.03   drafts 3.10   plain 50%   identical 100%
+   goose_off 2.56x [2.56, 2.56]   tau 3.88   drafts 64.00   plain 0%   identical 100%
+   tr        1.92x [1.92, 1.92]   tau 2.91   drafts 64.00   plain 0%   identical 100%
+   L4        2.14x [2.14, 2.14]   tau 3.20   drafts 58.80   plain 0%   identical 100%
+   L4cap     1.92x [1.92, 1.92]   tau 2.91   drafts 63.27   plain 0%   identical 100%
+   ratio L4cap/pld: 1.950 [1.950, 1.950]
+   ratio L4cap/goose_off: 0.750 [0.750, 0.750]
+   ratio L4cap/tr: 0.998 [0.998, 0.998]
+   ratio L4cap/L4: 0.898 [0.898, 0.898]
+
+GROUP NEWS-XX: speed pld 2.732x, goose_off 2.766x, tr 1.629x, L4 2.815x, L4cap 2.806x | tau pld 4.00, goose_off 5.33, tr 2.67, L4 5.33, L4cap 5.33
+GROUP CHAT-XX: speed pld 4.288x, goose_off 5.943x, tr 1.859x, L4 6.892x, L4cap 7.269x | tau pld 5.33, goose_off 10.67, tr 2.67, L4 16.00, L4cap 16.00
+GROUP TRANS-XX: speed pld 0.985x, goose_off 2.561x, tr 1.924x, L4 2.138x, L4cap 1.921x | tau pld 1.07, goose_off 4.00, tr 2.91, L4 3.20, L4cap 2.91
+
+VS BEST NEWS-XX: best baseline goose_off 2.766x, L4cap 2.806x, ratio 1.015 [95% CI 1.015, 1.015]
+VS BEST CHAT-XX: best baseline goose_off 5.943x, L4cap 7.269x, ratio 1.223 [95% CI 1.223, 1.223]
+VS BEST TRANS-XX: best baseline goose_off 2.561x, L4cap 1.921x, ratio 0.750 [95% CI 0.750, 0.750]
+MAIN (L4cap >= pld, goose_off, tr in NEWS-XX, CHAT-XX, CM): losses none -> PASS
+CAP: L4cap/L4 geomean over groups 0.981, min 0.898
+FLOOR (L4, L4cap): below 0.97x in none -> PASS
+EXACT (ours): 0/0 differing outputs first differ at a near-tie -> PASS
+keys 3, rows 3

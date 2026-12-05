@@ -1,0 +1,50 @@
+Exp40 UniSpec baseline: folders ['/kaggle/working/specdec_results/exp40_qwen3-4b_s0of1_trial']
+
+SB|writing (1 prompts, unispec; plain reply in SB|writing script: n/a; mean prompt 55 tokens)
+   goose_off 1.08x [1.08, 1.08]   tau 1.11   drafts 18.32   plain 0%   identical 100%
+   tr        1.35x [1.35, 1.35]   tau 1.41   drafts 29.45   plain 50%   identical 100%
+   L4        1.22x [1.22, 1.22]   tau 1.29   drafts 33.92   plain 46%   identical 100%
+   unispec   1.30x [1.30, 1.30]   tau 1.29   drafts 17.33   plain 0%   identical 100%
+   unispec64 1.47x [1.47, 1.47]   tau 1.60   drafts 39.55   plain 0%   identical 100%
+   ratio L4/unispec: 0.939 [0.939, 0.939]
+   ratio L4/unispec64: 0.833 [0.833, 0.833]
+   ratio unispec/tr: 0.963 [0.963, 0.963]
+HumanEval (1 prompts, unispec; plain reply in HumanEval script: n/a; mean prompt 167 tokens)
+   goose_off 1.97x [1.97, 1.97]   tau 2.07   drafts 8.40   plain 0%   identical 100%
+   tr        2.11x [2.11, 2.11]   tau 2.38   drafts 44.31   plain 31%   identical 100%
+   L4        2.28x [2.28, 2.28]   tau 2.58   drafts 28.67   plain 50%   identical 100%
+   unispec   1.54x [1.54, 1.54]   tau 1.55   drafts 17.15   plain 0%   identical 100%
+   unispec64 1.57x [1.57, 1.57]   tau 1.83   drafts 44.67   plain 0%   identical 100%
+   ratio L4/unispec: 1.486 [1.486, 1.486]
+   ratio L4/unispec64: 1.454 [1.454, 1.454]
+   ratio unispec/tr: 0.730 [0.730, 0.730]
+MGSM|te (1 prompts, unispec; plain reply in MGSM|te script: n/a; mean prompt 495 tokens)
+   goose_off 3.33x [3.33, 3.33]   tau 6.20   drafts 42.80   plain 0%   identical 100%
+   tr        2.03x [2.03, 2.03]   tau 3.20   drafts 64.00   plain 0%   identical 100%
+   L4        4.13x [4.13, 4.13]   tau 11.67   drafts 62.00   plain 0%   identical 100%
+   unispec   1.81x [1.81, 1.81]   tau 2.21   drafts 21.00   plain 0%   identical 100%
+   unispec64 1.66x [1.66, 1.66]   tau 2.38   drafts 64.00   plain 0%   identical 100%
+   ratio L4/unispec: 2.277 [2.277, 2.277]
+   ratio L4/unispec64: 2.484 [2.484, 2.484]
+   ratio unispec/tr: 0.892 [0.892, 0.892]
+NEWS|Telugu (1 prompts, unispec; plain reply in NEWS|Telugu script: n/a; mean prompt 353 tokens)
+   goose_off 4.25x [4.25, 4.25]   tau 7.75   drafts 41.00   plain 0%   identical 100%
+   tr        1.90x [1.90, 1.90]   tau 2.75   drafts 64.00   plain 0%   identical 100%
+   L4        4.83x [4.83, 4.83]   tau 11.00   drafts 61.33   plain 0%   identical 100%
+   unispec   1.72x [1.72, 1.72]   tau 2.00   drafts 21.00   plain 0%   identical 100%
+   unispec64 1.74x [1.74, 1.74]   tau 2.46   drafts 64.00   plain 0%   identical 100%
+   ratio L4/unispec: 2.815 [2.815, 2.815]
+   ratio L4/unispec64: 2.774 [2.774, 2.774]
+   ratio unispec/tr: 0.904 [0.904, 0.904]
+
+GEOMEAN SB: goose_off 1.076x, tr 1.353x, L4 1.224x, unispec 1.304x, unispec64 1.471x
+GEOMEAN CM: goose_off 2.561x, tr 2.069x, L4 3.071x, unispec 1.670x, unispec64 1.616x
+GEOMEAN INDIC: goose_off 4.249x, tr 1.898x, L4 4.833x, unispec 1.717x, unispec64 1.742x
+TOKENS PER ROUND (pooled): goose_off 2.46, tr 2.25, L4 3.05, unispec 1.73, unispec64 2.00
+OURS > UNISPEC: L4/unispec [('SB', 0.939), ('CM', 1.839), ('INDIC', 2.815)] -> FAIL
+OURS > UNISPEC64: L4/unispec64 [('SB', 0.833), ('CM', 1.901), ('INDIC', 2.774)] -> FAIL
+REIMPL SANITY: unispec 1.580x >= tr 1.821x over 4 keys -> FAIL
+CALIBRATION (exp40_qwen3-4b_s0of1_trial): g* = 21; points (g, ms/round, tau) (8, 63.4, 1.23), (16, 60.4, 1.23), (24, 59.9, 1.23)
+FLOOR: below 0.97x in none -> PASS
+OFFICIAL EXACT: 0/0 differing outputs first differ at a near-tie -> PASS
+EXACT (ours + reimpl): 0/0 differing outputs first differ at a near-tie -> PASS

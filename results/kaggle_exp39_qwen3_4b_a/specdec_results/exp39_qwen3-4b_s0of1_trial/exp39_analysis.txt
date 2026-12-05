@@ -1,0 +1,74 @@
+Exp39 ladder: folders ['/kaggle/working/specdec_results/exp39_qwen3-4b_s0of1_trial']; analysed on Tesla T4
+
+SB|writing (1 prompts, ladder; plain reply in SB|writing script: n/a; mean prompt 55 tokens)
+   goose_off 1.10x [1.10, 1.10]   tau 1.11   drafts 18.32   plain 0%   identical 100%
+   tr        1.38x [1.38, 1.38]   tau 1.41   drafts 29.45   plain 50%   identical 100%
+   L0        1.23x [1.23, 1.23]   tau 1.28   drafts 17.96   plain 60%   identical 100%
+   L1        1.14x [1.14, 1.14]   tau 1.19   drafts 19.69   plain 58%   identical 100%
+   L2        1.28x [1.28, 1.28]   tau 1.39   drafts 32.00   plain 48%   identical 100%
+   L3        1.25x [1.25, 1.25]   tau 1.35   drafts 35.91   plain 43%   identical 100%
+   L4        1.21x [1.21, 1.21]   tau 1.29   drafts 33.92   plain 46%   identical 100%
+   o_cm      1.24x [1.24, 1.24]   tau 1.29   drafts 30.62   plain 46%   identical 100%
+   o_gtab    1.18x [1.18, 1.18]   tau 1.29   drafts 31.54   plain 50%   identical 100%
+   o_gbld    1.19x [1.19, 1.19]   tau 1.33   drafts 31.33   plain 46%   identical 100%
+   ratio L4/goose_off: 1.101 [1.101, 1.101]
+   ratio L0/goose_off: 1.115 [1.115, 1.115]
+HumanEval (1 prompts, ladder; plain reply in HumanEval script: n/a; mean prompt 167 tokens)
+   goose_off 1.84x [1.84, 1.84]   tau 2.07   drafts 8.40   plain 0%   identical 100%
+   tr        2.07x [2.07, 2.07]   tau 2.38   drafts 44.31   plain 31%   identical 100%
+   L0        1.97x [1.97, 1.97]   tau 2.07   drafts 7.00   plain 53%   identical 100%
+   L1        2.07x [2.07, 2.07]   tau 2.38   drafts 15.00   plain 62%   identical 100%
+   L2        2.58x [2.58, 2.58]   tau 3.10   drafts 37.80   plain 40%   identical 100%
+   L3        2.21x [2.21, 2.21]   tau 2.58   drafts 29.08   plain 50%   identical 100%
+   L4        2.20x [2.20, 2.20]   tau 2.58   drafts 28.67   plain 50%   identical 100%
+   o_cm      2.60x [2.60, 2.60]   tau 3.10   drafts 43.60   plain 30%   identical 100%
+   o_gtab    2.16x [2.16, 2.16]   tau 2.58   drafts 28.83   plain 50%   identical 100%
+   o_gbld    2.36x [2.36, 2.36]   tau 2.82   drafts 29.27   plain 45%   identical 100%
+   ratio L4/goose_off: 1.194 [1.194, 1.194]
+   ratio L0/goose_off: 1.070 [1.070, 1.070]
+MGSM|te (1 prompts, ladder; plain reply in MGSM|te script: n/a; mean prompt 495 tokens)
+   goose_off 3.49x [3.49, 3.49]   tau 6.20   drafts 42.80   plain 0%   identical 100%
+   tr        2.15x [2.15, 2.15]   tau 3.20   drafts 64.00   plain 0%   identical 100%
+   L0        3.50x [3.50, 3.50]   tau 7.00   drafts 42.80   plain 0%   identical 100%
+   L1        4.26x [4.26, 4.26]   tau 11.67   drafts 59.67   plain 0%   identical 100%
+   L2        4.22x [4.22, 4.22]   tau 11.67   drafts 64.00   plain 0%   identical 100%
+   L3        4.25x [4.25, 4.25]   tau 11.67   drafts 63.67   plain 0%   identical 100%
+   L4        4.29x [4.29, 4.29]   tau 11.67   drafts 62.00   plain 0%   identical 100%
+   o_cm      3.81x [3.81, 3.81]   tau 8.75   drafts 59.00   plain 0%   identical 100%
+   o_gtab    4.27x [4.27, 4.27]   tau 11.67   drafts 60.00   plain 0%   identical 100%
+   o_gbld    4.28x [4.28, 4.28]   tau 11.67   drafts 55.00   plain 0%   identical 100%
+   ratio L4/goose_off: 1.231 [1.231, 1.231]
+   ratio L0/goose_off: 1.004 [1.004, 1.004]
+NEWS|Telugu (1 prompts, ladder; plain reply in NEWS|Telugu script: n/a; mean prompt 353 tokens)
+   goose_off 4.53x [4.53, 4.53]   tau 7.75   drafts 41.00   plain 0%   identical 100%
+   tr        2.00x [2.00, 2.00]   tau 2.75   drafts 64.00   plain 0%   identical 100%
+   L0        4.52x [4.52, 4.52]   tau 16.50   drafts 41.00   plain 0%   identical 100%
+   L1        4.47x [4.47, 4.47]   tau 13.50   drafts 50.50   plain 0%   identical 100%
+   L2        4.34x [4.34, 4.34]   tau 13.50   drafts 64.00   plain 0%   identical 100%
+   L3        3.98x [3.98, 3.98]   tau 11.00   drafts 62.60   plain 0%   identical 100%
+   L4        5.13x [5.13, 5.13]   tau 11.00   drafts 61.33   plain 0%   identical 100%
+   o_cm      4.47x [4.47, 4.47]   tau 12.50   drafts 59.50   plain 0%   identical 100%
+   o_gtab    5.14x [5.14, 5.14]   tau 11.00   drafts 59.33   plain 0%   identical 100%
+   o_gbld    5.26x [5.26, 5.26]   tau 11.00   drafts 48.00   plain 0%   identical 100%
+   ratio L4/goose_off: 1.133 [1.133, 1.133]
+   ratio L0/goose_off: 0.997 [0.997, 0.997]
+
+GEOMEAN SB: goose_off 1.101x, tr 1.383x, L0 1.228x, L1 1.139x, L2 1.284x, L3 1.254x, L4 1.211x, o_cm 1.240x, o_gtab 1.181x, o_gbld 1.189x
+GEOMEAN CM: goose_off 2.532x, tr 2.110x, L0 2.624x, L1 2.972x, L2 3.299x, L3 3.064x, L4 3.070x, o_cm 3.149x, o_gtab 3.037x, o_gbld 3.176x
+GEOMEAN INDIC: goose_off 4.533x, tr 1.996x, L0 4.522x, L1 4.475x, L2 4.342x, L3 3.978x, L4 5.134x, o_cm 4.473x, o_gtab 5.144x, o_gbld 5.255x
+TOKENS PER ROUND (pooled): goose_off 2.46, tr 2.25, L0 2.61, L1 2.78, L2 3.20, L3 2.98, L4 3.05, o_cm 3.05, o_gtab 3.05, o_gbld 3.12
+HARNESS: tau L0 / goose_off = 1.061 (need 0.95-1.05) -> FAIL
+OURS > GOOSE: L4 >= goose_off in all groups [('SB', 1.101), ('CM', 1.213), ('INDIC', 1.133)] -> PASS
+STEP L1/L0 (spine cm -> pld): speed ratio per group [('SB', 0.928), ('CM', 1.133), ('INDIC', 0.99)], tau ratio 1.065 -> SMALL
+STEP L2/L1 (table goose -> tr): speed ratio per group [('SB', 1.127), ('CM', 1.11), ('INDIC', 0.97)], tau ratio 1.150 -> MATTERS
+STEP L3/L2 (builder goose -> ours): speed ratio per group [('SB', 0.977), ('CM', 0.929), ('INDIC', 0.916)], tau ratio 0.930 -> HURTS
+STEP L4/L3 (+ retrieval chains): speed ratio per group [('SB', 0.966), ('CM', 1.002), ('INDIC', 1.291)], tau ratio 1.024 -> SMALL
+LOO L4/o_cm (spine (pld vs cm)): speed ratio per group [('SB', 0.977), ('CM', 0.975), ('INDIC', 1.148)], tau ratio 1.000 -> SMALL
+LOO L4/o_gtab (table (tr vs goose)): speed ratio per group [('SB', 1.025), ('CM', 1.011), ('INDIC', 0.998)], tau ratio 1.000 -> SMALL
+LOO L4/o_gbld (builder (ours vs goose)): speed ratio per group [('SB', 1.019), ('CM', 0.967), ('INDIC', 0.977)], tau ratio 0.976 -> SMALL
+MAIN CAUSE: + retrieval chains (geomean speed ratio 1.077)
+FLOOR: below 0.97x in none -> PASS
+OFFICIAL EXACT: 0/0 differing outputs first differ at a near-tie -> PASS
+EXACT (ours): 0/0 differing outputs first differ at a near-tie -> PASS
+VERIFY COST (ms at 400 cached tokens; x q=1): q=1 60.3 (1.00), q=2 58.6 (0.97), q=4 58.1 (0.96), q=8 58.5 (0.97)
+keys 4, rows 4

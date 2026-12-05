@@ -1,0 +1,57 @@
+Exp20 (world): qwen3-4b fp16 on Tesla T4, final = per-language drafter choice, max chain 7, greedy, 32 new tokens.
+[world] target Qwen/Qwen3-4B, head AngelSlim/Qwen3-4B_eagle3, repaired head from /kaggle/input/datasets/kaggle-user/specdec-heads/4b/exp17_world; exp19 results /kaggle/input/datasets/kaggle-user/specdec-heads/exp19_4b/exp19_world
+DEV choice per language (default mix@1; switch if >= 1.03 x mix@1; Aya dev prompts):
+   English    head:0.98 mix@1:0.98 mix@2:0.98 mix@3:0.96  -> mix@1
+head settings: {'English': 0.6, 'Russian': 0.6, 'Arabic': 0.4, 'Thai': 0.4, 'Japanese': 0.6, 'Korean': 0.4, 'Vietnamese': 0.4}
+final choice: {'English': 'mix@1'}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (1 prompts, XL-Sum; plain reply in English script: 99%; mean prompt 352 tokens)
+   pld       1.93x [1.93, 1.93]   tau 2.21   drafts 6.00   plain 14%   identical 100%
+   big_pl    1.51x [1.51, 1.51]   tau 1.94   drafts 1.25   plain 50%   identical 100%
+   mix       1.83x [1.83, 1.83]   tau 2.21   drafts 6.29   plain 0%   identical 100%
+   final     1.83x [1.83, 1.83]   tau 2.21   drafts 6.29   plain 0%   identical 100%
+   ratio final/mix: 1.000 [1.000, 1.000]
+   ratio final/pld: 0.948 [0.948, 0.948]
+   ratio final/big_pl: 1.216 [1.216, 1.216]
+Russian (1 prompts, XL-Sum; plain reply in Russian script: 100%; mean prompt 352 tokens)
+   pld       2.71x [2.71, 2.71]   tau 3.44   drafts 5.44   plain 22%   identical 100%
+   big_pl    1.12x [1.12, 1.12]   tau 1.24   drafts 0.32   plain 76%   identical 100%
+   mix       2.53x [2.53, 2.53]   tau 3.44   drafts 5.44   plain 22%   identical 100%
+   final     2.53x [2.53, 2.53]   tau 3.44   drafts 5.44   plain 22%   identical 100%
+   ratio final/mix: 1.000 [1.000, 1.000]
+   ratio final/pld: 0.933 [0.933, 0.933]
+   ratio final/big_pl: 2.256 [2.256, 2.256]
+
+PHASE B: in domain (Aya test prompts)
+English (1 prompts, Aya; plain reply in English script: n/a; mean prompt 45 tokens)
+   pld       1.11x [1.11, 1.11]   tau 1.27   drafts 1.85   plain 73%   identical 100%
+   big_pl    1.34x [1.34, 1.34]   tau 1.55   drafts 0.75   plain 65%   identical 100%
+   mix       1.24x [1.24, 1.24]   tau 1.50   drafts 1.91   plain 64%   identical 100%
+   final     1.24x [1.24, 1.24]   tau 1.50   drafts 1.91   plain 64%   identical 100%
+   ratio final/mix: 1.000 [1.000, 1.000]
+   ratio final/pld: 1.121 [1.121, 1.121]
+   ratio final/big_pl: 0.925 [0.925, 0.925]
+Russian (1 prompts, Aya; plain reply in Russian script: n/a; mean prompt 48 tokens)
+   pld       0.96x [0.96, 0.96]   tau 1.00   drafts 0.88   plain 88%   identical 100%
+   big_pl    0.97x [0.97, 0.97]   tau 1.07   drafts 0.93   plain 73%   identical 100%
+   mix       1.06x [1.06, 1.06]   tau 1.14   drafts 1.29   plain 57%   identical 100%
+   final     1.06x [1.06, 1.06]   tau 1.14   drafts 1.29   plain 57%   identical 100%
+   ratio final/mix: 1.000 [1.000, 1.000]
+   ratio final/pld: 1.104 [1.104, 1.104]
+   ratio final/big_pl: 1.094 [1.094, 1.094]
+
+ENGLISH FIX (final 1.24x >= 0.98 x big_pl 1.34x) -> FAIL
+FINAL BEST (IN) (final >= 0.97 x max(pld, big_pl)): ['Russian'] (1 of 2, need 1) -> PASS
+FINAL BEST (OOD) (final >= 0.97 x max(pld, big_pl)): none (0 of 2, need 1) -> FAIL
+NO HARM: final < 0.97 x mix in none -> PASS
+REPLICATE A detail (exp20 mix / exp19 mix): English 1.28, Russian 1.36
+REPLICATE A (mix within +-10% of exp19): none (0 of 2, need 1) -> FAIL
+REPLICATE B detail (exp20 mix / exp19 mix): English 0.92, Russian 0.85
+REPLICATE B (mix within +-10% of exp19): ['English'] (1 of 2, need 1) -> PASS
+FLOOR: final < 0.97x in none -> PASS
+EXACT: every output identical to plain greedy -> PASS
+FINAL GAIN A (descriptive): English vs pld 0.95 [0.95, 0.95], vs mix 1.00; Russian vs pld 0.93 [0.93, 0.93], vs mix 1.00
+FINAL GAIN B (descriptive): English vs big_pl 0.92 [0.92, 0.92], vs mix 1.00; Russian vs big_pl 1.09 [1.09, 1.09], vs mix 1.00

@@ -1,0 +1,121 @@
+Exp18 (indic): qwen3-4b fp16 on Tesla T4, exp17 heads and gate settings, max chain 7, greedy, 128 new tokens.
+[indic] target Qwen/Qwen3-4B, head AngelSlim/Qwen3-4B_eagle3, repaired head from /kaggle/input/notebooks/kaggle-user/specdec-exp17/specdec_results/exp17_indic
+gate settings (exp17 choices.json): {'base': 0.4, 'perlang': {'English': 0.4, 'Hindi': 0.4, 'Bengali': 0.4, 'Tamil': 'fx', 'Telugu': 'fx', 'Marathi': 0.4, 'Hinglish': 0.4}}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (40 prompts, XL-Sum; plain reply in English script: 100%; mean prompt 344 tokens)
+   base_ad   1.34x [1.30, 1.38]   tau 1.54   drafts 1.21   plain 52%   identical 95%
+   ngram_ad  1.09x [1.07, 1.11]   tau 1.10   drafts 0.39   plain 79%   identical 95%
+   pld       1.37x [1.31, 1.44]   tau 1.48   drafts 4.92   plain 30%   identical 95%
+   big_pl    1.41x [1.35, 1.47]   tau 1.65   drafts 1.39   plain 48%   identical 98%
+   big_pld   1.19x [1.14, 1.24]   tau 1.26   drafts 1.67   plain 72%   identical 98%
+   ratio big_pl/base_ad: 1.052 [1.022, 1.086]
+   ratio big_pl/ngram_ad: 1.291 [1.235, 1.348]
+   ratio big_pl/pld: 1.027 [0.990, 1.062]
+   ratio big_pld/big_pl: 0.845 [0.806, 0.890]
+Hindi (40 prompts, XL-Sum; plain reply in Hindi script: 100%; mean prompt 352 tokens)
+   base_ad   1.16x [1.14, 1.19]   tau 1.32   drafts 1.48   plain 58%   identical 98%
+   ngram_ad  1.08x [1.07, 1.10]   tau 1.09   drafts 0.22   plain 85%   identical 98%
+   pld       3.07x [2.85, 3.33]   tau 3.47   drafts 6.66   plain 5%   identical 98%
+   big_pl    2.00x [1.91, 2.10]   tau 2.55   drafts 2.59   plain 32%   identical 98%
+   big_pld   2.20x [1.98, 2.49]   tau 2.38   drafts 3.05   plain 55%   identical 98%
+   ratio big_pl/base_ad: 1.721 [1.647, 1.793]
+   ratio big_pl/ngram_ad: 1.846 [1.756, 1.941]
+   ratio big_pl/pld: 0.650 [0.619, 0.682]
+   ratio big_pld/big_pl: 1.103 [1.015, 1.207]
+Bengali (40 prompts, XL-Sum; plain reply in Bengali script: 100%; mean prompt 353 tokens)
+   base_ad   1.01x [1.00, 1.02]   tau 1.07   drafts 0.38   plain 81%   identical 98%
+   ngram_ad  1.10x [1.09, 1.11]   tau 1.11   drafts 0.18   plain 85%   identical 100%
+   pld       3.62x [3.38, 3.89]   tau 4.11   drafts 6.78   plain 3%   identical 100%
+   big_pl    2.18x [2.08, 2.27]   tau 2.89   drafts 3.02   plain 23%   identical 98%
+   big_pld   2.71x [2.44, 3.03]   tau 2.99   drafts 3.66   plain 47%   identical 98%
+   ratio big_pl/base_ad: 2.163 [2.064, 2.259]
+   ratio big_pl/ngram_ad: 1.987 [1.895, 2.072]
+   ratio big_pl/pld: 0.603 [0.572, 0.632]
+   ratio big_pld/big_pl: 1.242 [1.145, 1.360]
+Tamil (40 prompts, XL-Sum; plain reply in Tamil script: 100%; mean prompt 352 tokens)
+   base_ad   1.01x [1.00, 1.02]   tau 1.09   drafts 0.70   plain 79%   identical 100%
+   ngram_ad  1.13x [1.11, 1.14]   tau 1.13   drafts 0.23   plain 82%   identical 95%
+   pld       3.73x [3.45, 4.05]   tau 4.27   drafts 6.90   plain 1%   identical 95%
+   big_pl    2.37x [2.27, 2.47]   tau 3.71   drafts 7.00   plain 0%   identical 98%
+   big_pld   3.76x [3.49, 4.07]   tau 4.34   drafts 7.00   plain 0%   identical 98%
+   ratio big_pl/base_ad: 2.352 [2.267, 2.443]
+   ratio big_pl/ngram_ad: 2.101 [2.012, 2.193]
+   ratio big_pl/pld: 0.635 [0.597, 0.670]
+   ratio big_pld/big_pl: 1.590 [1.514, 1.680]
+Telugu (40 prompts, XL-Sum; plain reply in Telugu script: 100%; mean prompt 353 tokens)
+   base_ad   1.02x [1.02, 1.03]   tau 1.13   drafts 0.86   plain 75%   identical 98%
+   ngram_ad  1.15x [1.13, 1.17]   tau 1.15   drafts 0.39   plain 73%   identical 98%
+   pld       4.13x [3.87, 4.39]   tau 4.78   drafts 6.91   plain 1%   identical 98%
+   big_pl    2.22x [2.15, 2.30]   tau 3.50   drafts 7.00   plain 0%   identical 98%
+   big_pld   4.13x [3.89, 4.37]   tau 4.84   drafts 7.00   plain 0%   identical 98%
+   ratio big_pl/base_ad: 2.173 [2.110, 2.250]
+   ratio big_pl/ngram_ad: 1.937 [1.869, 2.013]
+   ratio big_pl/pld: 0.539 [0.514, 0.565]
+   ratio big_pld/big_pl: 1.858 [1.780, 1.942]
+Marathi (40 prompts, XL-Sum; plain reply in Marathi script: 100%; mean prompt 353 tokens)
+   base_ad   1.18x [1.15, 1.21]   tau 1.32   drafts 1.11   plain 58%   identical 98%
+   ngram_ad  1.07x [1.05, 1.08]   tau 1.07   drafts 0.16   plain 88%   identical 92%
+   pld       3.14x [2.88, 3.42]   tau 3.53   drafts 6.74   plain 4%   identical 92%
+   big_pl    2.03x [1.92, 2.15]   tau 2.61   drafts 2.57   plain 31%   identical 98%
+   big_pld   2.28x [2.09, 2.52]   tau 2.47   drafts 3.16   plain 54%   identical 95%
+   ratio big_pl/base_ad: 1.715 [1.624, 1.814]
+   ratio big_pl/ngram_ad: 1.904 [1.791, 2.028]
+   ratio big_pl/pld: 0.647 [0.616, 0.678]
+   ratio big_pld/big_pl: 1.125 [1.064, 1.192]
+
+PHASE B: in domain (Aya test prompts)
+English (34 prompts, Aya; plain reply in English script: n/a; mean prompt 54 tokens)
+   pld       1.11x [1.05, 1.20]   tau 1.18   drafts 2.63   plain 62%   identical 91%
+   big_pl    1.43x [1.35, 1.52]   tau 1.67   drafts 1.55   plain 50%   identical 94%
+   big_pld   1.34x [1.27, 1.43]   tau 1.47   drafts 1.86   plain 57%   identical 91%
+   ratio big_pl/pld: 1.283 [1.196, 1.371]
+   ratio big_pld/big_pl: 0.939 [0.888, 0.986]
+Hindi (36 prompts, Aya; plain reply in Hindi script: n/a; mean prompt 96 tokens)
+   pld       1.47x [1.35, 1.61]   tau 1.56   drafts 4.47   plain 36%   identical 94%
+   big_pl    1.50x [1.43, 1.59]   tau 1.74   drafts 1.30   plain 57%   identical 94%
+   big_pld   1.35x [1.27, 1.46]   tau 1.41   drafts 1.59   plain 73%   identical 94%
+   ratio big_pl/pld: 1.020 [0.960, 1.078]
+   ratio big_pld/big_pl: 0.899 [0.871, 0.932]
+Bengali (40 prompts, Aya; plain reply in Bengali script: n/a; mean prompt 150 tokens)
+   pld       1.82x [1.65, 2.08]   tau 1.95   drafts 5.47   plain 21%   identical 95%
+   big_pl    1.71x [1.59, 1.88]   tau 2.03   drafts 1.73   plain 46%   identical 95%
+   big_pld   1.56x [1.43, 1.80]   tau 1.64   drafts 1.87   plain 70%   identical 98%
+   ratio big_pl/pld: 0.942 [0.883, 0.988]
+   ratio big_pld/big_pl: 0.912 [0.859, 0.976]
+Tamil (39 prompts, Aya; plain reply in Tamil script: n/a; mean prompt 126 tokens)
+   pld       2.29x [2.00, 2.67]   tau 2.44   drafts 5.72   plain 18%   identical 97%
+   big_pl    2.12x [1.93, 2.35]   tau 3.23   drafts 7.00   plain 0%   identical 100%
+   big_pld   2.43x [2.11, 2.85]   tau 2.83   drafts 6.98   plain 0%   identical 97%
+   ratio big_pl/pld: 0.926 [0.851, 1.000]
+   ratio big_pld/big_pl: 1.148 [1.072, 1.244]
+Telugu (40 prompts, Aya; plain reply in Telugu script: n/a; mean prompt 194 tokens)
+   pld       2.05x [1.87, 2.28]   tau 2.17   drafts 6.09   plain 13%   identical 100%
+   big_pl    1.81x [1.70, 1.93]   tau 2.73   drafts 7.00   plain 0%   identical 90%
+   big_pld   2.07x [1.89, 2.30]   tau 2.36   drafts 6.99   plain 0%   identical 90%
+   ratio big_pl/pld: 0.883 [0.828, 0.931]
+   ratio big_pld/big_pl: 1.147 [1.091, 1.211]
+Marathi (39 prompts, Aya; plain reply in Marathi script: n/a; mean prompt 107 tokens)
+   pld       1.89x [1.68, 2.19]   tau 2.03   drafts 5.11   plain 27%   identical 95%
+   big_pl    1.69x [1.57, 1.85]   tau 2.02   drafts 1.73   plain 51%   identical 97%
+   big_pld   1.71x [1.50, 2.00]   tau 1.80   drafts 2.10   plain 68%   identical 97%
+   ratio big_pl/pld: 0.895 [0.824, 0.954]
+   ratio big_pld/big_pl: 1.011 [0.926, 1.113]
+Hinglish (39 prompts, Aya; plain reply in Hinglish script: n/a; mean prompt 77 tokens)
+   pld       1.39x [1.24, 1.59]   tau 1.48   drafts 2.82   plain 59%   identical 100%
+   big_pl    1.42x [1.31, 1.57]   tau 1.69   drafts 1.89   plain 50%   identical 97%
+   big_pld   1.37x [1.25, 1.55]   tau 1.51   drafts 2.02   plain 62%   identical 100%
+   ratio big_pl/pld: 1.020 [0.939, 1.121]
+   ratio big_pld/big_pl: 0.963 [0.912, 1.017]
+
+OOD ABOVE 1 (big_pl lower bound > 1.0x): ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi'] (5 of 5, need 4) -> PASS
+OOD REPAIR (big_pl >= 1.10 x base_ad): ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi'] (5 of 5, need 4) -> PASS
+OOD RETAIN (big_pl OOD >= 0.80 x in-domain): ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi'] (5 of 5, need 4) -> PASS
+OOD VS NGRAM (big_pl > ngram_ad): ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi'] (5 of 5, need 4) -> PASS
+VS PLD (IN) (big_pl > pld): ['Hindi', 'Hinglish'] (2 of 6, need 5) -> FAIL
+VS PLD (OOD) (big_pl > pld): none (0 of 5, need 4) -> FAIL
+FLOOR: big_pl < 0.97x in none -> PASS
+EXACT: 39/39 differing outputs first differ at a near-tie; median gap 0.031 -> PASS
+HYBRID (descriptive, big_pld / big_pl): English A 0.85, Hindi A 1.10, Bengali A 1.24, Tamil A 1.59, Telugu A 1.86, Marathi A 1.12, English B 0.94, Hindi B 0.90, Bengali B 0.91, Tamil B 1.15, Telugu B 1.15, Marathi B 1.01, Hinglish B 0.96

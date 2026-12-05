@@ -1,0 +1,14 @@
+tau per group (geomean over keys); ratio vs cap1r
+CHAT-EN   cr 1.311 cap1r 1.362 | c2r x1.000 c2r16 x1.000 ladder x1.000 ladder48 x1.000 c1r4 x1.002
+CHAT-XX   cr 2.071 cap1r 2.169 | c2r x1.004 c2r16 x1.005 ladder x1.004 ladder48 x1.006 c1r4 x1.000
+CODE      cr 2.564 cap1r 2.679 | c2r x0.984 c2r16 x0.990 ladder x0.992 ladder48 x1.000 c1r4 x1.002
+MATH      cr 2.697 cap1r 2.816 | c2r x1.004 c2r16 x1.006 ladder x1.008 ladder48 x1.003 c1r4 x0.997
+NEWS-EN   cr 1.796 cap1r 1.900 | c2r x0.996 c2r16 x0.995 ladder x0.998 ladder48 x0.995 c1r4 x0.993
+NEWS-XX   cr 4.089 cap1r 4.177 | c2r x0.996 c2r16 x0.999 ladder x0.997 ladder48 x1.012 c1r4 x0.998
+SB        cr 1.466 cap1r 1.529 | c2r x1.005 c2r16 x1.004 ladder x1.003 ladder48 x1.002 c1r4 x1.000
+TRANS-XX  cr 1.509 cap1r 1.578 | c2r x1.007 c2r16 x1.007 ladder x1.009 ladder48 x1.008 c1r4 x1.000
+c2r: min x0.984 geomean x0.999 -> no
+c2r16: min x0.990 geomean x1.001 -> no
+ladder: min x0.992 geomean x1.001 -> no
+ladder48: min x0.995 geomean x1.003 -> no
+c1r4: min x0.993 geomean x0.999 -> no

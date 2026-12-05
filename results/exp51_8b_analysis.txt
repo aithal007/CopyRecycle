@@ -1,0 +1,11 @@
+Exp51 sampling (T=0.7, top-p 0.8, top-k 20): 664 prompts, 56 keys, folders ['results/kaggle_exp51_qwen3_8b_k0/specdec_results/exp51_qwen3-8b_s0of2', 'results/kaggle_exp51_qwen3_8b_k1/specdec_results/exp51_qwen3-8b_s1of2']
+GROUP NEWS-EN (1 keys): pld 1.30x, goose 1.66x, tr 1.73x, L4 1.60x, L4cap 1.72x | tau pld 1.44 goose 2.12 tr 2.35 L4 2.17 L4cap 2.35 | L4cap vs best (tr) 0.993 [0.955, 1.036] LOSS
+GROUP NEWS-XX (11 keys): pld 2.31x, goose 2.78x, tr 1.86x, L4 2.95x, L4cap 2.99x | tau pld 2.89 goose 4.71 tr 2.73 L4 5.34 L4cap 5.28 | L4cap vs best (goose) 1.072 [1.042, 1.100] win
+GROUP CHAT-EN (1 keys): pld 1.05x, goose 1.42x, tr 1.58x, L4 1.36x, L4cap 1.51x | tau pld 1.14 goose 1.69 tr 2.06 L4 1.74 L4cap 1.99 | L4cap vs best (tr) 0.955 [0.912, 1.004] LOSS
+GROUP CHAT-XX (12 keys): pld 1.43x, goose 1.98x, tr 1.78x, L4 2.04x, L4cap 2.11x | tau pld 1.98 goose 3.46 tr 2.50 L4 3.81 L4cap 3.76 | L4cap vs best (goose) 1.065 [1.036, 1.095] win
+GROUP TRANS-XX (11 keys): pld 1.08x, goose 1.64x, tr 1.75x, L4 1.64x, L4cap 1.72x | tau pld 1.17 goose 2.20 tr 2.44 L4 2.25 L4cap 2.38 | L4cap vs best (tr) 0.983 [0.970, 0.998] LOSS
+GROUP CM (7 keys): pld 1.69x, goose 2.26x, tr 2.09x, L4 2.52x, L4cap 2.60x | tau pld 2.00 goose 3.14 tr 2.93 L4 3.88 L4cap 3.92 | L4cap vs best (goose) 1.147 [1.122, 1.173] win
+GROUP SB (13 keys): pld 1.17x, goose 1.54x, tr 1.73x, L4 1.60x, L4cap 1.68x | tau pld 1.28 goose 1.98 tr 2.39 L4 2.19 L4cap 2.32 | L4cap vs best (tr) 0.973 [0.957, 0.990] LOSS
+MAIN-SAMPLE (NEWS-XX, CHAT-XX, CM): PASS
+FLOOR (L4cap >= 0.97x plain in every group): PASS
+ROUTER (reported): L4cap / L4 geomean over groups 1.051

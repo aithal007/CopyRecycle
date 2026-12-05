@@ -1,0 +1,11 @@
+Exp38 lang: Qwen3-4B, geomean over non-English languages
+
+GEOMEAN world news: ours_g 3.465x, ours_h 3.341x, ours_h_nc 3.421x, sssd_off 2.800x
+H >= SSSD (world news): 1 of 1, need 0 -> PASS
+GEOMEAN world chat: ours_g 1.365x, ours_h 1.418x, ours_h_nc 0.952x, sssd_off 1.506x
+H >= SSSD (world chat): 0 of 1, need 0 -> PASS
+H KEEPS COPY: ratios ours_h/ours_g [(('world', 'news'), 0.964), (('world', 'chat'), 1.039)] -> FAIL
+H HELPS -> PASS
+FLOOR: below 0.97x in ['world chat Russian ours_h_nc'] -> FAIL
+OFFICIAL EXACT: 0/0 differing outputs first differ at a near-tie -> PASS
+EXACT (ours): 0/0 differing outputs first differ at a near-tie -> PASS

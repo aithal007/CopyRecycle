@@ -1,0 +1,65 @@
+Exp30 (sweep): qwen3-4b fp16 on Tesla T4 x 1; greedy; no corpus.
+verify cost, cache 400: q=1 68.2 ms, q=2 66.3 ms, q=4 64.8 ms, q=8 63.6 ms, q=16 63.6 ms, q=24 69.7 ms, q=32 71.6 ms, q=48 78.0 ms, q=64 81.8 ms, q=96 100.0 ms, q=128 104.2 ms, q=192 153.3 ms, q=256 179.6 ms
+verify cost, cache 1000: q=1 73.4 ms, q=2 66.3 ms, q=4 66.8 ms, q=8 68.7 ms, q=16 74.1 ms, q=24 79.9 ms, q=32 81.2 ms, q=48 86.7 ms, q=64 87.2 ms, q=96 105.3 ms, q=128 115.4 ms, q=192 167.6 ms, q=256 198.3 ms
+VERIFY FLAT: q=64 81.8 ms <= 1.25 x q=1 68.2 ms -> PASS
+
+PHASE news
+English (20 prompts, XL-Sum; plain reply in English script: n/a; mean prompt 344 tokens)
+   sssd16    1.52x [1.43, 1.62]   tau 1.63   drafts 11.72   plain 26%   identical 100%
+   sssd64    1.44x [1.35, 1.54]   tau 1.69   drafts 37.74   plain 27%   identical 95%
+   sssd128   1.21x [1.13, 1.30]   tau 1.72   drafts 60.19   plain 28%   identical 100%
+   ours8     1.43x [1.36, 1.50]   tau 1.52   drafts 3.07   plain 25%   identical 100%
+   ours16    1.49x [1.40, 1.57]   tau 1.59   drafts 6.02   plain 26%   identical 95%
+   ours32    1.50x [1.41, 1.59]   tau 1.63   drafts 11.84   plain 27%   identical 100%
+   ours64    1.50x [1.41, 1.61]   tau 1.67   drafts 23.31   plain 27%   identical 95%
+   ours128   1.43x [1.34, 1.53]   tau 1.69   drafts 38.02   plain 28%   identical 95%
+Hindi (20 prompts, XL-Sum; plain reply in Hindi script: n/a; mean prompt 352 tokens)
+   sssd16    3.95x [3.49, 4.48]   tau 4.84   drafts 15.70   plain 1%   identical 100%
+   sssd64    4.07x [3.53, 4.76]   tau 5.87   drafts 49.95   plain 1%   identical 100%
+   sssd128   3.40x [2.89, 4.07]   tau 6.14   drafts 79.51   plain 1%   identical 100%
+   ours8     2.74x [2.55, 2.94]   tau 3.11   drafts 4.35   plain 0%   identical 100%
+   ours16    3.52x [3.20, 3.89]   tau 4.15   drafts 8.84   plain 0%   identical 100%
+   ours32    4.07x [3.60, 4.58]   tau 5.03   drafts 17.92   plain 1%   identical 100%
+   ours64    4.39x [3.86, 5.06]   tau 5.77   drafts 35.89   plain 1%   identical 100%
+   ours128   4.10x [3.59, 4.74]   tau 6.23   drafts 59.70   plain 1%   identical 100%
+Bengali (20 prompts, XL-Sum; plain reply in Bengali script: n/a; mean prompt 353 tokens)
+   sssd16    4.63x [4.09, 5.28]   tau 5.74   drafts 15.79   plain 1%   identical 95%
+   sssd64    4.90x [4.26, 5.71]   tau 7.25   drafts 50.32   plain 1%   identical 95%
+   sssd128   4.13x [3.53, 4.97]   tau 7.52   drafts 81.03   plain 1%   identical 100%
+   ours8     3.05x [2.85, 3.28]   tau 3.43   drafts 4.41   plain 1%   identical 95%
+   ours16    3.99x [3.60, 4.46]   tau 4.74   drafts 8.98   plain 1%   identical 100%
+   ours32    4.78x [4.21, 5.51]   tau 6.00   drafts 18.35   plain 1%   identical 95%
+   ours64    5.19x [4.53, 6.06]   tau 7.08   drafts 37.36   plain 1%   identical 90%
+   ours128   4.82x [4.20, 5.65]   tau 7.64   drafts 61.74   plain 1%   identical 95%
+Tamil (20 prompts, XL-Sum; plain reply in Tamil script: n/a; mean prompt 352 tokens)
+   sssd16    4.92x [4.32, 5.67]   tau 6.32   drafts 15.77   plain 1%   identical 95%
+   sssd64    5.03x [4.28, 6.09]   tau 7.49   drafts 48.54   plain 1%   identical 95%
+   sssd128   4.32x [3.60, 5.31]   tau 7.85   drafts 75.86   plain 1%   identical 90%
+   ours8     3.14x [2.91, 3.41]   tau 3.56   drafts 4.37   plain 1%   identical 100%
+   ours16    4.11x [3.72, 4.59]   tau 4.92   drafts 8.85   plain 1%   identical 100%
+   ours32    4.98x [4.37, 5.79]   tau 6.46   drafts 18.06   plain 1%   identical 95%
+   ours64    5.52x [4.75, 6.55]   tau 7.70   drafts 36.67   plain 1%   identical 95%
+   ours128   5.13x [4.40, 6.12]   tau 8.02   drafts 58.80   plain 1%   identical 95%
+Telugu (20 prompts, XL-Sum; plain reply in Telugu script: n/a; mean prompt 353 tokens)
+   sssd16    5.23x [4.71, 5.85]   tau 6.85   drafts 15.80   plain 1%   identical 100%
+   sssd64    5.78x [5.02, 6.80]   tau 9.11   drafts 48.78   plain 0%   identical 100%
+   sssd128   5.08x [4.31, 6.10]   tau 9.52   drafts 71.73   plain 0%   identical 100%
+   ours8     3.25x [3.06, 3.45]   tau 3.75   drafts 4.35   plain 0%   identical 100%
+   ours16    4.44x [4.11, 4.83]   tau 5.41   drafts 8.84   plain 0%   identical 100%
+   ours32    5.43x [4.88, 6.12]   tau 7.28   drafts 18.02   plain 0%   identical 100%
+   ours64    6.22x [5.45, 7.18]   tau 9.32   drafts 36.91   plain 0%   identical 100%
+   ours128   5.84x [5.05, 6.87]   tau 9.72   drafts 57.93   plain 0%   identical 100%
+Marathi (20 prompts, XL-Sum; plain reply in Marathi script: n/a; mean prompt 353 tokens)
+   sssd16    4.15x [3.74, 4.68]   tau 5.04   drafts 15.61   plain 2%   identical 100%
+   sssd64    4.19x [3.72, 4.82]   tau 6.03   drafts 48.46   plain 2%   identical 95%
+   sssd128   3.63x [3.17, 4.24]   tau 6.49   drafts 75.73   plain 2%   identical 90%
+   ours8     2.93x [2.76, 3.12]   tau 3.28   drafts 4.35   plain 1%   identical 85%
+   ours16    3.78x [3.45, 4.18]   tau 4.45   drafts 8.95   plain 1%   identical 90%
+   ours32    4.29x [3.88, 4.82]   tau 5.33   drafts 18.21   plain 1%   identical 90%
+   ours64    4.59x [4.13, 5.22]   tau 6.11   drafts 36.59   plain 2%   identical 95%
+   ours128   4.34x [3.86, 4.99]   tau 6.64   drafts 59.89   plain 1%   identical 95%
+
+GEOMEAN Indic news: sssd16 4.553x, sssd64 4.756x, sssd128 4.070x, ours8 3.018x, ours16 3.956x, ours32 4.683x, ours64 5.143x, ours128 4.807x
+BIG TREES PAY: best ours budget 64 (>= 32) -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT: 15/15 differing outputs first differ at a near-tie -> PASS

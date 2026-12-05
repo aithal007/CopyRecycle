@@ -1,0 +1,195 @@
+Exp23 (world): qwen3-1.7b fp16 on Tesla T4; fertility-aware draft tree (L long copy, W PPM n-gram tree G=8, S cost-gated sources); greedy, 128 new tokens.
+[world] target Qwen/Qwen3-1.7B, head AngelSlim/Qwen3-1.7B_eagle3, repaired head from /kaggle/input/datasets/kaggle-user/specdec-heads/17b/exp16_world
+[world] calibration: t_step 50.5 ms, forward times q=1: 50.5 ms, q=8: 48.5 ms, q=32: 47.3 ms, LAMBDA 0.0000 steps per tree token
+copy cap per language (first prompt): {'English': 7, 'Russian': 7, 'Arabic': 7, 'Thai': 16, 'Japanese': 17, 'Korean': 7, 'Vietnamese': 7}
+rounds with a source gated out: {'LWS_True': {'ngram': 5640, 'head': 16396, 'pld': 8310}, 'LWS_False': {}}
+head settings: {'English': 0.6, 'Russian': 0.6, 'Arabic': 0.8, 'Thai': 0.4, 'Japanese': 0.6, 'Korean': 0.4, 'Vietnamese': 0.6}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (40 prompts, XL-Sum; plain reply in English script: 100%; mean prompt 344 tokens)
+   pld       1.33x [1.27, 1.39]   tau 1.44   drafts 5.05   plain 28%   identical 90%
+   unispec   1.51x [1.44, 1.59]   tau 1.51   drafts 5.42   plain 29%   identical 88%
+   tree3     1.45x [1.39, 1.52]   tau 1.68   drafts 5.57   plain 19%   identical 88%
+   L         1.44x [1.38, 1.51]   tau 1.68   drafts 5.57   plain 19%   identical 88%
+   LW        1.53x [1.46, 1.59]   tau 1.77   drafts 10.25   plain 9%   identical 88%
+   LWS       1.43x [1.36, 1.51]   tau 1.53   drafts 6.59   plain 21%   identical 88%
+   ratio L/tree3: 0.994 [0.985, 1.002]
+   ratio LW/L: 1.057 [1.042, 1.072]
+   ratio LWS/LW: 0.937 [0.913, 0.960]
+   ratio LWS/unispec: 0.946 [0.922, 0.967]
+   ratio LWS/pld: 1.078 [1.051, 1.105]
+Russian (40 prompts, XL-Sum; plain reply in Russian script: 97%; mean prompt 347 tokens)
+   pld       2.05x [1.92, 2.19]   tau 2.25   drafts 4.89   plain 30%   identical 95%
+   unispec   2.28x [2.14, 2.43]   tau 2.31   drafts 5.25   plain 31%   identical 98%
+   tree3     2.11x [1.99, 2.23]   tau 2.42   drafts 6.32   plain 19%   identical 95%
+   L         2.10x [1.98, 2.23]   tau 2.42   drafts 6.32   plain 19%   identical 95%
+   LW        2.22x [2.09, 2.35]   tau 2.58   drafts 11.50   plain 3%   identical 95%
+   LWS       2.14x [2.00, 2.29]   tau 2.36   drafts 7.64   plain 20%   identical 95%
+   ratio L/tree3: 0.999 [0.993, 1.004]
+   ratio LW/L: 1.057 [1.042, 1.074]
+   ratio LWS/LW: 0.964 [0.943, 0.982]
+   ratio LWS/unispec: 0.938 [0.916, 0.962]
+   ratio LWS/pld: 1.044 [1.022, 1.068]
+Arabic (40 prompts, XL-Sum; plain reply in Arabic script: 100%; mean prompt 352 tokens)
+   pld       1.82x [1.72, 1.93]   tau 1.99   drafts 5.20   plain 26%   identical 92%
+   unispec   2.01x [1.91, 2.12]   tau 2.02   drafts 5.64   plain 26%   identical 85%
+   tree3     1.81x [1.72, 1.91]   tau 2.07   drafts 6.31   plain 17%   identical 90%
+   L         1.82x [1.73, 1.91]   tau 2.07   drafts 6.31   plain 17%   identical 90%
+   LW        1.93x [1.84, 2.03]   tau 2.22   drafts 11.79   plain 3%   identical 88%
+   LWS       1.86x [1.76, 1.97]   tau 2.03   drafts 7.51   plain 17%   identical 92%
+   ratio L/tree3: 1.003 [0.995, 1.012]
+   ratio LW/L: 1.063 [1.046, 1.081]
+   ratio LWS/LW: 0.964 [0.943, 0.984]
+   ratio LWS/unispec: 0.926 [0.899, 0.955]
+   ratio LWS/pld: 1.024 [1.002, 1.053]
+Thai (40 prompts, XL-Sum; plain reply in Thai script: 99%; mean prompt 352 tokens)
+   pld       2.56x [2.39, 2.76]   tau 2.85   drafts 6.09   plain 13%   identical 100%
+   unispec   2.88x [2.72, 3.08]   tau 2.93   drafts 6.64   plain 13%   identical 98%
+   tree3     2.77x [2.65, 2.93]   tau 3.45   drafts 10.24   plain 4%   identical 95%
+   L         2.96x [2.79, 3.17]   tau 3.78   drafts 15.65   plain 4%   identical 98%
+   LW        3.18x [3.02, 3.39]   tau 4.12   drafts 19.24   plain 0%   identical 95%
+   LWS       3.25x [3.04, 3.52]   tau 3.83   drafts 16.28   plain 4%   identical 95%
+   ratio L/tree3: 1.067 [1.048, 1.090]
+   ratio LW/L: 1.074 [1.054, 1.095]
+   ratio LWS/LW: 1.024 [0.985, 1.062]
+   ratio LWS/unispec: 1.129 [1.081, 1.179]
+   ratio LWS/pld: 1.272 [1.222, 1.325]
+Japanese (40 prompts, XL-Sum; plain reply in Japanese script: 99%; mean prompt 352 tokens)
+   pld       1.94x [1.84, 2.03]   tau 2.12   drafts 5.37   plain 23%   identical 90%
+   unispec   2.18x [2.08, 2.28]   tau 2.20   drafts 5.78   plain 25%   identical 92%
+   tree3     1.96x [1.87, 2.06]   tau 2.25   drafts 6.35   plain 15%   identical 90%
+   L         2.01x [1.90, 2.12]   tau 2.33   drafts 14.66   plain 15%   identical 90%
+   LW        2.23x [2.12, 2.35]   tau 2.61   drafts 20.41   plain 2%   identical 90%
+   LWS       2.18x [2.06, 2.29]   tau 2.38   drafts 15.28   plain 6%   identical 92%
+   ratio L/tree3: 1.026 [1.014, 1.037]
+   ratio LW/L: 1.110 [1.090, 1.130]
+   ratio LWS/LW: 0.975 [0.960, 0.988]
+   ratio LWS/unispec: 0.999 [0.975, 1.025]
+   ratio LWS/pld: 1.122 [1.093, 1.153]
+Korean (39 prompts, XL-Sum; plain reply in Korean script: 99%; mean prompt 352 tokens)
+   pld       2.16x [2.04, 2.28]   tau 2.36   drafts 5.38   plain 23%   identical 97%
+   unispec   2.43x [2.31, 2.55]   tau 2.45   drafts 5.81   plain 24%   identical 95%
+   tree3     2.21x [2.10, 2.31]   tau 2.61   drafts 7.60   plain 10%   identical 97%
+   L         2.21x [2.10, 2.31]   tau 2.61   drafts 7.60   plain 10%   identical 97%
+   LW        2.42x [2.32, 2.53]   tau 2.89   drafts 12.65   plain 0%   identical 92%
+   LWS       2.38x [2.27, 2.50]   tau 2.66   drafts 9.82   plain 7%   identical 97%
+   ratio L/tree3: 1.003 [0.996, 1.010]
+   ratio LW/L: 1.094 [1.078, 1.111]
+   ratio LWS/LW: 0.983 [0.964, 1.003]
+   ratio LWS/unispec: 0.981 [0.953, 1.015]
+   ratio LWS/pld: 1.103 [1.072, 1.138]
+Vietnamese (40 prompts, XL-Sum; plain reply in Vietnamese script: 100%; mean prompt 351 tokens)
+   pld       1.86x [1.76, 1.98]   tau 2.02   drafts 5.39   plain 23%   identical 88%
+   unispec   2.12x [2.00, 2.24]   tau 2.12   drafts 5.83   plain 24%   identical 88%
+   tree3     1.93x [1.83, 2.04]   tau 2.21   drafts 6.74   plain 11%   identical 85%
+   L         1.95x [1.85, 2.05]   tau 2.21   drafts 6.74   plain 11%   identical 85%
+   LW        2.07x [1.98, 2.18]   tau 2.38   drafts 12.42   plain 0%   identical 82%
+   LWS       2.01x [1.90, 2.14]   tau 2.18   drafts 8.96   plain 9%   identical 88%
+   ratio L/tree3: 1.007 [0.998, 1.015]
+   ratio LW/L: 1.065 [1.046, 1.085]
+   ratio LWS/LW: 0.968 [0.945, 0.992]
+   ratio LWS/unispec: 0.948 [0.921, 0.974]
+   ratio LWS/pld: 1.078 [1.051, 1.106]
+
+PHASE B: in domain (Aya test prompts)
+English (39 prompts, Aya; plain reply in English script: n/a; mean prompt 54 tokens)
+   pld       1.16x [1.07, 1.26]   tau 1.25   drafts 2.77   plain 60%   identical 97%
+   unispec   1.27x [1.18, 1.40]   tau 1.27   drafts 2.97   plain 61%   identical 97%
+   tree3     1.42x [1.32, 1.56]   tau 1.62   drafts 3.55   plain 37%   identical 97%
+   L         1.41x [1.31, 1.55]   tau 1.62   drafts 3.55   plain 37%   identical 97%
+   LW        1.65x [1.50, 1.86]   tau 1.92   drafts 8.76   plain 11%   identical 100%
+   LWS       1.56x [1.39, 1.77]   tau 1.67   drafts 4.97   plain 35%   identical 92%
+   ratio L/tree3: 0.997 [0.989, 1.004]
+   ratio LW/L: 1.171 [1.092, 1.287]
+   ratio LWS/LW: 0.941 [0.904, 0.983]
+   ratio LWS/unispec: 1.221 [1.104, 1.383]
+   ratio LWS/pld: 1.347 [1.223, 1.522]
+Russian (38 prompts, Aya; plain reply in Russian script: n/a; mean prompt 80 tokens)
+   pld       1.32x [1.17, 1.56]   tau 1.44   drafts 2.24   plain 67%   identical 95%
+   unispec   1.46x [1.28, 1.73]   tau 1.46   drafts 2.37   plain 68%   identical 95%
+   tree3     1.64x [1.44, 1.94]   tau 1.87   drafts 4.08   plain 37%   identical 95%
+   L         1.65x [1.44, 1.95]   tau 1.87   drafts 4.08   plain 37%   identical 95%
+   LW        2.20x [1.85, 2.67]   tau 2.53   drafts 9.72   plain 2%   identical 89%
+   LWS       2.26x [1.85, 2.83]   tau 2.39   drafts 7.46   plain 12%   identical 89%
+   ratio L/tree3: 1.004 [0.997, 1.013]
+   ratio LW/L: 1.335 [1.203, 1.488]
+   ratio LWS/LW: 1.030 [0.986, 1.089]
+   ratio LWS/unispec: 1.553 [1.313, 1.834]
+   ratio LWS/pld: 1.714 [1.448, 2.019]
+Arabic (39 prompts, Aya; plain reply in Arabic script: n/a; mean prompt 65 tokens)
+   pld       1.26x [1.18, 1.36]   tau 1.37   drafts 2.45   plain 64%   identical 95%
+   unispec   1.38x [1.29, 1.49]   tau 1.39   drafts 2.65   plain 65%   identical 95%
+   tree3     1.55x [1.46, 1.68]   tau 1.76   drafts 4.68   plain 32%   identical 87%
+   L         1.55x [1.45, 1.67]   tau 1.76   drafts 4.68   plain 32%   identical 87%
+   LW        1.94x [1.75, 2.20]   tau 2.22   drafts 10.02   plain 2%   identical 95%
+   LWS       1.92x [1.73, 2.19]   tau 2.04   drafts 8.09   plain 8%   identical 90%
+   ratio L/tree3: 0.997 [0.989, 1.008]
+   ratio LW/L: 1.252 [1.159, 1.380]
+   ratio LWS/LW: 0.992 [0.951, 1.025]
+   ratio LWS/unispec: 1.395 [1.235, 1.635]
+   ratio LWS/pld: 1.530 [1.356, 1.792]
+Thai (38 prompts, Aya; plain reply in Thai script: n/a; mean prompt 85 tokens)
+   pld       1.40x [1.32, 1.50]   tau 1.52   drafts 3.11   plain 55%   identical 89%
+   unispec   1.54x [1.45, 1.64]   tau 1.53   drafts 3.36   plain 56%   identical 89%
+   tree3     2.17x [2.02, 2.34]   tau 2.59   drafts 7.93   plain 15%   identical 87%
+   L         2.18x [2.01, 2.36]   tau 2.61   drafts 8.59   plain 14%   identical 87%
+   LW        2.59x [2.38, 2.82]   tau 3.16   drafts 12.16   plain 2%   identical 89%
+   LWS       2.67x [2.43, 2.94]   tau 2.88   drafts 9.61   plain 5%   identical 87%
+   ratio L/tree3: 1.003 [0.992, 1.017]
+   ratio LW/L: 1.189 [1.138, 1.254]
+   ratio LWS/LW: 1.031 [0.986, 1.065]
+   ratio LWS/unispec: 1.738 [1.582, 1.914]
+   ratio LWS/pld: 1.906 [1.737, 2.104]
+Japanese (39 prompts, Aya; plain reply in Japanese script: n/a; mean prompt 99 tokens)
+   pld       1.38x [1.31, 1.46]   tau 1.49   drafts 3.26   plain 53%   identical 87%
+   unispec   1.54x [1.47, 1.63]   tau 1.54   drafts 3.43   plain 55%   identical 92%
+   tree3     1.67x [1.56, 1.80]   tau 1.91   drafts 5.03   plain 28%   identical 92%
+   L         1.67x [1.56, 1.80]   tau 1.92   drafts 7.96   plain 29%   identical 92%
+   LW        1.97x [1.85, 2.09]   tau 2.28   drafts 13.50   plain 3%   identical 90%
+   LWS       1.99x [1.88, 2.13]   tau 2.11   drafts 9.76   plain 3%   identical 92%
+   ratio L/tree3: 0.998 [0.990, 1.008]
+   ratio LW/L: 1.178 [1.142, 1.212]
+   ratio LWS/LW: 1.013 [0.994, 1.031]
+   ratio LWS/unispec: 1.293 [1.235, 1.353]
+   ratio LWS/pld: 1.447 [1.377, 1.519]
+Korean (39 prompts, Aya; plain reply in Korean script: n/a; mean prompt 91 tokens)
+   pld       1.27x [1.19, 1.37]   tau 1.37   drafts 2.67   plain 61%   identical 95%
+   unispec   1.40x [1.32, 1.51]   tau 1.40   drafts 2.82   plain 63%   identical 87%
+   tree3     1.73x [1.58, 1.96]   tau 1.99   drafts 5.31   plain 24%   identical 97%
+   L         1.73x [1.58, 1.96]   tau 1.99   drafts 5.31   plain 24%   identical 97%
+   LW        2.25x [2.00, 2.56]   tau 2.66   drafts 10.73   plain 0%   identical 90%
+   LWS       2.38x [2.06, 2.84]   tau 2.54   drafts 8.61   plain 2%   identical 95%
+   ratio L/tree3: 1.002 [0.997, 1.007]
+   ratio LW/L: 1.301 [1.157, 1.450]
+   ratio LWS/LW: 1.060 [1.004, 1.153]
+   ratio LWS/unispec: 1.705 [1.450, 2.070]
+   ratio LWS/pld: 1.880 [1.605, 2.272]
+Vietnamese (40 prompts, Aya; plain reply in Vietnamese script: n/a; mean prompt 72 tokens)
+   pld       1.24x [1.19, 1.31]   tau 1.33   drafts 2.47   plain 64%   identical 98%
+   unispec   1.36x [1.30, 1.44]   tau 1.35   drafts 2.63   plain 65%   identical 95%
+   tree3     1.44x [1.37, 1.52]   tau 1.60   drafts 4.31   plain 31%   identical 100%
+   L         1.44x [1.38, 1.52]   tau 1.60   drafts 4.31   plain 31%   identical 100%
+   LW        1.76x [1.67, 1.87]   tau 1.97   drafts 10.37   plain 1%   identical 95%
+   LWS       1.77x [1.67, 1.88]   tau 1.82   drafts 8.30   plain 3%   identical 98%
+   ratio L/tree3: 0.999 [0.992, 1.006]
+   ratio LW/L: 1.224 [1.192, 1.260]
+   ratio LWS/LW: 1.003 [0.984, 1.019]
+   ratio LWS/unispec: 1.303 [1.226, 1.381]
+   ratio LWS/pld: 1.425 [1.345, 1.508]
+
+LONG NO HARM (OOD) (L >= 0.98 x tree3): ['English', 'Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (7 of 7, need 6) -> PASS
+LONG NO HARM (IN) (L >= 0.98 x tree3): ['English', 'Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (7 of 7, need 6) -> PASS
+WIDE GAIN (OOD) (LW >= 1.02 x L): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+GATE NO HARM (OOD) (LWS >= 0.98 x LW): ['Thai', 'Korean'] (2 of 7, need 6) -> FAIL
+GATE NO HARM (IN) (LWS >= 0.98 x LW): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 7, need 6) -> PASS
+NEWS FIX (OOD) (LWS >= 0.98 x max(pld, unispec)): ['Thai', 'Japanese', 'Korean'] (3 of 6, need 5) -> FAIL
+CHAT KEEP (IN) (LWS >= 0.98 x tree3): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+VS UNISPEC (IN) (LWS > unispec): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT: 180/181 differing outputs first differ at a near-tie; median gap 0.016 -> PASS
+GAINS A (descriptive): English L/tree3 0.99 [0.99, 1.00], LW/L 1.06 [1.04, 1.07], LWS/LW 0.94 [0.91, 0.96], LWS/unispec 0.95 [0.92, 0.97]; Russian L/tree3 1.00 [0.99, 1.00], LW/L 1.06 [1.04, 1.07], LWS/LW 0.96 [0.94, 0.98], LWS/unispec 0.94 [0.92, 0.96]; Arabic L/tree3 1.00 [1.00, 1.01], LW/L 1.06 [1.05, 1.08], LWS/LW 0.96 [0.94, 0.98], LWS/unispec 0.93 [0.90, 0.96]; Thai L/tree3 1.07 [1.05, 1.09], LW/L 1.07 [1.05, 1.10], LWS/LW 1.02 [0.98, 1.06], LWS/unispec 1.13 [1.08, 1.18]; Japanese L/tree3 1.03 [1.01, 1.04], LW/L 1.11 [1.09, 1.13], LWS/LW 0.97 [0.96, 0.99], LWS/unispec 1.00 [0.97, 1.02]; Korean L/tree3 1.00 [1.00, 1.01], LW/L 1.09 [1.08, 1.11], LWS/LW 0.98 [0.96, 1.00], LWS/unispec 0.98 [0.95, 1.01]; Vietnamese L/tree3 1.01 [1.00, 1.02], LW/L 1.06 [1.05, 1.08], LWS/LW 0.97 [0.95, 0.99], LWS/unispec 0.95 [0.92, 0.97]
+GEOMEAN A over NE languages: pld 2.050x, unispec 2.300x, tree3 2.111x, L 2.148x, LW 2.312x, LWS 2.265x
+GAINS B (descriptive): English L/tree3 1.00 [0.99, 1.00], LW/L 1.17 [1.09, 1.29], LWS/LW 0.94 [0.90, 0.98], LWS/unispec 1.22 [1.10, 1.38]; Russian L/tree3 1.00 [1.00, 1.01], LW/L 1.33 [1.20, 1.49], LWS/LW 1.03 [0.99, 1.09], LWS/unispec 1.55 [1.31, 1.83]; Arabic L/tree3 1.00 [0.99, 1.01], LW/L 1.25 [1.16, 1.38], LWS/LW 0.99 [0.95, 1.03], LWS/unispec 1.39 [1.23, 1.64]; Thai L/tree3 1.00 [0.99, 1.02], LW/L 1.19 [1.14, 1.25], LWS/LW 1.03 [0.99, 1.06], LWS/unispec 1.74 [1.58, 1.91]; Japanese L/tree3 1.00 [0.99, 1.01], LW/L 1.18 [1.14, 1.21], LWS/LW 1.01 [0.99, 1.03], LWS/unispec 1.29 [1.24, 1.35]; Korean L/tree3 1.00 [1.00, 1.01], LW/L 1.30 [1.16, 1.45], LWS/LW 1.06 [1.00, 1.15], LWS/unispec 1.70 [1.45, 2.07]; Vietnamese L/tree3 1.00 [0.99, 1.01], LW/L 1.22 [1.19, 1.26], LWS/LW 1.00 [0.98, 1.02], LWS/unispec 1.30 [1.23, 1.38]
+GEOMEAN B over NE languages: pld 1.310x, unispec 1.443x, tree3 1.687x, L 1.688x, LW 2.101x, LWS 2.146x

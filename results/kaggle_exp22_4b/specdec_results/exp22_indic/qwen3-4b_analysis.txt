@@ -1,0 +1,155 @@
+Exp22 (indic): qwen3-4b fp16 on Tesla T4; methods eagle3 / pld / sam / unispec (g=16) / ours (tree3); greedy, 128 new tokens.
+[indic] target Qwen/Qwen3-4B, stock head AngelSlim/Qwen3-4B_eagle3, repaired head from /kaggle/input/datasets/kaggle-user/specdec-heads-4b/exp17_indic
+DEV choice of the n-gram tree budget g (pooled dev prompts, this GPU): g=4: 1.891x  g=8: 2.049x  g=16: 2.085x  -> 16
+head settings (ours, sam): {'English': 0.4, 'Hindi': 0.4, 'Bengali': 0.4, 'Tamil': 'fx', 'Telugu': 'fx', 'Marathi': 0.4, 'Hinglish': 0.4}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (40 prompts, XL-Sum; plain reply in English script: 100%; mean prompt 344 tokens)
+   eagle3    1.31x [1.26, 1.35]   tau 1.97   drafts 7.00   plain 0%   identical 95%
+   pld       1.37x [1.31, 1.44]   tau 1.48   drafts 4.92   plain 30%   identical 95%
+   sam       1.46x [1.39, 1.54]   tau 1.65   drafts 5.21   plain 15%   identical 95%
+   unispec   1.52x [1.44, 1.61]   tau 1.55   drafts 8.40   plain 32%   identical 95%
+   ours      1.58x [1.50, 1.66]   tau 1.91   drafts 5.87   plain 17%   identical 92%
+   ratio ours/eagle3: 1.209 [1.164, 1.259]
+   ratio ours/pld: 1.153 [1.123, 1.186]
+   ratio ours/sam: 1.079 [1.050, 1.108]
+   ratio ours/unispec: 1.038 [1.008, 1.075]
+Hindi (40 prompts, XL-Sum; plain reply in Hindi script: 100%; mean prompt 352 tokens)
+   eagle3    1.11x [1.09, 1.14]   tau 1.67   drafts 7.00   plain 0%   identical 98%
+   pld       3.10x [2.89, 3.35]   tau 3.47   drafts 6.66   plain 5%   identical 98%
+   sam       3.10x [2.89, 3.35]   tau 3.56   drafts 6.76   plain 1%   identical 98%
+   unispec   3.52x [3.31, 3.77]   tau 3.86   drafts 11.94   plain 5%   identical 98%
+   ours      3.26x [3.10, 3.44]   tau 4.60   drafts 13.57   plain 0%   identical 98%
+   ratio ours/eagle3: 2.930 [2.815, 3.059]
+   ratio ours/pld: 1.051 [1.009, 1.093]
+   ratio ours/sam: 1.051 [1.010, 1.094]
+   ratio ours/unispec: 0.926 [0.895, 0.957]
+Bengali (40 prompts, XL-Sum; plain reply in Bengali script: 100%; mean prompt 353 tokens)
+   eagle3    0.82x [0.81, 0.83]   tau 1.21   drafts 7.00   plain 0%   identical 98%
+   pld       3.63x [3.39, 3.90]   tau 4.11   drafts 6.78   plain 3%   identical 100%
+   sam       3.61x [3.38, 3.88]   tau 4.22   drafts 6.87   plain 0%   identical 98%
+   unispec   4.06x [3.83, 4.32]   tau 4.59   drafts 12.09   plain 3%   identical 100%
+   ours      3.57x [3.41, 3.73]   tau 5.20   drafts 13.99   plain 0%   identical 98%
+   ratio ours/eagle3: 4.374 [4.184, 4.556]
+   ratio ours/pld: 0.985 [0.947, 1.021]
+   ratio ours/sam: 0.989 [0.952, 1.026]
+   ratio ours/unispec: 0.880 [0.849, 0.910]
+Tamil (40 prompts, XL-Sum; plain reply in Tamil script: 100%; mean prompt 352 tokens)
+   eagle3    0.83x [0.82, 0.84]   tau 1.22   drafts 7.00   plain 0%   identical 98%
+   pld       3.74x [3.46, 4.05]   tau 4.27   drafts 6.90   plain 1%   identical 95%
+   sam       3.71x [3.45, 4.00]   tau 4.34   drafts 7.00   plain 0%   identical 98%
+   unispec   4.17x [3.89, 4.47]   tau 4.73   drafts 13.13   plain 2%   identical 100%
+   ours      3.30x [3.17, 3.45]   tau 5.61   drafts 17.10   plain 0%   identical 98%
+   ratio ours/eagle3: 3.979 [3.819, 4.159]
+   ratio ours/pld: 0.883 [0.839, 0.922]
+   ratio ours/sam: 0.891 [0.852, 0.927]
+   ratio ours/unispec: 0.791 [0.759, 0.825]
+Telugu (40 prompts, XL-Sum; plain reply in Telugu script: 100%; mean prompt 353 tokens)
+   eagle3    0.87x [0.86, 0.88]   tau 1.28   drafts 7.00   plain 0%   identical 98%
+   pld       4.17x [3.90, 4.43]   tau 4.78   drafts 6.91   plain 1%   identical 98%
+   sam       4.09x [3.85, 4.33]   tau 4.84   drafts 7.00   plain 0%   identical 98%
+   unispec   4.29x [4.07, 4.52]   tau 4.95   drafts 13.91   plain 1%   identical 100%
+   ours      3.45x [3.32, 3.58]   tau 5.88   drafts 17.42   plain 0%   identical 98%
+   ratio ours/eagle3: 3.975 [3.825, 4.128]
+   ratio ours/pld: 0.827 [0.797, 0.859]
+   ratio ours/sam: 0.842 [0.817, 0.871]
+   ratio ours/unispec: 0.803 [0.775, 0.830]
+Marathi (40 prompts, XL-Sum; plain reply in Marathi script: 100%; mean prompt 353 tokens)
+   eagle3    1.11x [1.08, 1.13]   tau 1.66   drafts 7.00   plain 0%   identical 88%
+   pld       3.18x [2.92, 3.46]   tau 3.53   drafts 6.74   plain 4%   identical 92%
+   sam       3.13x [2.88, 3.40]   tau 3.58   drafts 6.79   plain 2%   identical 92%
+   unispec   3.60x [3.32, 3.86]   tau 3.97   drafts 11.87   plain 4%   identical 95%
+   ours      3.30x [3.11, 3.49]   tau 4.57   drafts 12.96   plain 1%   identical 95%
+   ratio ours/eagle3: 2.980 [2.846, 3.121]
+   ratio ours/pld: 1.037 [0.993, 1.087]
+   ratio ours/sam: 1.053 [1.010, 1.098]
+   ratio ours/unispec: 0.917 [0.885, 0.955]
+
+PHASE B: in domain (Aya test prompts)
+English (34 prompts, Aya; plain reply in English script: n/a; mean prompt 54 tokens)
+   eagle3    1.25x [1.18, 1.33]   tau 1.86   drafts 7.00   plain 0%   identical 94%
+   pld       1.11x [1.04, 1.19]   tau 1.18   drafts 2.63   plain 62%   identical 91%
+   sam       1.37x [1.28, 1.47]   tau 1.57   drafts 3.16   plain 36%   identical 94%
+   unispec   1.21x [1.13, 1.31]   tau 1.22   drafts 4.13   plain 64%   identical 94%
+   ours      1.49x [1.40, 1.60]   tau 1.76   drafts 3.73   plain 33%   identical 91%
+   ratio ours/eagle3: 1.190 [1.118, 1.284]
+   ratio ours/pld: 1.346 [1.265, 1.434]
+   ratio ours/sam: 1.087 [1.050, 1.124]
+   ratio ours/unispec: 1.232 [1.149, 1.320]
+Hindi (36 prompts, Aya; plain reply in Hindi script: n/a; mean prompt 96 tokens)
+   eagle3    0.98x [0.95, 1.02]   tau 1.44   drafts 7.00   plain 0%   identical 94%
+   pld       1.47x [1.35, 1.61]   tau 1.56   drafts 4.47   plain 36%   identical 94%
+   sam       1.58x [1.48, 1.70]   tau 1.73   drafts 4.85   plain 21%   identical 94%
+   unispec   1.67x [1.52, 1.85]   tau 1.67   drafts 7.73   plain 38%   identical 100%
+   ours      2.19x [1.95, 2.45]   tau 2.59   drafts 9.38   plain 10%   identical 97%
+   ratio ours/eagle3: 2.229 [1.937, 2.531]
+   ratio ours/pld: 1.487 [1.391, 1.582]
+   ratio ours/sam: 1.382 [1.274, 1.495]
+   ratio ours/unispec: 1.306 [1.225, 1.391]
+Bengali (40 prompts, Aya; plain reply in Bengali script: n/a; mean prompt 150 tokens)
+   eagle3    0.77x [0.76, 0.80]   tau 1.14   drafts 7.00   plain 0%   identical 92%
+   pld       1.84x [1.67, 2.10]   tau 1.95   drafts 5.47   plain 21%   identical 95%
+   sam       1.97x [1.78, 2.25]   tau 2.15   drafts 5.77   plain 10%   identical 90%
+   unispec   2.11x [1.91, 2.39]   tau 2.14   drafts 9.55   plain 24%   identical 95%
+   ours      2.69x [2.49, 2.95]   tau 3.33   drafts 12.35   plain 1%   identical 100%
+   ratio ours/eagle3: 3.478 [3.262, 3.742]
+   ratio ours/pld: 1.465 [1.381, 1.536]
+   ratio ours/sam: 1.369 [1.290, 1.437]
+   ratio ours/unispec: 1.279 [1.202, 1.343]
+Tamil (39 prompts, Aya; plain reply in Tamil script: n/a; mean prompt 126 tokens)
+   eagle3    0.82x [0.80, 0.85]   tau 1.21   drafts 7.00   plain 0%   identical 100%
+   pld       2.29x [1.99, 2.67]   tau 2.44   drafts 5.72   plain 18%   identical 97%
+   sam       2.42x [2.10, 2.85]   tau 2.83   drafts 6.98   plain 0%   identical 97%
+   unispec   2.62x [2.29, 3.06]   tau 2.71   drafts 9.82   plain 20%   identical 97%
+   ours      2.74x [2.48, 2.99]   tau 4.35   drafts 16.36   plain 0%   identical 97%
+   ratio ours/eagle3: 3.336 [3.092, 3.591]
+   ratio ours/pld: 1.197 [1.089, 1.309]
+   ratio ours/sam: 1.131 [1.032, 1.231]
+   ratio ours/unispec: 1.043 [0.952, 1.129]
+Telugu (40 prompts, Aya; plain reply in Telugu script: n/a; mean prompt 194 tokens)
+   eagle3    0.82x [0.80, 0.83]   tau 1.20   drafts 7.00   plain 0%   identical 90%
+   pld       2.06x [1.89, 2.30]   tau 2.17   drafts 6.09   plain 13%   identical 100%
+   sam       2.10x [1.92, 2.33]   tau 2.36   drafts 6.99   plain 0%   identical 90%
+   unispec   2.49x [2.31, 2.74]   tau 2.57   drafts 11.75   plain 15%   identical 92%
+   ours      2.45x [2.28, 2.64]   tau 3.89   drafts 17.27   plain 0%   identical 95%
+   ratio ours/eagle3: 3.000 [2.818, 3.206]
+   ratio ours/pld: 1.186 [1.125, 1.240]
+   ratio ours/sam: 1.167 [1.100, 1.231]
+   ratio ours/unispec: 0.982 [0.937, 1.024]
+Marathi (39 prompts, Aya; plain reply in Marathi script: n/a; mean prompt 107 tokens)
+   eagle3    1.00x [0.95, 1.05]   tau 1.48   drafts 7.00   plain 0%   identical 95%
+   pld       1.89x [1.68, 2.19]   tau 2.03   drafts 5.11   plain 27%   identical 95%
+   sam       1.95x [1.73, 2.27]   tau 2.17   drafts 5.42   plain 16%   identical 95%
+   unispec   2.09x [1.87, 2.41]   tau 2.16   drafts 8.39   plain 28%   identical 95%
+   ours      2.58x [2.37, 2.83]   tau 3.17   drafts 10.94   plain 3%   identical 97%
+   ratio ours/eagle3: 2.585 [2.398, 2.782]
+   ratio ours/pld: 1.368 [1.245, 1.478]
+   ratio ours/sam: 1.323 [1.197, 1.434]
+   ratio ours/unispec: 1.234 [1.141, 1.324]
+Hinglish (39 prompts, Aya; plain reply in Hinglish script: n/a; mean prompt 77 tokens)
+   eagle3    1.15x [1.08, 1.25]   tau 1.70   drafts 7.00   plain 0%   identical 95%
+   pld       1.39x [1.23, 1.59]   tau 1.48   drafts 2.82   plain 59%   identical 100%
+   sam       1.54x [1.38, 1.75]   tau 1.78   drafts 3.53   plain 35%   identical 100%
+   unispec   1.49x [1.31, 1.69]   tau 1.51   drafts 4.16   plain 61%   identical 100%
+   ours      1.67x [1.51, 1.87]   tau 2.01   drafts 4.69   plain 26%   identical 100%
+   ratio ours/eagle3: 1.447 [1.320, 1.592]
+   ratio ours/pld: 1.201 [1.139, 1.279]
+   ratio ours/sam: 1.084 [1.043, 1.126]
+   ratio ours/unispec: 1.123 [1.067, 1.198]
+
+VS EAGLE-3 (IN) (ours >= 1.10 x eagle3): ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi', 'Hinglish'] (6 of 6, need 5) -> PASS
+VS EAGLE-3 (OOD) (ours >= 1.10 x eagle3): ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi'] (5 of 5, need 4) -> PASS
+VS UNISPEC (IN) (ours > unispec): ['Hindi', 'Bengali', 'Tamil', 'Marathi', 'Hinglish'] (5 of 6, need 5) -> PASS
+VS UNISPEC (OOD) (ours > unispec): none (0 of 5, need 4) -> FAIL
+VS PLD (IN) (ours > pld): ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi', 'Hinglish'] (6 of 6, need 5) -> PASS
+VS PLD (OOD) (ours >= 0.97 x pld): ['Hindi', 'Bengali', 'Marathi'] (3 of 5, need 4) -> FAIL
+VS SAM (IN) (ours >= sam): ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi', 'Hinglish'] (6 of 6, need 5) -> PASS
+ENGLISH (ours 1.49x >= 0.97 x eagle3 1.25x) -> PASS
+FLOOR: ours < 0.97x in none -> PASS
+EXACT: 57/57 differing outputs first differ at a near-tie; median gap 0.031 -> PASS
+SUMMARY A (speedup over plain): English eagle3 1.31 pld 1.37 sam 1.46 unispec 1.52 ours 1.58; Hindi eagle3 1.11 pld 3.10 sam 3.10 unispec 3.52 ours 3.26; Bengali eagle3 0.82 pld 3.63 sam 3.61 unispec 4.06 ours 3.57; Tamil eagle3 0.83 pld 3.74 sam 3.71 unispec 4.17 ours 3.30; Telugu eagle3 0.87 pld 4.17 sam 4.09 unispec 4.29 ours 3.45; Marathi eagle3 1.11 pld 3.18 sam 3.13 unispec 3.60 ours 3.30
+GEOMEAN A over languages: eagle3 0.991x, pld 3.023x, sam 3.033x, unispec 3.345x, ours 2.973x
+SUMMARY B (speedup over plain): English eagle3 1.25 pld 1.11 sam 1.37 unispec 1.21 ours 1.49; Hindi eagle3 0.98 pld 1.47 sam 1.58 unispec 1.67 ours 2.19; Bengali eagle3 0.77 pld 1.84 sam 1.97 unispec 2.11 ours 2.69; Tamil eagle3 0.82 pld 2.29 sam 2.42 unispec 2.62 ours 2.74; Telugu eagle3 0.82 pld 2.06 sam 2.10 unispec 2.49 ours 2.45; Marathi eagle3 1.00 pld 1.89 sam 1.95 unispec 2.09 ours 2.58; Hinglish eagle3 1.15 pld 1.39 sam 1.54 unispec 1.49 ours 1.67
+GEOMEAN B over languages: eagle3 0.957x, pld 1.676x, sam 1.816x, unispec 1.892x, ours 2.205x

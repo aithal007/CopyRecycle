@@ -1,0 +1,129 @@
+Exp19 (world): qwen3-4b fp16 on Tesla T4, mix M=1, max chain 7, greedy, 128 new tokens.
+[world] target Qwen/Qwen3-4B, head AngelSlim/Qwen3-4B_eagle3, repaired head from /kaggle/input/notebooks/kaggle-user/specdec-exp17/specdec_results/exp17_world
+DEV choice of M (geometric mean speedup over languages, Aya dev prompts):
+   M=1: 1.365x  M=2: 1.304x  M=3: 1.261x  -> 1
+   English    M=1:1.35 M=2:1.36 M=3:1.38
+   Russian    M=1:1.29 M=2:1.27 M=3:1.20
+   Arabic     M=1:1.58 M=2:1.43 M=3:1.36
+   Thai       M=1:1.40 M=2:1.36 M=3:1.33
+   Japanese   M=1:1.36 M=2:1.27 M=3:1.20
+   Korean     M=1:1.36 M=2:1.28 M=3:1.25
+   Vietnamese M=1:1.24 M=2:1.17 M=3:1.12
+head settings: {'English': 0.6, 'Russian': 0.6, 'Arabic': 0.4, 'Thai': 0.4, 'Japanese': 0.6, 'Korean': 0.4, 'Vietnamese': 0.4}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (40 prompts, XL-Sum; plain reply in English script: 100%; mean prompt 344 tokens)
+   pld       1.35x [1.29, 1.42]   tau 1.48   drafts 4.92   plain 30%   identical 95%
+   big_pl    1.41x [1.35, 1.47]   tau 1.62   drafts 0.98   plain 52%   identical 95%
+   mix       1.44x [1.37, 1.51]   tau 1.63   drafts 5.05   plain 17%   identical 98%
+   ratio mix/pld: 1.061 [1.044, 1.079]
+   ratio mix/big_pl: 1.018 [0.988, 1.051]
+   ratio big_pl/pld: 1.042 [1.006, 1.079]
+Russian (40 prompts, XL-Sum; plain reply in Russian script: 99%; mean prompt 347 tokens)
+   pld       1.86x [1.76, 1.96]   tau 2.07   drafts 4.83   plain 31%   identical 98%
+   big_pl    1.14x [1.11, 1.16]   tau 1.25   drafts 0.44   plain 73%   identical 90%
+   mix       1.86x [1.76, 1.95]   tau 2.12   drafts 4.91   plain 26%   identical 92%
+   ratio mix/pld: 1.000 [0.991, 1.007]
+   ratio mix/big_pl: 1.636 [1.568, 1.705]
+   ratio big_pl/pld: 0.611 [0.585, 0.638]
+Arabic (40 prompts, XL-Sum; plain reply in Arabic script: 100%; mean prompt 352 tokens)
+   pld       1.66x [1.56, 1.77]   tau 1.84   drafts 5.07   plain 27%   identical 82%
+   big_pl    1.08x [1.06, 1.11]   tau 1.17   drafts 0.43   plain 75%   identical 85%
+   mix       1.65x [1.57, 1.76]   tau 1.87   drafts 5.14   plain 22%   identical 90%
+   ratio mix/pld: 0.997 [0.988, 1.005]
+   ratio mix/big_pl: 1.527 [1.458, 1.610]
+   ratio big_pl/pld: 0.653 [0.617, 0.686]
+Thai (40 prompts, XL-Sum; plain reply in Thai script: 99%; mean prompt 352 tokens)
+   pld       2.39x [2.25, 2.56]   tau 2.67   drafts 6.04   plain 14%   identical 92%
+   big_pl    1.43x [1.40, 1.47]   tau 1.64   drafts 1.07   plain 48%   identical 98%
+   mix       2.43x [2.29, 2.59]   tau 2.79   drafts 6.14   plain 8%   identical 95%
+   ratio mix/pld: 1.017 [1.004, 1.028]
+   ratio mix/big_pl: 1.694 [1.603, 1.797]
+   ratio big_pl/pld: 0.600 [0.562, 0.636]
+Japanese (40 prompts, XL-Sum; plain reply in Japanese script: 99%; mean prompt 352 tokens)
+   pld       1.88x [1.78, 1.97]   tau 2.07   drafts 5.32   plain 24%   identical 90%
+   big_pl    1.12x [1.10, 1.13]   tau 1.21   drafts 0.41   plain 74%   identical 92%
+   mix       1.86x [1.77, 1.96]   tau 2.11   drafts 5.38   plain 19%   identical 88%
+   ratio mix/pld: 0.994 [0.985, 1.003]
+   ratio mix/big_pl: 1.672 [1.597, 1.751]
+   ratio big_pl/pld: 0.595 [0.568, 0.621]
+Korean (40 prompts, XL-Sum; plain reply in Korean script: 99%; mean prompt 352 tokens)
+   pld       1.91x [1.80, 2.02]   tau 2.11   drafts 5.12   plain 27%   identical 90%
+   big_pl    1.28x [1.25, 1.31]   tau 1.43   drafts 0.79   plain 59%   identical 95%
+   mix       1.95x [1.84, 2.06]   tau 2.22   drafts 5.24   plain 18%   identical 88%
+   ratio mix/pld: 1.022 [1.011, 1.035]
+   ratio mix/big_pl: 1.525 [1.454, 1.602]
+   ratio big_pl/pld: 0.670 [0.636, 0.705]
+Vietnamese (40 prompts, XL-Sum; plain reply in Vietnamese script: 100%; mean prompt 351 tokens)
+   pld       1.73x [1.65, 1.82]   tau 1.91   drafts 5.24   plain 25%   identical 90%
+   big_pl    1.16x [1.13, 1.19]   tau 1.28   drafts 0.58   plain 69%   identical 85%
+   mix       1.74x [1.66, 1.83]   tau 1.97   drafts 5.41   plain 17%   identical 88%
+   ratio mix/pld: 1.005 [0.994, 1.017]
+   ratio mix/big_pl: 1.494 [1.430, 1.568]
+   ratio big_pl/pld: 0.673 [0.644, 0.702]
+
+PHASE B: in domain (Aya test prompts)
+English (34 prompts, Aya; plain reply in English script: n/a; mean prompt 54 tokens)
+   pld       1.09x [1.02, 1.17]   tau 1.18   drafts 2.63   plain 62%   identical 91%
+   big_pl    1.43x [1.37, 1.50]   tau 1.64   drafts 1.03   plain 53%   identical 94%
+   mix       1.36x [1.29, 1.44]   tau 1.57   drafts 2.75   plain 39%   identical 94%
+   ratio mix/pld: 1.248 [1.188, 1.304]
+   ratio mix/big_pl: 0.948 [0.917, 0.991]
+   ratio big_pl/pld: 1.316 [1.210, 1.410]
+Russian (33 prompts, Aya; plain reply in Russian script: n/a; mean prompt 84 tokens)
+   pld       1.12x [1.05, 1.23]   tau 1.22   drafts 2.08   plain 70%   identical 100%
+   big_pl    1.18x [1.12, 1.25]   tau 1.30   drafts 0.66   plain 71%   identical 100%
+   mix       1.25x [1.16, 1.36]   tau 1.42   drafts 2.46   plain 51%   identical 94%
+   ratio mix/pld: 1.113 [1.071, 1.160]
+   ratio mix/big_pl: 1.052 [1.005, 1.111]
+   ratio big_pl/pld: 1.057 [0.982, 1.131]
+Arabic (37 prompts, Aya; plain reply in Arabic script: n/a; mean prompt 64 tokens)
+   pld       1.25x [1.13, 1.40]   tau 1.36   drafts 2.40   plain 65%   identical 92%
+   big_pl    1.19x [1.11, 1.28]   tau 1.32   drafts 0.78   plain 70%   identical 97%
+   mix       1.34x [1.21, 1.50]   tau 1.53   drafts 2.75   plain 49%   identical 92%
+   ratio mix/pld: 1.073 [1.048, 1.098]
+   ratio mix/big_pl: 1.127 [1.064, 1.214]
+   ratio big_pl/pld: 0.952 [0.874, 1.019]
+Thai (38 prompts, Aya; plain reply in Thai script: n/a; mean prompt 87 tokens)
+   pld       1.33x [1.22, 1.47]   tau 1.44   drafts 3.03   plain 56%   identical 92%
+   big_pl    1.42x [1.34, 1.50]   tau 1.62   drafts 1.16   plain 53%   identical 100%
+   mix       1.54x [1.42, 1.69]   tau 1.76   drafts 3.60   plain 33%   identical 89%
+   ratio mix/pld: 1.151 [1.114, 1.198]
+   ratio mix/big_pl: 1.085 [1.038, 1.149]
+   ratio big_pl/pld: 1.061 [0.995, 1.127]
+Japanese (32 prompts, Aya; plain reply in Japanese script: n/a; mean prompt 105 tokens)
+   pld       1.27x [1.21, 1.38]   tau 1.39   drafts 3.40   plain 51%   identical 100%
+   big_pl    1.20x [1.11, 1.29]   tau 1.31   drafts 0.56   plain 73%   identical 97%
+   mix       1.36x [1.27, 1.48]   tau 1.55   drafts 3.60   plain 40%   identical 100%
+   ratio mix/pld: 1.063 [1.038, 1.089]
+   ratio mix/big_pl: 1.134 [1.041, 1.257]
+   ratio big_pl/pld: 0.938 [0.844, 1.030]
+Korean (39 prompts, Aya; plain reply in Korean script: n/a; mean prompt 91 tokens)
+   pld       1.32x [1.22, 1.46]   tau 1.44   drafts 2.47   plain 64%   identical 90%
+   big_pl    1.31x [1.24, 1.39]   tau 1.46   drafts 0.93   plain 62%   identical 97%
+   mix       1.47x [1.35, 1.61]   tau 1.68   drafts 2.88   plain 45%   identical 95%
+   ratio mix/pld: 1.107 [1.079, 1.135]
+   ratio mix/big_pl: 1.122 [1.066, 1.182]
+   ratio big_pl/pld: 0.986 [0.929, 1.050]
+Vietnamese (37 prompts, Aya; plain reply in Vietnamese script: n/a; mean prompt 71 tokens)
+   pld       1.18x [1.13, 1.25]   tau 1.28   drafts 2.33   plain 66%   identical 92%
+   big_pl    1.15x [1.11, 1.20]   tau 1.26   drafts 0.59   plain 71%   identical 95%
+   mix       1.25x [1.20, 1.32]   tau 1.40   drafts 2.57   plain 50%   identical 92%
+   ratio mix/pld: 1.053 [1.034, 1.074]
+   ratio mix/big_pl: 1.084 [1.056, 1.119]
+   ratio big_pl/pld: 0.971 [0.935, 1.007]
+
+BEST OF BOTH (IN) (mix >= 0.97 x max(pld, big_pl)): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+BEST OF BOTH (OOD) (mix >= 0.97 x max(pld, big_pl)): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+VS PLD (IN) (mix > pld): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+VS HEAD (OOD) (mix >= 1.10 x big_pl): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+HEAD OOD ABOVE 1 (big_pl lower bound > 1.0x): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+HEAD OOD RETAIN (big_pl OOD >= 0.80 x in-domain): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+FLOOR: mix < 0.97x in none -> PASS
+EXACT: 72/73 differing outputs first differ at a near-tie; median gap 0.016 -> PASS
+STRICT GAIN A (descriptive, mix / better of pld and big_pl): English 1.02 [0.99, 1.05] vs big_pl; Russian 1.00 [0.99, 1.01] vs pld; Arabic 1.00 [0.99, 1.00] vs pld; Thai 1.02 [1.00, 1.03] vs pld; Japanese 0.99 [0.99, 1.00] vs pld; Korean 1.02 [1.01, 1.03] vs pld; Vietnamese 1.01 [0.99, 1.02] vs pld
+PLD vs HEAD A (descriptive, pld / big_pl): English 0.96, Russian 1.64, Arabic 1.53, Thai 1.67, Japanese 1.68, Korean 1.49, Vietnamese 1.49
+STRICT GAIN B (descriptive, mix / better of pld and big_pl): English 0.95 [0.92, 0.99] vs big_pl; Russian 1.05 [1.00, 1.11] vs big_pl; Arabic 1.07 [1.05, 1.10] vs pld; Thai 1.09 [1.04, 1.15] vs big_pl; Japanese 1.06 [1.04, 1.09] vs pld; Korean 1.11 [1.08, 1.13] vs pld; Vietnamese 1.05 [1.03, 1.07] vs pld
+PLD vs HEAD B (descriptive, pld / big_pl): English 0.76, Russian 0.95, Arabic 1.05, Thai 0.94, Japanese 1.07, Korean 1.01, Vietnamese 1.03

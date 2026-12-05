@@ -1,0 +1,7 @@
+NEWS-XX (11 keys): pld 1.90, goose_off 1.94, tr 1.65, L4 2.17, L4cap 2.24 | L4cap vs goose_off 1.158 [1.144, 1.173]
+CHAT-XX (12 keys): pld 1.25, goose_off 1.37, tr 1.40, L4 1.46, L4cap 1.52 | L4cap vs tr 1.087 [1.060, 1.120]
+CM (7 keys): pld 1.40, goose_off 1.66, tr 1.80, L4 1.86, L4cap 1.97 | L4cap vs tr 1.096 [1.066, 1.129]
+NEWS-EN (1 keys): pld 1.28, goose_off 1.46, tr 1.57, L4 1.50, L4cap 1.57 | L4cap vs tr 1.001 [0.963, 1.036]
+CHAT-EN (1 keys): pld 1.10, goose_off 1.35, tr 1.45, L4 1.32, L4cap 1.39 | L4cap vs tr 0.960 [0.935, 0.988]
+TRANS-XX (11 keys): pld 1.09, goose_off 1.28, tr 1.46, L4 1.40, L4cap 1.45 | L4cap vs tr 0.994 [0.985, 1.004]
+SB (13 keys): pld 1.20, goose_off 1.40, tr 1.54, L4 1.48, L4cap 1.58 | L4cap vs tr 1.025 [1.010, 1.041]

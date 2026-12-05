@@ -1,0 +1,161 @@
+Exp21 (world): qwen3-1.7b fp16 on Tesla T4, draft trees (PLD + head [+ corpus n-gram]) verified in one pass, max chain 7, greedy, 128 new tokens.
+[world] target Qwen/Qwen3-1.7B, head AngelSlim/Qwen3-1.7B_eagle3, repaired head from /kaggle/input/datasets/kaggle-user/specdec-heads/17b/exp16_world
+head settings: {'English': 0.6, 'Russian': 0.6, 'Arabic': 0.8, 'Thai': 0.4, 'Japanese': 0.6, 'Korean': 0.4, 'Vietnamese': 0.6}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round (tree size) | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (40 prompts, XL-Sum; plain reply in English script: 100%; mean prompt 344 tokens)
+   pld       1.38x [1.32, 1.45]   tau 1.44   drafts 5.05   plain 28%   identical 90%
+   big_pl    1.26x [1.23, 1.30]   tau 1.41   drafts 0.62   plain 62%   identical 88%
+   mix       1.44x [1.37, 1.51]   tau 1.54   drafts 5.09   plain 19%   identical 88%
+   tree2     1.47x [1.40, 1.54]   tau 1.67   drafts 5.24   plain 21%   identical 90%
+   tree3     1.48x [1.41, 1.55]   tau 1.68   drafts 5.57   plain 19%   identical 88%
+   ratio tree2/mix: 1.024 [1.009, 1.038]
+   ratio tree3/tree2: 1.006 [0.998, 1.013]
+   ratio tree2/big_pl: 1.163 [1.131, 1.198]
+   ratio tree3/pld: 1.068 [1.049, 1.087]
+Russian (40 prompts, XL-Sum; plain reply in Russian script: 97%; mean prompt 347 tokens)
+   pld       2.13x [1.99, 2.27]   tau 2.25   drafts 4.89   plain 30%   identical 95%
+   big_pl    1.12x [1.10, 1.15]   tau 1.23   drafts 0.54   plain 71%   identical 92%
+   mix       2.12x [1.99, 2.26]   tau 2.31   drafts 4.99   plain 23%   identical 95%
+   tree2     2.07x [1.95, 2.20]   tau 2.35   drafts 5.23   plain 24%   identical 95%
+   tree3     2.11x [2.00, 2.24]   tau 2.42   drafts 6.32   plain 19%   identical 95%
+   ratio tree2/mix: 0.981 [0.969, 0.992]
+   ratio tree3/tree2: 1.019 [1.007, 1.031]
+   ratio tree2/big_pl: 1.847 [1.750, 1.946]
+   ratio tree3/pld: 0.993 [0.975, 1.013]
+Arabic (40 prompts, XL-Sum; plain reply in Arabic script: 100%; mean prompt 352 tokens)
+   pld       1.85x [1.75, 1.96]   tau 1.99   drafts 5.20   plain 26%   identical 92%
+   big_pl    1.09x [1.07, 1.12]   tau 1.20   drafts 0.33   plain 77%   identical 98%
+   mix       1.82x [1.72, 1.92]   tau 2.00   drafts 5.24   plain 21%   identical 85%
+   tree2     1.79x [1.70, 1.88]   tau 2.04   drafts 5.35   plain 21%   identical 90%
+   tree3     1.82x [1.73, 1.92]   tau 2.07   drafts 6.31   plain 17%   identical 90%
+   ratio tree2/mix: 0.984 [0.970, 0.998]
+   ratio tree3/tree2: 1.019 [1.006, 1.032]
+   ratio tree2/big_pl: 1.636 [1.564, 1.710]
+   ratio tree3/pld: 0.984 [0.966, 1.002]
+Thai (40 prompts, XL-Sum; plain reply in Thai script: 99%; mean prompt 352 tokens)
+   pld       2.61x [2.44, 2.81]   tau 2.85   drafts 6.09   plain 13%   identical 100%
+   big_pl    1.41x [1.34, 1.47]   tau 1.67   drafts 1.54   plain 51%   identical 90%
+   mix       2.64x [2.47, 2.83]   tau 2.94   drafts 6.29   plain 6%   identical 98%
+   tree2     2.51x [2.38, 2.67]   tau 3.08   drafts 7.03   plain 8%   identical 98%
+   tree3     2.75x [2.61, 2.91]   tau 3.45   drafts 10.24   plain 4%   identical 95%
+   ratio tree2/mix: 0.953 [0.933, 0.974]
+   ratio tree3/tree2: 1.093 [1.070, 1.117]
+   ratio tree2/big_pl: 1.785 [1.694, 1.901]
+   ratio tree3/pld: 1.053 [1.019, 1.088]
+Japanese (40 prompts, XL-Sum; plain reply in Japanese script: 99%; mean prompt 352 tokens)
+   pld       1.98x [1.89, 2.08]   tau 2.12   drafts 5.37   plain 23%   identical 90%
+   big_pl    1.09x [1.06, 1.11]   tau 1.19   drafts 0.47   plain 74%   identical 90%
+   mix       1.98x [1.88, 2.07]   tau 2.16   drafts 5.42   plain 17%   identical 92%
+   tree2     1.92x [1.83, 2.01]   tau 2.19   drafts 5.63   plain 18%   identical 95%
+   tree3     1.98x [1.88, 2.06]   tau 2.25   drafts 6.35   plain 15%   identical 90%
+   ratio tree2/mix: 0.972 [0.963, 0.982]
+   ratio tree3/tree2: 1.028 [1.019, 1.038]
+   ratio tree2/big_pl: 1.770 [1.692, 1.858]
+   ratio tree3/pld: 0.996 [0.982, 1.010]
+Korean (39 prompts, XL-Sum; plain reply in Korean script: 99%; mean prompt 352 tokens)
+   pld       2.22x [2.09, 2.35]   tau 2.36   drafts 5.38   plain 23%   identical 97%
+   big_pl    1.29x [1.25, 1.34]   tau 1.47   drafts 1.01   plain 57%   identical 92%
+   mix       2.22x [2.10, 2.34]   tau 2.44   drafts 5.56   plain 15%   identical 100%
+   tree2     2.15x [2.03, 2.27]   tau 2.51   drafts 5.96   plain 16%   identical 97%
+   tree3     2.24x [2.13, 2.35]   tau 2.61   drafts 7.60   plain 10%   identical 97%
+   ratio tree2/mix: 0.971 [0.959, 0.983]
+   ratio tree3/tree2: 1.040 [1.024, 1.056]
+   ratio tree2/big_pl: 1.665 [1.593, 1.734]
+   ratio tree3/pld: 1.009 [0.985, 1.034]
+Vietnamese (40 prompts, XL-Sum; plain reply in Vietnamese script: 100%; mean prompt 351 tokens)
+   pld       1.91x [1.81, 2.03]   tau 2.02   drafts 5.39   plain 23%   identical 88%
+   big_pl    1.11x [1.09, 1.14]   tau 1.21   drafts 0.45   plain 72%   identical 90%
+   mix       1.92x [1.82, 2.03]   tau 2.07   drafts 5.54   plain 15%   identical 85%
+   tree2     1.87x [1.77, 1.97]   tau 2.12   drafts 5.76   plain 17%   identical 85%
+   tree3     1.95x [1.86, 2.06]   tau 2.21   drafts 6.74   plain 11%   identical 85%
+   ratio tree2/mix: 0.974 [0.961, 0.987]
+   ratio tree3/tree2: 1.046 [1.031, 1.062]
+   ratio tree2/big_pl: 1.674 [1.583, 1.776]
+   ratio tree3/pld: 1.020 [1.002, 1.038]
+
+PHASE B: in domain (Aya test prompts)
+English (39 prompts, Aya; plain reply in English script: n/a; mean prompt 54 tokens)
+   pld       1.18x [1.10, 1.28]   tau 1.25   drafts 2.77   plain 60%   identical 97%
+   big_pl    1.33x [1.25, 1.44]   tau 1.49   drafts 0.75   plain 61%   identical 95%
+   mix       1.35x [1.25, 1.48]   tau 1.53   drafts 2.97   plain 39%   identical 97%
+   tree2     1.41x [1.31, 1.54]   tau 1.63   drafts 3.04   plain 42%   identical 97%
+   tree3     1.41x [1.32, 1.53]   tau 1.62   drafts 3.55   plain 37%   identical 97%
+   ratio tree2/mix: 1.045 [0.999, 1.101]
+   ratio tree3/tree2: 0.998 [0.963, 1.026]
+   ratio tree2/big_pl: 1.058 [1.017, 1.112]
+   ratio tree3/pld: 1.195 [1.118, 1.278]
+Russian (38 prompts, Aya; plain reply in Russian script: n/a; mean prompt 80 tokens)
+   pld       1.36x [1.20, 1.61]   tau 1.44   drafts 2.24   plain 67%   identical 95%
+   big_pl    1.26x [1.17, 1.38]   tau 1.38   drafts 0.79   plain 66%   identical 92%
+   mix       1.46x [1.29, 1.73]   tau 1.62   drafts 2.63   plain 48%   identical 92%
+   tree2     1.49x [1.32, 1.74]   tau 1.69   drafts 2.78   plain 48%   identical 92%
+   tree3     1.65x [1.46, 1.94]   tau 1.87   drafts 4.08   plain 37%   identical 95%
+   ratio tree2/mix: 1.019 [0.999, 1.039]
+   ratio tree3/tree2: 1.109 [1.059, 1.184]
+   ratio tree2/big_pl: 1.180 [1.086, 1.316]
+   ratio tree3/pld: 1.214 [1.128, 1.322]
+Arabic (39 prompts, Aya; plain reply in Arabic script: n/a; mean prompt 65 tokens)
+   pld       1.29x [1.21, 1.40]   tau 1.37   drafts 2.45   plain 64%   identical 95%
+   big_pl    1.15x [1.11, 1.22]   tau 1.26   drafts 0.43   plain 74%   identical 90%
+   mix       1.34x [1.25, 1.46]   tau 1.48   drafts 2.70   plain 49%   identical 87%
+   tree2     1.35x [1.27, 1.46]   tau 1.52   drafts 2.76   plain 50%   identical 90%
+   tree3     1.55x [1.47, 1.67]   tau 1.76   drafts 4.68   plain 32%   identical 87%
+   ratio tree2/mix: 1.008 [0.992, 1.026]
+   ratio tree3/tree2: 1.150 [1.104, 1.199]
+   ratio tree2/big_pl: 1.170 [1.123, 1.228]
+   ratio tree3/pld: 1.203 [1.140, 1.276]
+Thai (38 prompts, Aya; plain reply in Thai script: n/a; mean prompt 85 tokens)
+   pld       1.45x [1.36, 1.56]   tau 1.52   drafts 3.11   plain 55%   identical 89%
+   big_pl    1.38x [1.30, 1.48]   tau 1.57   drafts 1.26   plain 58%   identical 89%
+   mix       1.60x [1.50, 1.73]   tau 1.78   drafts 3.89   plain 31%   identical 89%
+   tree2     1.67x [1.55, 1.81]   tau 1.95   drafts 4.21   plain 33%   identical 95%
+   tree3     2.18x [2.03, 2.35]   tau 2.59   drafts 7.93   plain 15%   identical 87%
+   ratio tree2/mix: 1.042 [1.013, 1.074]
+   ratio tree3/tree2: 1.308 [1.245, 1.367]
+   ratio tree2/big_pl: 1.208 [1.151, 1.272]
+   ratio tree3/pld: 1.504 [1.415, 1.586]
+Japanese (39 prompts, Aya; plain reply in Japanese script: n/a; mean prompt 99 tokens)
+   pld       1.41x [1.33, 1.50]   tau 1.49   drafts 3.26   plain 53%   identical 87%
+   big_pl    1.18x [1.14, 1.24]   tau 1.30   drafts 0.67   plain 68%   identical 90%
+   mix       1.49x [1.40, 1.58]   tau 1.64   drafts 3.54   plain 37%   identical 87%
+   tree2     1.50x [1.42, 1.61]   tau 1.71   drafts 3.78   plain 38%   identical 90%
+   tree3     1.66x [1.56, 1.78]   tau 1.91   drafts 5.03   plain 28%   identical 92%
+   ratio tree2/mix: 1.011 [0.995, 1.029]
+   ratio tree3/tree2: 1.108 [1.080, 1.136]
+   ratio tree2/big_pl: 1.270 [1.216, 1.340]
+   ratio tree3/pld: 1.181 [1.133, 1.236]
+Korean (39 prompts, Aya; plain reply in Korean script: n/a; mean prompt 91 tokens)
+   pld       1.31x [1.24, 1.41]   tau 1.37   drafts 2.67   plain 61%   identical 95%
+   big_pl    1.23x [1.18, 1.30]   tau 1.37   drafts 0.85   plain 64%   identical 87%
+   mix       1.39x [1.32, 1.50]   tau 1.55   drafts 3.04   plain 43%   identical 95%
+   tree2     1.40x [1.33, 1.50]   tau 1.60   drafts 3.18   plain 43%   identical 95%
+   tree3     1.72x [1.57, 1.96]   tau 1.99   drafts 5.31   plain 24%   identical 97%
+   ratio tree2/mix: 1.006 [0.986, 1.028]
+   ratio tree3/tree2: 1.229 [1.140, 1.377]
+   ratio tree2/big_pl: 1.136 [1.098, 1.181]
+   ratio tree3/pld: 1.312 [1.201, 1.486]
+Vietnamese (40 prompts, Aya; plain reply in Vietnamese script: n/a; mean prompt 72 tokens)
+   pld       1.27x [1.22, 1.35]   tau 1.33   drafts 2.47   plain 64%   identical 98%
+   big_pl    1.15x [1.11, 1.19]   tau 1.23   drafts 0.48   plain 71%   identical 98%
+   mix       1.34x [1.27, 1.41]   tau 1.46   drafts 2.77   plain 46%   identical 98%
+   tree2     1.33x [1.27, 1.40]   tau 1.47   drafts 2.82   plain 48%   identical 98%
+   tree3     1.44x [1.38, 1.53]   tau 1.60   drafts 4.31   plain 31%   identical 100%
+   ratio tree2/mix: 0.997 [0.987, 1.008]
+   ratio tree3/tree2: 1.085 [1.067, 1.104]
+   ratio tree2/big_pl: 1.160 [1.130, 1.197]
+   ratio tree3/pld: 1.134 [1.102, 1.166]
+
+TREE GAIN (IN) (tree2 >= 1.02 x mix): ['Thai'] (1 of 6, need 5) -> FAIL
+TREE KEEP (OOD) (tree2 >= 0.98 x mix): ['Russian', 'Arabic'] (2 of 6, need 5) -> FAIL
+ENGLISH FIX (tree2 1.41x >= 0.98 x big_pl 1.33x) -> PASS
+NGRAM GAIN (IN) (tree3 >= 1.02 x tree2): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+NGRAM NO HARM (OOD): tree3 < 0.97 x tree2 in none -> PASS
+BEST (IN) (max(tree2, tree3) >= 0.97 x max(pld, big_pl, mix)): ['English', 'Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (7 of 7, need 6) -> PASS
+BEST (OOD) (max(tree2, tree3) >= 0.97 x max(pld, big_pl, mix)): ['English', 'Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (7 of 7, need 6) -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT: 139/142 differing outputs first differ at a near-tie; median gap 0.016 -> PASS
+GAINS A (descriptive): English tree2/mix 1.02 [1.01, 1.04], tree3/tree2 1.01 [1.00, 1.01]; Russian tree2/mix 0.98 [0.97, 0.99], tree3/tree2 1.02 [1.01, 1.03]; Arabic tree2/mix 0.98 [0.97, 1.00], tree3/tree2 1.02 [1.01, 1.03]; Thai tree2/mix 0.95 [0.93, 0.97], tree3/tree2 1.09 [1.07, 1.12]; Japanese tree2/mix 0.97 [0.96, 0.98], tree3/tree2 1.03 [1.02, 1.04]; Korean tree2/mix 0.97 [0.96, 0.98], tree3/tree2 1.04 [1.02, 1.06]; Vietnamese tree2/mix 0.97 [0.96, 0.99], tree3/tree2 1.05 [1.03, 1.06]
+GAINS B (descriptive): English tree2/mix 1.04 [1.00, 1.10], tree3/tree2 1.00 [0.96, 1.03]; Russian tree2/mix 1.02 [1.00, 1.04], tree3/tree2 1.11 [1.06, 1.18]; Arabic tree2/mix 1.01 [0.99, 1.03], tree3/tree2 1.15 [1.10, 1.20]; Thai tree2/mix 1.04 [1.01, 1.07], tree3/tree2 1.31 [1.25, 1.37]; Japanese tree2/mix 1.01 [0.99, 1.03], tree3/tree2 1.11 [1.08, 1.14]; Korean tree2/mix 1.01 [0.99, 1.03], tree3/tree2 1.23 [1.14, 1.38]; Vietnamese tree2/mix 1.00 [0.99, 1.01], tree3/tree2 1.09 [1.07, 1.10]

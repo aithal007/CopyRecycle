@@ -1,0 +1,42 @@
+== qwen3-4b: 1259 prompts, 53 keys; NEWS-EN 1 keys, NEWS-XX 17 keys, CHAT-EN 1 keys, CHAT-XX 17 keys, TRANS-XX 17 keys
+   QUALITY: keys with mean distinct-4-gram < 0.5: ['CHAT|Pashto', 'CHAT|Swahili', 'TRANS|Amharic', 'TRANS|Hausa', 'TRANS|Igbo', 'TRANS|Kyrgyz', 'TRANS|Pashto', 'TRANS|Somali', 'TRANS|Swahili', 'TRANS|Yoruba']
+   RULE 1 MAIN-LR: PASS
+      NEWS-XX: L4cap 5.19x vs pld 3.39x, goose_off 4.82x, tr 2.09x; vs best (goose_off) 1.077 [95% CI 1.061, 1.090] win
+      CHAT-XX: L4cap 3.61x vs pld 2.12x, goose_off 3.30x, tr 2.20x; vs best (goose_off) 1.094 [95% CI 1.074, 1.119] win
+   RULE 1 without low-quality keys: PASS
+      NEWS-XX: L4cap 5.19x vs pld 3.39x, goose_off 4.82x, tr 2.09x; vs best (goose_off) 1.077 [95% CI 1.061, 1.090] win
+      CHAT-XX: L4cap 3.41x vs pld 2.03x, goose_off 3.10x, tr 2.14x; vs best (goose_off) 1.101 [95% CI 1.083, 1.126] win
+   TRANS-XX (reported): pld 1.81x, goose_off 3.31x, tr 2.32x, L4 3.39x, L4cap 3.52x
+   RULE 3 ROUTER: L4cap/L4 geomean over groups 1.032 PASS; NEWS-EN 1.061, NEWS-XX 0.994, CHAT-EN 1.049, CHAT-XX 1.021, TRANS-XX 1.037
+   RULE 5 EXACT: identical 1171/1272; differing outputs at a near-tie (<0.1) 60/60 = 1.00 PASS
+   RULE 6 THEORY: 51 new cells, out-of-sample R^2 -0.679, Spearman 0.315 FAIL; mean |log err| 0.516
+      top: NEWS|Yoruba 11.07x (pred 2.65), TRANS|Yoruba 8.98x (pred 2.36), NEWS|Somali 8.67x (pred 2.38), NEWS|Sinhala 8.14x (pred 3.72), NEWS|Amharic 8.14x (pred 3.04)
+      bottom: TRANS|Persian 1.96x (pred 2.30), TRANS|Indonesian 1.94x (pred 2.02), TRANS|Ukrainian 1.83x (pred 2.23), TRANS|Turkish 1.74x (pred 2.03), TRANS|Serbian 1.73x (pred 2.24)
+== qwen3-1.7b: 1266 prompts, 53 keys; NEWS-EN 1 keys, NEWS-XX 17 keys, CHAT-EN 1 keys, CHAT-XX 17 keys, TRANS-XX 17 keys
+   QUALITY: keys with mean distinct-4-gram < 0.5: ['CHAT|Pashto', 'TRANS|Amharic', 'TRANS|Burmese', 'TRANS|Hausa', 'TRANS|Igbo', 'TRANS|Kyrgyz', 'TRANS|Pashto', 'TRANS|Sinhala', 'TRANS|Somali', 'TRANS|Swahili', 'TRANS|Yoruba']
+   RULE 1 MAIN-LR: PASS
+      NEWS-XX: L4cap 6.65x vs pld 3.84x, goose_off 6.52x, tr 2.60x; vs best (goose_off) 1.021 [95% CI 1.005, 1.037] win
+      CHAT-XX: L4cap 4.09x vs pld 2.27x, goose_off 3.89x, tr 2.49x; vs best (goose_off) 1.051 [95% CI 1.030, 1.075] win
+   RULE 1 without low-quality keys: PASS
+      NEWS-XX: L4cap 6.65x vs pld 3.84x, goose_off 6.52x, tr 2.60x; vs best (goose_off) 1.021 [95% CI 1.005, 1.037] win
+      CHAT-XX: L4cap 3.95x vs pld 2.22x, goose_off 3.77x, tr 2.44x; vs best (goose_off) 1.046 [95% CI 1.023, 1.071] win
+   TRANS-XX (reported): pld 2.31x, goose_off 5.04x, tr 3.06x, L4 4.63x, L4cap 4.74x
+   RULE 3 ROUTER: L4cap/L4 geomean over groups 1.041 PASS; NEWS-EN 1.113, NEWS-XX 0.985, CHAT-EN 1.070, CHAT-XX 1.016, TRANS-XX 1.024
+   RULE 5 EXACT: identical 1181/1272; differing outputs at a near-tie (<0.1) 51/52 = 0.98 PASS
+   RULE 6 THEORY: 51 new cells, out-of-sample R^2 -0.717, Spearman 0.352 FAIL; mean |log err| 0.600
+      top: NEWS|Yoruba 13.16x (pred 3.07), NEWS|Hausa 12.37x (pred 2.57), TRANS|Hausa 11.32x (pred 2.32), NEWS|Somali 11.15x (pred 2.68), NEWS|Sinhala 11.13x (pred 4.63)
+      bottom: TRANS|Serbian 2.01x (pred 2.46), TRANS|Indonesian 2.00x (pred 2.18), TRANS|Ukrainian 1.99x (pred 2.43), TRANS|Persian 1.98x (pred 2.54), TRANS|Turkish 1.86x (pred 2.19)
+== llama3.2-3b: 1261 prompts, 53 keys; NEWS-EN 1 keys, NEWS-XX 17 keys, CHAT-EN 1 keys, CHAT-XX 17 keys, TRANS-XX 17 keys
+   QUALITY: keys with mean distinct-4-gram < 0.5: ['TRANS|Amharic', 'TRANS|Igbo', 'TRANS|Pashto', 'TRANS|Somali', 'TRANS|Yoruba']
+   RULE 1 MAIN-LR: PASS
+      NEWS-XX: L4cap 3.63x vs pld 2.72x, goose_off 3.22x, tr 1.81x; vs best (goose_off) 1.126 [95% CI 1.111, 1.139] win
+      CHAT-XX: L4cap 2.84x vs pld 1.89x, goose_off 2.58x, tr 1.80x; vs best (goose_off) 1.101 [95% CI 1.081, 1.122] win
+   RULE 1 without low-quality keys: PASS
+      NEWS-XX: L4cap 3.63x vs pld 2.72x, goose_off 3.22x, tr 1.81x; vs best (goose_off) 1.126 [95% CI 1.111, 1.139] win
+      CHAT-XX: L4cap 2.84x vs pld 1.89x, goose_off 2.58x, tr 1.80x; vs best (goose_off) 1.101 [95% CI 1.081, 1.122] win
+   TRANS-XX (reported): pld 1.49x, goose_off 2.18x, tr 1.82x, L4 2.33x, L4cap 2.39x
+   RULE 3 ROUTER: L4cap/L4 geomean over groups 1.044 PASS; NEWS-EN 1.086, NEWS-XX 1.011, CHAT-EN 1.070, CHAT-XX 1.032, TRANS-XX 1.025
+   RULE 5 EXACT: identical 1168/1272; differing outputs at a near-tie (<0.1) 54/54 = 1.00 PASS
+   RULE 6 THEORY: 51 new cells, out-of-sample R^2 -0.255, Spearman 0.548 FAIL; mean |log err| 0.398
+      top: CHAT|Amharic 7.30x (pred 1.96), NEWS|Sinhala 6.42x (pred 2.87), NEWS|Amharic 6.40x (pred 2.47), CHAT|Sinhala 5.76x (pred 4.17), NEWS|Burmese 5.50x (pred 3.50)
+      bottom: TRANS|Indonesian 1.61x (pred 1.76), TRANS|Nepali 1.61x (pred 2.04), TRANS|Turkish 1.60x (pred 1.75), TRANS|Persian 1.50x (pred 1.88), TRANS|Ukrainian 1.35x (pred 1.80)

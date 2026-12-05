@@ -1,0 +1,162 @@
+Exp24 base (indic): qwen3-1.7b fp16 on Tesla T4; variants ['pld', 'unispec', 'unispec_c', 'sssd', 'suffix', 'LW']; greedy, 128 new tokens.
+[indic] target Qwen/Qwen3-1.7B, head AngelSlim/Qwen3-1.7B_eagle3, repaired head from /kaggle/input/datasets/kaggle-user/specdec-heads/17b/exp16_indic
+[indic] calibration: t_step 48.1 ms, LAMBDA 0.0000
+[indic] corpus answers per language: {'English': 600, 'Hindi': 600, 'Bengali': 600, 'Tamil': 600, 'Telugu': 600, 'Marathi': 600, 'Hinglish': 444}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (40 prompts, XL-Sum; plain reply in English script: 100%; mean prompt 344 tokens)
+   pld       1.33x [1.27, 1.40]   tau 1.44   drafts 5.05   plain 28%   identical 90%
+   unispec   1.54x [1.47, 1.62]   tau 1.53   drafts 8.81   plain 30%   identical 92%
+   unispec_c 1.50x [1.44, 1.56]   tau 1.48   drafts 12.04   plain 11%   identical 92%
+   sssd      1.51x [1.44, 1.57]   tau 1.61   drafts 27.99   plain 10%   identical 92%
+   suffix    1.36x [1.31, 1.40]   tau 1.40   drafts 2.72   plain 19%   identical 90%
+   LW        1.55x [1.48, 1.62]   tau 1.82   drafts 17.04   plain 6%   identical 90%
+   ratio LW/unispec_c: 1.032 [1.010, 1.052]
+   ratio LW/sssd: 1.028 [0.999, 1.055]
+   ratio LW/suffix: 1.139 [1.113, 1.165]
+   ratio unispec_c/unispec: 0.975 [0.954, 0.995]
+Hindi (40 prompts, XL-Sum; plain reply in Hindi script: 100%; mean prompt 352 tokens)
+   pld       3.27x [3.01, 3.57]   tau 3.63   drafts 6.66   plain 5%   identical 98%
+   unispec   3.85x [3.54, 4.19]   tau 4.06   drafts 11.78   plain 5%   identical 98%
+   unispec_c 2.92x [2.83, 3.01]   tau 3.00   drafts 15.92   plain 0%   identical 100%
+   sssd      4.57x [4.15, 5.07]   tau 5.47   drafts 31.27   plain 0%   identical 98%
+   suffix    3.79x [3.50, 4.11]   tau 4.23   drafts 11.36   plain 0%   identical 100%
+   LW        4.00x [3.82, 4.19]   tau 5.14   drafts 21.91   plain 0%   identical 100%
+   ratio LW/unispec_c: 1.371 [1.309, 1.432]
+   ratio LW/sssd: 0.877 [0.819, 0.929]
+   ratio LW/suffix: 1.057 [1.007, 1.107]
+   ratio unispec_c/unispec: 0.759 [0.697, 0.823]
+Bengali (40 prompts, XL-Sum; plain reply in Bengali script: 100%; mean prompt 353 tokens)
+   pld       4.03x [3.75, 4.32]   tau 4.54   drafts 6.86   plain 2%   identical 92%
+   unispec   4.65x [4.37, 4.97]   tau 4.92   drafts 12.20   plain 2%   identical 98%
+   unispec_c 2.78x [2.70, 2.86]   tau 2.84   drafts 15.99   plain 0%   identical 98%
+   sssd      5.19x [4.85, 5.60]   tau 6.41   drafts 31.67   plain 0%   identical 95%
+   suffix    4.35x [4.10, 4.63]   tau 4.96   drafts 13.25   plain 0%   identical 100%
+   LW        4.08x [3.91, 4.27]   tau 6.88   drafts 27.84   plain 0%   identical 95%
+   ratio LW/unispec_c: 1.469 [1.390, 1.548]
+   ratio LW/sssd: 0.787 [0.749, 0.823]
+   ratio LW/suffix: 0.938 [0.901, 0.976]
+   ratio unispec_c/unispec: 0.597 [0.556, 0.645]
+Tamil (40 prompts, XL-Sum; plain reply in Tamil script: 100%; mean prompt 352 tokens)
+   pld       4.39x [4.13, 4.69]   tau 4.97   drafts 6.88   plain 2%   identical 95%
+   unispec   5.05x [4.81, 5.32]   tau 5.42   drafts 12.92   plain 2%   identical 92%
+   unispec_c 2.85x [2.78, 2.93]   tau 2.94   drafts 15.98   plain 0%   identical 98%
+   sssd      6.15x [5.57, 6.93]   tau 7.79   drafts 31.20   plain 0%   identical 98%
+   suffix    5.06x [4.68, 5.54]   tau 5.97   drafts 12.92   plain 0%   identical 95%
+   LW        4.84x [4.59, 5.12]   tau 8.31   drafts 29.29   plain 0%   identical 98%
+   ratio LW/unispec_c: 1.696 [1.607, 1.794]
+   ratio LW/sssd: 0.786 [0.728, 0.844]
+   ratio LW/suffix: 0.957 [0.903, 1.011]
+   ratio unispec_c/unispec: 0.565 [0.535, 0.596]
+Telugu (40 prompts, XL-Sum; plain reply in Telugu script: 100%; mean prompt 353 tokens)
+   pld       4.01x [3.64, 4.41]   tau 4.53   drafts 6.90   plain 1%   identical 100%
+   unispec   4.45x [4.15, 4.76]   tau 4.79   drafts 14.26   plain 1%   identical 98%
+   unispec_c 2.76x [2.68, 2.85]   tau 2.85   drafts 16.00   plain 0%   identical 98%
+   sssd      6.44x [5.75, 7.28]   tau 8.12   drafts 31.71   plain 0%   identical 100%
+   suffix    5.32x [4.87, 5.82]   tau 6.24   drafts 15.44   plain 0%   identical 98%
+   LW        4.78x [4.46, 5.11]   tau 8.30   drafts 30.37   plain 0%   identical 100%
+   ratio LW/unispec_c: 1.731 [1.600, 1.866]
+   ratio LW/sssd: 0.743 [0.692, 0.786]
+   ratio LW/suffix: 0.900 [0.858, 0.938]
+   ratio unispec_c/unispec: 0.620 [0.578, 0.671]
+Marathi (40 prompts, XL-Sum; plain reply in Marathi script: 100%; mean prompt 353 tokens)
+   pld       3.77x [3.45, 4.13]   tau 4.20   drafts 6.75   plain 3%   identical 95%
+   unispec   4.43x [4.06, 4.82]   tau 4.68   drafts 11.44   plain 4%   identical 95%
+   unispec_c 3.08x [2.98, 3.18]   tau 3.17   drafts 15.79   plain 0%   identical 98%
+   sssd      5.37x [4.77, 6.10]   tau 6.52   drafts 31.19   plain 0%   identical 95%
+   suffix    4.41x [4.04, 4.90]   tau 4.98   drafts 11.75   plain 0%   identical 95%
+   LW        4.77x [4.47, 5.10]   tau 6.29   drafts 23.71   plain 0%   identical 95%
+   ratio LW/unispec_c: 1.549 [1.461, 1.640]
+   ratio LW/sssd: 0.888 [0.827, 0.952]
+   ratio LW/suffix: 1.080 [1.027, 1.136]
+   ratio unispec_c/unispec: 0.695 [0.645, 0.754]
+
+PHASE B: in domain (Aya test prompts)
+English (39 prompts, Aya; plain reply in English script: n/a; mean prompt 54 tokens)
+   pld       1.18x [1.10, 1.29]   tau 1.25   drafts 2.77   plain 60%   identical 97%
+   unispec   1.25x [1.17, 1.36]   tau 1.25   drafts 4.50   plain 61%   identical 97%
+   unispec_c 1.61x [1.45, 1.84]   tau 1.60   drafts 12.01   plain 14%   identical 97%
+   sssd      1.63x [1.44, 1.90]   tau 1.72   drafts 25.52   plain 14%   identical 95%
+   suffix    1.49x [1.35, 1.69]   tau 1.52   drafts 2.77   plain 20%   identical 95%
+   LW        1.74x [1.56, 1.98]   tau 2.08   drafts 15.53   plain 9%   identical 95%
+   ratio LW/unispec_c: 1.083 [1.032, 1.142]
+   ratio LW/sssd: 1.070 [1.014, 1.127]
+   ratio LW/suffix: 1.173 [1.110, 1.254]
+   ratio unispec_c/unispec: 1.291 [1.177, 1.471]
+Hindi (38 prompts, Aya; plain reply in Hindi script: n/a; mean prompt 100 tokens)
+   pld       1.61x [1.46, 1.83]   tau 1.71   drafts 4.50   plain 35%   identical 97%
+   unispec   1.81x [1.62, 2.07]   tau 1.81   drafts 7.62   plain 37%   identical 92%
+   unispec_c 2.79x [2.40, 3.19]   tau 2.85   drafts 14.70   plain 5%   identical 95%
+   sssd      3.48x [2.73, 4.48]   tau 3.85   drafts 28.70   plain 7%   identical 87%
+   suffix    3.08x [2.49, 3.81]   tau 3.31   drafts 9.92   plain 8%   identical 92%
+   LW        3.00x [2.56, 3.42]   tau 3.63   drafts 19.23   plain 2%   identical 95%
+   ratio LW/unispec_c: 1.073 [1.019, 1.139]
+   ratio LW/sssd: 0.861 [0.751, 0.967]
+   ratio LW/suffix: 0.973 [0.866, 1.078]
+   ratio unispec_c/unispec: 1.547 [1.326, 1.782]
+Bengali (40 prompts, Aya; plain reply in Bengali script: n/a; mean prompt 150 tokens)
+   pld       2.01x [1.82, 2.30]   tau 2.18   drafts 5.54   plain 20%   identical 92%
+   unispec   2.37x [2.16, 2.71]   tau 2.40   drafts 9.59   plain 22%   identical 88%
+   unispec_c 2.90x [2.77, 3.04]   tau 2.97   drafts 15.94   plain 0%   identical 90%
+   sssd      4.09x [3.66, 4.64]   tau 4.77   drafts 31.16   plain 0%   identical 90%
+   suffix    3.63x [3.32, 4.03]   tau 4.07   drafts 14.78   plain 0%   identical 95%
+   LW        2.94x [2.71, 3.23]   tau 4.72   drafts 25.92   plain 0%   identical 95%
+   ratio LW/unispec_c: 1.014 [0.944, 1.118]
+   ratio LW/sssd: 0.719 [0.663, 0.769]
+   ratio LW/suffix: 0.809 [0.756, 0.861]
+   ratio unispec_c/unispec: 1.222 [1.056, 1.367]
+Tamil (39 prompts, Aya; plain reply in Tamil script: n/a; mean prompt 126 tokens)
+   pld       2.62x [2.33, 2.99]   tau 2.88   drafts 5.90   plain 15%   identical 100%
+   unispec   3.10x [2.76, 3.53]   tau 3.16   drafts 9.96   plain 17%   identical 100%
+   unispec_c 3.15x [2.98, 3.33]   tau 3.20   drafts 15.88   plain 1%   identical 100%
+   sssd      5.69x [4.92, 6.46]   tau 6.75   drafts 30.78   plain 1%   identical 100%
+   suffix    4.73x [4.22, 5.22]   tau 5.35   drafts 13.61   plain 1%   identical 100%
+   LW        3.77x [3.49, 4.07]   tau 6.04   drafts 25.83   plain 0%   identical 100%
+   ratio LW/unispec_c: 1.199 [1.088, 1.323]
+   ratio LW/sssd: 0.663 [0.610, 0.725]
+   ratio LW/suffix: 0.798 [0.751, 0.851]
+   ratio unispec_c/unispec: 1.014 [0.855, 1.185]
+Telugu (40 prompts, Aya; plain reply in Telugu script: n/a; mean prompt 194 tokens)
+   pld       2.28x [2.09, 2.51]   tau 2.44   drafts 6.18   plain 11%   identical 85%
+   unispec   2.83x [2.63, 3.09]   tau 2.87   drafts 11.92   plain 13%   identical 82%
+   unispec_c 3.15x [3.01, 3.28]   tau 3.22   drafts 15.98   plain 0%   identical 85%
+   sssd      5.14x [4.77, 5.52]   tau 6.10   drafts 31.38   plain 0%   identical 85%
+   suffix    4.41x [4.13, 4.70]   tau 4.98   drafts 18.45   plain 0%   identical 85%
+   LW        3.47x [3.26, 3.69]   tau 5.66   drafts 28.24   plain 0%   identical 82%
+   ratio LW/unispec_c: 1.101 [1.019, 1.200]
+   ratio LW/sssd: 0.675 [0.635, 0.720]
+   ratio LW/suffix: 0.786 [0.737, 0.842]
+   ratio unispec_c/unispec: 1.111 [0.994, 1.222]
+Marathi (40 prompts, Aya; plain reply in Marathi script: n/a; mean prompt 107 tokens)
+   pld       2.10x [1.79, 2.50]   tau 2.26   drafts 5.33   plain 23%   identical 95%
+   unispec   2.40x [2.06, 2.82]   tau 2.42   drafts 8.74   plain 25%   identical 92%
+   unispec_c 2.84x [2.68, 3.02]   tau 2.91   drafts 15.75   plain 1%   identical 90%
+   sssd      3.72x [3.18, 4.50]   tau 4.20   drafts 30.34   plain 1%   identical 92%
+   suffix    3.33x [2.93, 3.89]   tau 3.62   drafts 10.81   plain 1%   identical 92%
+   LW        3.43x [3.13, 3.79]   tau 4.23   drafts 20.97   plain 0%   identical 95%
+   ratio LW/unispec_c: 1.208 [1.122, 1.316]
+   ratio LW/sssd: 0.921 [0.826, 0.998]
+   ratio LW/suffix: 1.030 [0.954, 1.096]
+   ratio unispec_c/unispec: 1.185 [1.007, 1.366]
+Hinglish (40 prompts, Aya; plain reply in Hinglish script: n/a; mean prompt 76 tokens)
+   pld       1.54x [1.32, 1.86]   tau 1.68   drafts 3.10   plain 54%   identical 95%
+   unispec   1.71x [1.47, 2.05]   tau 1.72   drafts 4.66   plain 56%   identical 98%
+   unispec_c 2.34x [2.07, 2.67]   tau 2.38   drafts 13.54   plain 6%   identical 98%
+   sssd      2.32x [2.02, 2.77]   tau 2.55   drafts 27.16   plain 6%   identical 100%
+   suffix    2.06x [1.84, 2.35]   tau 2.17   drafts 5.07   plain 6%   identical 98%
+   LW        1.90x [1.70, 2.18]   tau 2.98   drafts 22.99   plain 0%   identical 95%
+   ratio LW/unispec_c: 0.812 [0.754, 0.876]
+   ratio LW/sssd: 0.820 [0.760, 0.880]
+   ratio LW/suffix: 0.923 [0.867, 0.983]
+   ratio unispec_c/unispec: 1.373 [1.200, 1.538]
+
+FAIR VS UNISPEC_C (IN) (LW > unispec_c): ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi'] (5 of 6, need 5) -> PASS
+FAIR VS SSSD (IN) (LW > sssd): none (0 of 6, need 5) -> FAIL
+FAIR VS SUFFIX (IN) (LW > suffix): ['Marathi'] (1 of 6, need 5) -> FAIL
+FAIR (OOD) (LW >= 0.98 x max(unispec_c, sssd, suffix)): none (0 of 5, need 4) -> FAIL
+FLOOR: below 0.97x in none -> PASS
+EXACT: 109/110 differing outputs first differ at a near-tie; median gap 0.016 -> PASS
+GEOMEAN A over NE languages: pld 3.875x, unispec 4.470x, unispec_c 2.877x, sssd 5.501x, suffix 4.553x, LW 4.479x
+GEOMEAN B over NE languages: pld 1.990x, unispec 2.316x, unispec_c 2.848x, sssd 3.914x, suffix 3.419x, LW 3.016x

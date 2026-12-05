@@ -1,0 +1,66 @@
+Exp25 (world): qwen3-1.7b fp16 on Tesla T4; word-aligned retrieval (WAR) vs SSSD-style token retrieval; greedy, 32 new tokens.
+[world] target Qwen/Qwen3-1.7B, head AngelSlim/Qwen3-1.7B_eagle3 (repaired, from /kaggle/input/datasets/kaggle-user/specdec-heads/17b/exp16_world) used only by ours_hf
+[world] corpus answers per language: {'English': 600, 'Russian': 600, 'Arabic': 600, 'Thai': 600, 'Japanese': 600, 'Korean': 600, 'Vietnamese': 600}; word vocabulary 40066
+rounds in which the head drafted (ours_hf): 5
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (1 prompts, XL-Sum; plain reply in English script: 99%; mean prompt 352 tokens)
+   pld       1.93x [1.93, 1.93]   tau 2.07   drafts 5.13   plain 27%   identical 100%
+   sssd      1.43x [1.43, 1.43]   tau 2.07   drafts 23.47   plain 27%   identical 100%
+   sssd64    1.91x [1.91, 1.91]   tau 2.07   drafts 43.87   plain 27%   identical 100%
+   war       1.91x [1.91, 1.91]   tau 2.07   drafts 19.20   plain 40%   identical 100%
+   ours      1.90x [1.90, 1.90]   tau 2.07   drafts 24.80   plain 27%   identical 100%
+   ours_hf   1.95x [1.95, 1.95]   tau 2.21   drafts 24.57   plain 14%   identical 100%
+   ratio war/sssd: 1.336 [1.336, 1.336]
+   ratio ours/sssd64: 0.996 [0.996, 0.996]
+   ratio ours_hf/ours: 1.026 [1.026, 1.026]
+   ratio ours/sssd: 1.329 [1.329, 1.329]
+Russian (1 prompts, XL-Sum; plain reply in Russian script: 100%; mean prompt 352 tokens)
+   pld       1.86x [1.86, 1.86]   tau 2.07   drafts 6.07   plain 13%   identical 100%
+   sssd      2.02x [2.02, 2.02]   tau 2.21   drafts 29.79   plain 0%   identical 100%
+   sssd64    1.95x [1.95, 1.95]   tau 2.21   drafts 53.29   plain 0%   identical 100%
+   war       1.67x [1.67, 1.67]   tau 1.94   drafts 27.56   plain 12%   identical 100%
+   ours      1.92x [1.92, 1.92]   tau 2.21   drafts 32.43   plain 0%   identical 100%
+   ours_hf   1.89x [1.89, 1.89]   tau 2.21   drafts 32.43   plain 0%   identical 100%
+   ratio war/sssd: 0.829 [0.829, 0.829]
+   ratio ours/sssd64: 0.986 [0.986, 0.986]
+   ratio ours_hf/ours: 0.983 [0.983, 0.983]
+   ratio ours/sssd: 0.952 [0.952, 0.952]
+
+PHASE B: in domain (Aya test prompts)
+English (1 prompts, Aya; plain reply in English script: n/a; mean prompt 45 tokens)
+   pld       1.15x [1.15, 1.15]   tau 1.19   drafts 1.62   plain 77%   identical 100%
+   sssd      1.38x [1.38, 1.38]   tau 1.45   drafts 25.55   plain 14%   identical 100%
+   sssd64    1.48x [1.48, 1.48]   tau 1.55   drafts 44.40   plain 15%   identical 100%
+   war       1.31x [1.31, 1.31]   tau 1.45   drafts 22.59   plain 23%   identical 100%
+   ours      1.33x [1.33, 1.33]   tau 1.45   drafts 26.27   plain 14%   identical 100%
+   ours_hf   1.42x [1.42, 1.42]   tau 1.60   drafts 25.95   plain 5%   identical 100%
+   ratio war/sssd: 0.953 [0.953, 0.953]
+   ratio ours/sssd64: 0.901 [0.901, 0.901]
+   ratio ours_hf/ours: 1.062 [1.062, 1.062]
+   ratio ours/sssd: 0.970 [0.970, 0.970]
+Russian (1 prompts, Aya; plain reply in Russian script: n/a; mean prompt 48 tokens)
+   pld       0.94x [0.94, 0.94]   tau 1.00   drafts 1.22   plain 83%   identical 100%
+   sssd      1.27x [1.27, 1.27]   tau 1.35   drafts 28.35   plain 6%   identical 0%
+   sssd64    1.42x [1.42, 1.42]   tau 1.53   drafts 56.53   plain 7%   identical 0%
+   war       1.22x [1.22, 1.22]   tau 1.28   drafts 19.61   plain 33%   identical 100%
+   ours      1.24x [1.24, 1.24]   tau 1.35   drafts 34.76   plain 6%   identical 100%
+   ours_hf   1.22x [1.22, 1.22]   tau 1.35   drafts 34.76   plain 6%   identical 100%
+   ratio war/sssd: 0.964 [0.964, 0.964]
+   ratio ours/sssd64: 0.872 [0.872, 0.872]
+   ratio ours_hf/ours: 0.986 [0.986, 0.986]
+   ratio ours/sssd: 0.978 [0.978, 0.978]
+
+OURS > EQUAL BUDGET (IN) (ours > sssd64): none (0 of 1, need 0) -> PASS
+OURS KEEPS NEWS (OOD) (ours >= 0.98 x sssd64): ['Russian'] (1 of 1, need 0) -> PASS
+FALLBACK KEEPS ENGLISH (ours_hf 1.42x >= 1.02 x ours 1.33x) -> PASS
+FALLBACK NO HARM (OOD) (ours_hf >= 0.98 x ours): ['Russian'] (1 of 1, need 0) -> PASS
+FALLBACK NO HARM (IN) (ours_hf >= 0.98 x ours): ['Russian'] (1 of 1, need 0) -> PASS
+FLOOR: below 0.97x in ['Russian B pld'] -> FAIL
+EXACT: 2/2 differing outputs first differ at a near-tie; median gap 0.016 -> PASS
+PER WORD A (target calls per word | ms per word): English plain 1.14|59 pld 0.54|30 sssd 0.54|41 sssd64 0.54|31 war 0.54|31 ours 0.54|31 ours_hf 0.50|30; Russian plain 2.46|122 pld 1.15|65 sssd 1.08|60 sssd64 1.08|62 war 1.23|73 ours 1.08|63 ours_hf 1.08|64
+GEOMEAN A over NE languages: pld 1.863x, sssd 2.016x, sssd64 1.947x, war 1.673x, ours 1.920x, ours_hf 1.886x
+PER WORD B (target calls per word | ms per word): English plain 1.39|69 pld 1.13|60 sssd 0.96|50 sssd64 0.87|47 war 0.96|53 ours 0.96|52 ours_hf 0.87|49; Russian plain 1.85|90 pld 1.77|96 sssd 1.31|71 sssd64 1.15|63 war 1.38|74 ours 1.31|73 ours_hf 1.31|74
+GEOMEAN B over NE languages: pld 0.943x, sssd 1.268x, sssd64 1.423x, war 1.223x, ours 1.241x, ours_hf 1.223x

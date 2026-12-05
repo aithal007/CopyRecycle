@@ -1,0 +1,33 @@
+Exp26 (world): qwen3-1.7b fp16 on Tesla T4; drafters ['eagle3', 'pld', 'sssd64', 'ours']; greedy, 32 new tokens.
+[world] target Qwen/Qwen3-1.7B, stock head AngelSlim/Qwen3-1.7B_eagle3 (published, untouched); retrieval drafters use no corpus (prompt, reply and previous replies of the language only)
+
+PHASE news
+English (1 prompts, news; plain reply in English script: n/a; mean prompt 352 tokens)
+   eagle3    1.47x [1.47, 1.47]   tau 2.29   drafts 7.00   plain 0%   identical 100%
+   pld       1.86x [1.86, 1.86]   tau 2.07   drafts 5.13   plain 27%   identical 100%
+   sssd64    1.88x [1.88, 1.88]   tau 2.07   drafts 40.53   plain 27%   identical 100%
+   ours      1.87x [1.87, 1.87]   tau 2.07   drafts 23.47   plain 27%   identical 100%
+   ratio ours/sssd64: 0.998 [0.998, 0.998]
+   ratio pld/eagle3: 1.268 [1.268, 1.268]
+Russian (1 prompts, news; plain reply in Russian script: n/a; mean prompt 352 tokens)
+   eagle3    0.73x [0.73, 0.73]   tau 1.03   drafts 7.00   plain 0%   identical 100%
+   pld       1.86x [1.86, 1.86]   tau 2.07   drafts 6.07   plain 13%   identical 100%
+   sssd64    1.98x [1.98, 1.98]   tau 2.21   drafts 45.71   plain 14%   identical 100%
+   ours      1.98x [1.98, 1.98]   tau 2.21   drafts 27.43   plain 14%   identical 100%
+   ratio ours/sssd64: 1.001 [1.001, 1.001]
+   ratio pld/eagle3: 2.556 [2.556, 2.556]
+
+  PER WORD news English: tokens/word 1.14, target calls/word plain 1.14 eagle3 0.50 pld 0.54 sssd64 0.54 ours 0.54 | speedup eagle3 1.47 pld 1.86 sssd64 1.88 ours 1.87
+  PER WORD news Russian: tokens/word 2.46, target calls/word plain 2.46 eagle3 2.31 pld 1.15 sssd64 1.08 ours 1.08 | speedup eagle3 0.73 pld 1.86 sssd64 1.98 ours 1.98
+
+PHASE translation
+Russian|tr (1 prompts, translation; plain reply in Russian|tr script: n/a; mean prompt 161 tokens)
+   eagle3    0.88x [0.88, 0.88]   tau 1.24   drafts 7.00   plain 0%   identical 100%
+   pld       1.05x [1.05, 1.05]   tau 1.15   drafts 0.78   plain 89%   identical 100%
+   sssd64    1.10x [1.10, 1.10]   tau 1.15   drafts 7.11   plain 89%   identical 100%
+   ours      1.09x [1.09, 1.09]   tau 1.15   drafts 3.56   plain 89%   identical 100%
+   ratio ours/sssd64: 0.996 [0.996, 0.996]
+   ratio pld/eagle3: 1.183 [1.183, 1.183]
+
+  PER WORD translation Russian|tr: tokens/word 2.13, target calls/word plain 2.13 eagle3 1.67 pld 1.80 sssd64 1.80 ours 1.80 | speedup eagle3 0.88 pld 1.05 sssd64 1.10 ours 1.09
+

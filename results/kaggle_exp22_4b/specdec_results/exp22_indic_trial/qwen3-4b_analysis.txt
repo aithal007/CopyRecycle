@@ -1,0 +1,65 @@
+Exp22 (indic): qwen3-4b fp16 on Tesla T4; methods eagle3 / pld / sam / unispec (g=8) / ours (tree3); greedy, 32 new tokens.
+[indic] target Qwen/Qwen3-4B, stock head AngelSlim/Qwen3-4B_eagle3, repaired head from /kaggle/input/datasets/kaggle-user/specdec-heads-4b/exp17_indic
+DEV choice of the n-gram tree budget g (pooled dev prompts, this GPU): g=4: 1.495x  g=8: 1.561x  g=16: 1.561x  -> 8
+head settings (ours, sam): {'English': 0.4, 'Hindi': 0.4, 'Bengali': 0.4, 'Tamil': 'fx', 'Telugu': 'fx', 'Marathi': 0.4, 'Hinglish': 0.4}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (1 prompts, XL-Sum; plain reply in English script: 99%; mean prompt 352 tokens)
+   eagle3    1.57x [1.57, 1.57]   tau 2.75   drafts 7.00   plain 0%   identical 100%
+   pld       1.91x [1.91, 1.91]   tau 2.21   drafts 6.00   plain 14%   identical 100%
+   sam       1.78x [1.78, 1.78]   tau 2.21   drafts 6.64   plain 0%   identical 100%
+   unispec   2.08x [2.08, 2.08]   tau 2.38   drafts 6.62   plain 15%   identical 100%
+   ours      1.96x [1.96, 1.96]   tau 2.91   drafts 7.27   plain 0%   identical 100%
+   ratio ours/eagle3: 1.251 [1.251, 1.251]
+   ratio ours/pld: 1.028 [1.028, 1.028]
+   ratio ours/sam: 1.098 [1.098, 1.098]
+   ratio ours/unispec: 0.942 [0.942, 0.942]
+Hindi (1 prompts, XL-Sum; plain reply in Hindi script: 100%; mean prompt 352 tokens)
+   eagle3    1.11x [1.11, 1.11]   tau 1.78   drafts 7.00   plain 0%   identical 100%
+   pld       3.78x [3.78, 3.78]   tau 7.40   drafts 7.00   plain 0%   identical 100%
+   sam       3.52x [3.52, 3.52]   tau 7.40   drafts 7.00   plain 0%   identical 100%
+   unispec   3.43x [3.43, 3.43]   tau 6.17   drafts 7.67   plain 0%   identical 100%
+   ours      3.05x [3.05, 3.05]   tau 7.40   drafts 12.20   plain 0%   identical 100%
+   ratio ours/eagle3: 2.745 [2.745, 2.745]
+   ratio ours/pld: 0.808 [0.808, 0.808]
+   ratio ours/sam: 0.867 [0.867, 0.867]
+   ratio ours/unispec: 0.891 [0.891, 0.891]
+
+PHASE B: in domain (Aya test prompts)
+English (1 prompts, Aya; plain reply in English script: n/a; mean prompt 45 tokens)
+   eagle3    1.24x [1.24, 1.24]   tau 1.94   drafts 7.00   plain 0%   identical 100%
+   pld       1.18x [1.18, 1.18]   tau 1.27   drafts 1.85   plain 73%   identical 100%
+   sam       1.52x [1.52, 1.52]   tau 1.83   drafts 2.22   plain 50%   identical 100%
+   unispec   1.21x [1.21, 1.21]   tau 1.27   drafts 1.92   plain 73%   identical 100%
+   ours      1.56x [1.56, 1.56]   tau 1.94   drafts 2.53   plain 47%   identical 100%
+   ratio ours/eagle3: 1.259 [1.259, 1.259]
+   ratio ours/pld: 1.315 [1.315, 1.315]
+   ratio ours/sam: 1.026 [1.026, 1.026]
+   ratio ours/unispec: 1.281 [1.281, 1.281]
+Hindi (1 prompts, Aya; plain reply in Hindi script: n/a; mean prompt 63 tokens)
+   eagle3    1.11x [1.11, 1.11]   tau 1.63   drafts 7.00   plain 0%   identical 100%
+   pld       2.65x [2.65, 2.65]   tau 2.82   drafts 4.18   plain 36%   identical 100%
+   sam       2.55x [2.55, 2.55]   tau 2.82   drafts 4.36   plain 27%   identical 100%
+   unispec   2.74x [2.74, 2.74]   tau 2.82   drafts 4.64   plain 36%   identical 100%
+   ours      4.08x [4.08, 4.08]   tau 6.60   drafts 11.20   plain 0%   identical 100%
+   ratio ours/eagle3: 3.670 [3.670, 3.670]
+   ratio ours/pld: 1.538 [1.538, 1.538]
+   ratio ours/sam: 1.598 [1.598, 1.598]
+   ratio ours/unispec: 1.487 [1.487, 1.487]
+
+VS EAGLE-3 (IN) (ours >= 1.10 x eagle3): ['Hindi'] (1 of 1, need 0) -> PASS
+VS EAGLE-3 (OOD) (ours >= 1.10 x eagle3): ['Hindi'] (1 of 1, need 0) -> PASS
+VS UNISPEC (IN) (ours > unispec): ['Hindi'] (1 of 1, need 0) -> PASS
+VS UNISPEC (OOD) (ours > unispec): none (0 of 1, need 0) -> PASS
+VS PLD (IN) (ours > pld): ['Hindi'] (1 of 1, need 0) -> PASS
+VS PLD (OOD) (ours >= 0.97 x pld): none (0 of 1, need 0) -> PASS
+VS SAM (IN) (ours >= sam): ['Hindi'] (1 of 1, need 0) -> PASS
+ENGLISH (ours 1.56x >= 0.97 x eagle3 1.24x) -> PASS
+FLOOR: ours < 0.97x in none -> PASS
+EXACT: every output identical to plain greedy -> PASS
+SUMMARY A (speedup over plain): English eagle3 1.57 pld 1.91 sam 1.78 unispec 2.08 ours 1.96; Hindi eagle3 1.11 pld 3.78 sam 3.52 unispec 3.43 ours 3.05
+GEOMEAN A over languages: eagle3 1.319x, pld 2.682x, sam 2.506x, unispec 2.670x, ours 2.445x
+SUMMARY B (speedup over plain): English eagle3 1.24 pld 1.18 sam 1.52 unispec 1.21 ours 1.56; Hindi eagle3 1.11 pld 2.65 sam 2.55 unispec 2.74 ours 4.08
+GEOMEAN B over languages: eagle3 1.172x, pld 1.771x, sam 1.967x, unispec 1.825x, ours 2.519x

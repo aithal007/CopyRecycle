@@ -1,0 +1,29 @@
+Exp30 (sweep): qwen3-4b fp16 on Tesla T4 x 1; greedy; no corpus.
+verify cost, cache 400: q=1 67.5 ms, q=2 63.8 ms, q=4 61.5 ms, q=8 61.9 ms
+verify cost, cache 1000: q=1 68.0 ms, q=2 61.8 ms, q=4 63.6 ms, q=8 64.0 ms
+VERIFY FLAT: q=64 nan ms <= 1.25 x q=1 67.5 ms -> FAIL
+
+PHASE news
+English (1 prompts, XL-Sum; plain reply in English script: n/a; mean prompt 352 tokens)
+   sssd16    2.19x [2.19, 2.19]   tau 2.82   drafts 13.09   plain 18%   identical 100%
+   sssd64    2.17x [2.17, 2.17]   tau 2.82   drafts 46.55   plain 18%   identical 100%
+   sssd128   1.76x [1.76, 1.76]   tau 2.82   drafts 75.64   plain 18%   identical 100%
+   ours8     1.76x [1.76, 1.76]   tau 2.07   drafts 3.47   plain 13%   identical 100%
+   ours16    1.88x [1.88, 1.88]   tau 2.21   drafts 6.86   plain 14%   identical 100%
+   ours32    2.25x [2.25, 2.25]   tau 2.82   drafts 13.09   plain 18%   identical 100%
+   ours64    2.23x [2.23, 2.23]   tau 2.82   drafts 26.18   plain 18%   identical 100%
+   ours128   2.12x [2.12, 2.12]   tau 2.82   drafts 46.55   plain 18%   identical 100%
+Hindi (1 prompts, XL-Sum; plain reply in Hindi script: n/a; mean prompt 352 tokens)
+   sssd16    4.70x [4.70, 4.70]   tau 11.50   drafts 16.00   plain 0%   identical 100%
+   sssd64    5.91x [5.91, 5.91]   tau 24.00   drafts 48.00   plain 0%   identical 100%
+   sssd128   5.75x [5.75, 5.75]   tau 24.00   drafts 48.00   plain 0%   identical 100%
+   ours8     3.13x [3.13, 3.13]   tau 4.25   drafts 4.00   plain 0%   identical 100%
+   ours16    4.09x [4.09, 4.09]   tau 7.60   drafts 9.40   plain 0%   identical 100%
+   ours32    4.61x [4.61, 4.61]   tau 11.50   drafts 16.00   plain 0%   identical 100%
+   ours64    5.17x [5.17, 5.17]   tau 16.00   drafts 32.00   plain 0%   identical 100%
+   ours128   5.73x [5.73, 5.73]   tau 24.00   drafts 48.00   plain 0%   identical 100%
+
+GEOMEAN Indic news: sssd16 4.699x, sssd64 5.906x, sssd128 5.755x, ours8 3.128x, ours16 4.092x, ours32 4.607x, ours64 5.169x, ours128 5.729x
+BIG TREES PAY: best ours budget 128 (>= 32) -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT: 0/0 differing outputs first differ at a near-tie -> PASS

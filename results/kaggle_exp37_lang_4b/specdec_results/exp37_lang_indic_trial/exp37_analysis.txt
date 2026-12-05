@@ -1,0 +1,8 @@
+Exp37 lang: Qwen3-4B, geomean over non-English languages
+
+GEOMEAN indic news: goose64_keep 4.153x, ours_cal 3.295x, ours_cal_nc 3.252x
+GEOMEAN indic chat: goose64_keep 2.896x, ours_cal 5.292x, ours_cal_nc 3.349x
+OURS >= GOOSE64 (news: ours_cal_nc, chat: ours_cal) -> FAIL
+FLOOR: below 0.97x in none -> PASS
+OFFICIAL EXACT: 0/0 differing outputs first differ at a near-tie -> PASS
+EXACT (ours): 0/0 differing outputs first differ at a near-tie -> PASS

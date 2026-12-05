@@ -1,0 +1,12 @@
+GROUP SB: speed goose_off 1.709x, tr 1.991x, L4 1.829x, L4ccr 1.813x | tau goose_off 1.95, tr 2.41, L4 2.15, L4ccr 2.12
+GROUP CM: speed goose_off 2.638x, tr 2.482x, L4 3.060x, L4ccr 2.990x | tau goose_off 2.82, tr 3.00, L4 3.47, L4ccr 3.37
+GROUP NEWS-EN: speed goose_off 1.864x, tr 1.935x, L4 1.978x, L4ccr 1.931x | tau goose_off 2.16, tr 2.38, L4 2.39, L4ccr 2.35
+GROUP NEWS-XX: speed goose_off 3.407x, tr 2.172x, L4 3.744x, L4ccr 3.789x | tau goose_off 4.00, tr 2.72, L4 4.49, L4ccr 4.58
+GROUP CHAT-EN: speed goose_off 1.526x, tr 1.783x, L4 1.556x, L4ccr 1.515x | tau goose_off 1.63, tr 1.97, L4 1.75, L4ccr 1.70
+GROUP CHAT-XX: speed goose_off 2.281x, tr 2.048x, L4 2.370x, L4ccr 2.425x | tau goose_off 2.72, tr 2.42, L4 2.82, L4ccr 2.91
+GROUP TRANS-XX: speed goose_off 1.950x, tr 2.046x, L4 1.953x, L4ccr 1.979x | tau goose_off 2.19, tr 2.36, L4 2.20, L4ccr 2.23
+CCR ADOPT: L4ccr/L4 [('SB', 0.992), ('CM', 0.977), ('NEWS-EN', 0.976), ('NEWS-XX', 1.012), ('CHAT-EN', 0.974), ('CHAT-XX', 1.023), ('TRANS-XX', 1.013)] -> FAIL
+BENCH: (group, L4/goose_off, L4/tr) [('NEWS-XX', 1.099, 1.724), ('CHAT-XX', 1.039, 1.157), ('TRANS-XX', 1.002, 0.955), ('CM', 1.16, 1.233)] -> FAIL
+FLOOR (L4, L4ccr): below 0.97x in none -> PASS
+EXACT (ours): 72/74 differing outputs first differ at a near-tie -> PASS
+keys 56, rows 660

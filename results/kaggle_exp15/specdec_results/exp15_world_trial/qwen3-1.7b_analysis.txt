@@ -1,0 +1,29 @@
+Exp15 (world): target qwen3-1.7b fp16 on Tesla T4, draft Qwen/Qwen3-0.6B, max chain 7, greedy, 32 new tokens.
+[world] training prompts per language (source counts): {'English': {'aya': 4, 'wiki': 0}, 'Russian': {'aya': 4, 'wiki': 2}, 'Arabic': {'aya': 4, 'wiki': 0}, 'Thai': {'aya': 4, 'wiki': 0}, 'Japanese': {'aya': 4, 'wiki': 0}, 'Korean': {'aya': 4, 'wiki': 0}, 'Vietnamese': {'aya': 4, 'wiki': 0}}
+DEV choice (fine-tuned 0.6B, pooled speedup over plain):
+   global: thr 0.0: 0.454x  thr 0.4: 0.534x  -> 0.4
+   English    0.0:0.45 0.4:0.59 -> 0.4
+   Russian    0.0:0.46 0.4:0.48 -> 0.4
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+English (1 prompts)  ft_pl thr 0.4   exp13 lora_ad 1.37x
+   ngram_ad  1.10x [1.10, 1.10]   tau 1.15   drafts 1.04   plain 78%   identical 100%
+   q06_fx    0.38x [0.38, 0.38]   tau 3.27   drafts 7.00   plain 0%   identical 100%
+   q06_ad    0.62x [0.62, 0.62]   tau 2.57   drafts 1.79   plain 36%   identical 100%
+   ft_fx     0.37x [0.37, 0.37]   tau 3.36   drafts 7.00   plain 0%   identical 100%
+   ft_ad     0.61x [0.61, 0.61]   tau 3.36   drafts 3.09   plain 18%   identical 100%
+   ft_pl     0.61x [0.61, 0.61]   tau 3.36   drafts 3.09   plain 18%   identical 100%
+Russian (1 prompts)  ft_pl thr 0.4   exp13 lora_ad 1.20x
+   ngram_ad  0.98x [0.98, 0.98]   tau 1.00   drafts 0.61   plain 83%   identical 100%
+   q06_fx    0.25x [0.25, 0.25]   tau 1.92   drafts 7.00   plain 0%   identical 0%
+   q06_ad    0.50x [0.50, 0.50]   tau 1.77   drafts 1.69   plain 38%   identical 100%
+   ft_fx     0.25x [0.25, 0.25]   tau 1.92   drafts 7.00   plain 0%   identical 0%
+   ft_ad     0.48x [0.48, 0.48]   tau 1.35   drafts 1.47   plain 59%   identical 100%
+   ft_pl     0.49x [0.49, 0.49]   tau 1.35   drafts 1.47   plain 59%   identical 100%
+
+FT TAU: ft_fx tau >= q06_fx tau + 0.3 in none (need 4 of 1) -> FAIL
+FT SPEED: best fine-tuned >= 1.10 x q06_ad in none (need 4 of 1) -> FAIL
+VS OURS: exp13 lora_ad faster than the best fine-tuned 0.6B in ['Russian'] (need 5 of 1; ties < 0.05x: none) -> FAIL
+(descriptive) fine-tuned 0.6B lower bound > 1.0x in none
+EXACT (descriptive): 2/2 differing outputs first differ at a near-tie; median gap 0.016

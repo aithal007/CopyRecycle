@@ -1,0 +1,46 @@
+Exp37 bench: folders ['/kaggle/working/specdec_results/exp37_bench_qwen3-1.7b_s0of1_trial']
+
+SB|writing (1 prompts, bench; plain reply in SB|writing script: n/a; mean prompt 55 tokens)
+   goose_keep 1.05x [1.05, 1.05]   tau 1.19   drafts 12.27   plain 0%   identical 100%
+   goose64_keep 1.15x [1.15, 1.15]   tau 1.24   drafts 9.52   plain 0%   identical 100%
+   goose32_keep 1.16x [1.16, 1.16]   tau 1.19   drafts 9.50   plain 0%   identical 100%
+   tr        1.55x [1.55, 1.55]   tau 1.72   drafts 39.11   plain 39%   identical 100%
+   ours_cal_nc 1.15x [1.15, 1.15]   tau 1.33   drafts 30.33   plain 50%   identical 100%
+   ratio ours_cal_nc/goose_keep: 1.093 [1.093, 1.093]
+   ratio ours_cal_nc/goose64_keep: 1.002 [1.002, 1.002]
+   ratio ours_cal_nc/goose32_keep: 0.986 [0.986, 0.986]
+   ratio ours_cal_nc/tr: 0.738 [0.738, 0.738]
+HumanEval (1 prompts, bench; plain reply in HumanEval script: n/a; mean prompt 167 tokens)
+   goose_keep 7.11x [7.11, 7.11]   tau 10.33   drafts 52.33   plain 0%   identical 100%
+   goose64_keep 7.91x [7.91, 7.91]   tau 10.33   drafts 36.33   plain 0%   identical 100%
+   goose32_keep 7.81x [7.81, 7.81]   tau 10.33   drafts 22.33   plain 0%   identical 100%
+   tr        2.44x [2.44, 2.44]   tau 2.82   drafts 64.00   plain 0%   identical 100%
+   ours_cal_nc 7.70x [7.70, 7.70]   tau 12.00   drafts 64.00   plain 0%   identical 100%
+   ratio ours_cal_nc/goose_keep: 1.083 [1.083, 1.083]
+   ratio ours_cal_nc/goose64_keep: 0.975 [0.975, 0.975]
+   ratio ours_cal_nc/goose32_keep: 0.986 [0.986, 0.986]
+   ratio ours_cal_nc/tr: 3.159 [3.159, 3.159]
+MGSM|te (1 prompts, bench; plain reply in MGSM|te script: n/a; mean prompt 495 tokens)
+   goose_keep 4.18x [4.18, 4.18]   tau 6.20   drafts 51.00   plain 0%   identical 100%
+   goose64_keep 4.69x [4.69, 4.69]   tau 6.20   drafts 39.00   plain 0%   identical 100%
+   goose32_keep 4.41x [4.41, 4.41]   tau 6.20   drafts 19.40   plain 0%   identical 100%
+   tr        2.43x [2.43, 2.43]   tau 3.18   drafts 58.18   plain 9%   identical 100%
+   ours_cal_nc 4.56x [4.56, 4.56]   tau 6.20   drafts 51.20   plain 20%   identical 100%
+   ratio ours_cal_nc/goose_keep: 1.091 [1.091, 1.091]
+   ratio ours_cal_nc/goose64_keep: 0.972 [0.972, 0.972]
+   ratio ours_cal_nc/goose32_keep: 1.034 [1.034, 1.034]
+   ratio ours_cal_nc/tr: 1.878 [1.878, 1.878]
+
+OURS >= TUNED GOOSE (Spec-Bench, 1 keys): ours_cal_nc 1.148x >= best_goose 1.165x -> FAIL
+OURS >= TUNED GOOSE (all keys, 3 keys): ours_cal_nc 3.428x >= best_goose 3.508x -> FAIL
+CODE (HumanEval): ours_cal_nc 7.704x >= 0.98 x best_goose 7.905x -> FAIL
+MGSM: ours_cal_nc 4.558x >= 0.98 x best_goose 4.689x -> FAIL
+BUDGET (Spec-Bench, diagnostic): goose_keep 1.050x, goose64_keep 1.145x, goose32_keep 1.165x -> fastest goose32_keep
+BUDGET (HumanEval, diagnostic): goose_keep 7.112x, goose64_keep 7.905x, goose32_keep 7.810x -> fastest goose64_keep
+BUDGET (MGSM, diagnostic): goose_keep 4.176x, goose64_keep 4.689x, goose32_keep 4.407x -> fastest goose64_keep
+FLOOR: below 0.97x in none -> PASS
+OFFICIAL EXACT: 0/0 differing outputs first differ at a near-tie -> PASS
+EXACT (ours): 0/0 differing outputs first differ at a near-tie -> PASS
+GEOMEAN Spec-Bench: goose_keep 1.050x, goose64_keep 1.145x, goose32_keep 1.165x, tr 1.554x, ours_cal_nc 1.148x, best_goose 1.165x
+GEOMEAN MGSM non-English: goose_keep 4.176x, goose64_keep 4.689x, goose32_keep 4.407x, tr 2.427x, ours_cal_nc 4.558x, best_goose 4.689x
+GEOMEAN all keys: goose_keep 3.147x, goose64_keep 3.489x, goose32_keep 3.422x, tr 2.095x, ours_cal_nc 3.428x, best_goose 3.508x

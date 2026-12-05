@@ -1,0 +1,165 @@
+Exp22 (world): qwen3-4b fp16 on Tesla T4; methods eagle3 / pld / sam / unispec (g=16) / ours (tree3); greedy, 128 new tokens.
+[world] target Qwen/Qwen3-4B, stock head AngelSlim/Qwen3-4B_eagle3, repaired head from /kaggle/input/datasets/kaggle-user/specdec-heads-4b/exp17_world
+DEV choice of the n-gram tree budget g (pooled dev prompts, this GPU): g=4: 1.306x  g=8: 1.330x  g=16: 1.335x  -> 16
+head settings (ours, sam): {'English': 0.6, 'Russian': 0.6, 'Arabic': 0.4, 'Thai': 0.4, 'Japanese': 0.6, 'Korean': 0.4, 'Vietnamese': 0.4}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (40 prompts, XL-Sum; plain reply in English script: 100%; mean prompt 344 tokens)
+   eagle3    1.31x [1.26, 1.36]   tau 1.97   drafts 7.00   plain 0%   identical 95%
+   pld       1.36x [1.30, 1.43]   tau 1.48   drafts 4.92   plain 30%   identical 95%
+   sam       1.45x [1.39, 1.52]   tau 1.63   drafts 5.05   plain 17%   identical 98%
+   unispec   1.53x [1.45, 1.61]   tau 1.55   drafts 8.40   plain 32%   identical 95%
+   ours      1.56x [1.49, 1.63]   tau 1.83   drafts 5.52   plain 19%   identical 95%
+   ratio ours/eagle3: 1.192 [1.153, 1.237]
+   ratio ours/pld: 1.145 [1.116, 1.174]
+   ratio ours/sam: 1.079 [1.053, 1.104]
+   ratio ours/unispec: 1.022 [0.993, 1.050]
+Russian (40 prompts, XL-Sum; plain reply in Russian script: 99%; mean prompt 347 tokens)
+   eagle3    0.74x [0.73, 0.75]   tau 1.08   drafts 7.00   plain 0%   identical 98%
+   pld       1.89x [1.79, 1.98]   tau 2.07   drafts 4.83   plain 31%   identical 98%
+   sam       1.88x [1.79, 1.98]   tau 2.12   drafts 4.91   plain 26%   identical 92%
+   unispec   2.14x [2.02, 2.26]   tau 2.22   drafts 7.73   plain 33%   identical 92%
+   ours      1.94x [1.84, 2.03]   tau 2.24   drafts 5.77   plain 23%   identical 92%
+   ratio ours/eagle3: 2.623 [2.497, 2.755]
+   ratio ours/pld: 1.027 [1.011, 1.045]
+   ratio ours/sam: 1.028 [1.012, 1.044]
+   ratio ours/unispec: 0.905 [0.889, 0.923]
+Arabic (40 prompts, XL-Sum; plain reply in Arabic script: 100%; mean prompt 352 tokens)
+   eagle3    0.73x [0.72, 0.74]   tau 1.06   drafts 7.00   plain 0%   identical 98%
+   pld       1.70x [1.61, 1.83]   tau 1.84   drafts 5.07   plain 27%   identical 82%
+   sam       1.70x [1.61, 1.83]   tau 1.87   drafts 5.14   plain 22%   identical 90%
+   unispec   1.92x [1.80, 2.07]   tau 1.96   drafts 8.62   plain 30%   identical 92%
+   ours      1.72x [1.63, 1.83]   tau 1.93   drafts 5.90   plain 21%   identical 85%
+   ratio ours/eagle3: 2.364 [2.244, 2.515]
+   ratio ours/pld: 1.009 [0.995, 1.022]
+   ratio ours/sam: 1.010 [0.999, 1.022]
+   ratio ours/unispec: 0.893 [0.876, 0.912]
+Thai (40 prompts, XL-Sum; plain reply in Thai script: 99%; mean prompt 352 tokens)
+   eagle3    0.72x [0.71, 0.73]   tau 1.06   drafts 7.00   plain 0%   identical 95%
+   pld       2.44x [2.29, 2.62]   tau 2.67   drafts 6.04   plain 14%   identical 92%
+   sam       2.47x [2.33, 2.65]   tau 2.79   drafts 6.14   plain 8%   identical 95%
+   unispec   2.83x [2.67, 3.04]   tau 2.98   drafts 10.17   plain 15%   identical 92%
+   ours      2.66x [2.53, 2.81]   tau 3.24   drafts 9.23   plain 5%   identical 95%
+   ratio ours/eagle3: 3.674 [3.520, 3.875]
+   ratio ours/pld: 1.089 [1.060, 1.118]
+   ratio ours/sam: 1.077 [1.050, 1.104]
+   ratio ours/unispec: 0.938 [0.909, 0.966]
+Japanese (40 prompts, XL-Sum; plain reply in Japanese script: 99%; mean prompt 352 tokens)
+   eagle3    0.77x [0.76, 0.78]   tau 1.12   drafts 7.00   plain 0%   identical 88%
+   pld       1.92x [1.83, 2.02]   tau 2.07   drafts 5.32   plain 24%   identical 90%
+   sam       1.91x [1.82, 2.01]   tau 2.11   drafts 5.38   plain 19%   identical 88%
+   unispec   2.19x [2.09, 2.31]   tau 2.25   drafts 9.01   plain 26%   identical 100%
+   ours      1.92x [1.83, 2.02]   tau 2.19   drafts 5.91   plain 17%   identical 90%
+   ratio ours/eagle3: 2.510 [2.382, 2.639]
+   ratio ours/pld: 1.000 [0.984, 1.019]
+   ratio ours/sam: 1.005 [0.990, 1.024]
+   ratio ours/unispec: 0.876 [0.862, 0.892]
+Korean (40 prompts, XL-Sum; plain reply in Korean script: 99%; mean prompt 352 tokens)
+   eagle3    0.91x [0.89, 0.92]   tau 1.34   drafts 7.00   plain 0%   identical 95%
+   pld       1.93x [1.82, 2.04]   tau 2.11   drafts 5.12   plain 27%   identical 90%
+   sam       1.97x [1.86, 2.09]   tau 2.22   drafts 5.24   plain 18%   identical 88%
+   unispec   2.17x [2.05, 2.29]   tau 2.26   drafts 8.42   plain 29%   identical 92%
+   ours      2.00x [1.90, 2.11]   tau 2.37   drafts 6.71   plain 15%   identical 92%
+   ratio ours/eagle3: 2.205 [2.108, 2.312]
+   ratio ours/pld: 1.037 [1.019, 1.053]
+   ratio ours/sam: 1.014 [1.000, 1.028]
+   ratio ours/unispec: 0.921 [0.906, 0.935]
+Vietnamese (40 prompts, XL-Sum; plain reply in Vietnamese script: 100%; mean prompt 351 tokens)
+   eagle3    0.84x [0.82, 0.85]   tau 1.23   drafts 7.00   plain 0%   identical 90%
+   pld       1.78x [1.70, 1.87]   tau 1.91   drafts 5.24   plain 25%   identical 90%
+   sam       1.78x [1.70, 1.87]   tau 1.97   drafts 5.41   plain 17%   identical 88%
+   unispec   2.00x [1.91, 2.11]   tau 2.05   drafts 8.71   plain 27%   identical 90%
+   ours      1.82x [1.75, 1.90]   tau 2.10   drafts 6.26   plain 13%   identical 82%
+   ratio ours/eagle3: 2.182 [2.103, 2.262]
+   ratio ours/pld: 1.027 [1.009, 1.047]
+   ratio ours/sam: 1.024 [1.011, 1.038]
+   ratio ours/unispec: 0.911 [0.892, 0.930]
+
+PHASE B: in domain (Aya test prompts)
+English (34 prompts, Aya; plain reply in English script: n/a; mean prompt 54 tokens)
+   eagle3    1.25x [1.17, 1.32]   tau 1.86   drafts 7.00   plain 0%   identical 94%
+   pld       1.12x [1.06, 1.20]   tau 1.18   drafts 2.63   plain 62%   identical 91%
+   sam       1.39x [1.31, 1.46]   tau 1.57   drafts 2.75   plain 39%   identical 94%
+   unispec   1.22x [1.14, 1.32]   tau 1.22   drafts 4.13   plain 64%   identical 94%
+   ours      1.49x [1.41, 1.57]   tau 1.72   drafts 3.21   plain 37%   identical 97%
+   ratio ours/eagle3: 1.194 [1.132, 1.287]
+   ratio ours/pld: 1.331 [1.262, 1.394]
+   ratio ours/sam: 1.076 [1.052, 1.099]
+   ratio ours/unispec: 1.220 [1.150, 1.280]
+Russian (33 prompts, Aya; plain reply in Russian script: n/a; mean prompt 84 tokens)
+   eagle3    0.77x [0.74, 0.80]   tau 1.12   drafts 7.00   plain 0%   identical 100%
+   pld       1.16x [1.09, 1.27]   tau 1.22   drafts 2.08   plain 70%   identical 100%
+   sam       1.29x [1.20, 1.40]   tau 1.42   drafts 2.46   plain 51%   identical 94%
+   unispec   1.24x [1.16, 1.37]   tau 1.24   drafts 3.19   plain 71%   identical 91%
+   ours      1.45x [1.30, 1.65]   tau 1.64   drafts 3.69   plain 43%   identical 97%
+   ratio ours/eagle3: 1.892 [1.709, 2.153]
+   ratio ours/pld: 1.247 [1.127, 1.420]
+   ratio ours/sam: 1.127 [1.047, 1.243]
+   ratio ours/unispec: 1.164 [1.052, 1.322]
+Arabic (37 prompts, Aya; plain reply in Arabic script: n/a; mean prompt 64 tokens)
+   eagle3    0.75x [0.72, 0.80]   tau 1.11   drafts 7.00   plain 0%   identical 95%
+   pld       1.28x [1.16, 1.43]   tau 1.36   drafts 2.40   plain 65%   identical 92%
+   sam       1.37x [1.24, 1.53]   tau 1.53   drafts 2.75   plain 49%   identical 92%
+   unispec   1.38x [1.25, 1.55]   tau 1.40   drafts 3.52   plain 67%   identical 95%
+   ours      1.54x [1.35, 1.79]   tau 1.76   drafts 4.00   plain 40%   identical 92%
+   ratio ours/eagle3: 2.055 [1.825, 2.359]
+   ratio ours/pld: 1.207 [1.104, 1.352]
+   ratio ours/sam: 1.131 [1.043, 1.260]
+   ratio ours/unispec: 1.119 [1.025, 1.253]
+Thai (38 prompts, Aya; plain reply in Thai script: n/a; mean prompt 87 tokens)
+   eagle3    0.73x [0.71, 0.75]   tau 1.07   drafts 7.00   plain 0%   identical 89%
+   pld       1.35x [1.23, 1.49]   tau 1.44   drafts 3.03   plain 56%   identical 92%
+   sam       1.54x [1.43, 1.69]   tau 1.76   drafts 3.60   plain 33%   identical 89%
+   unispec   1.48x [1.35, 1.64]   tau 1.50   drafts 4.66   plain 57%   identical 87%
+   ours      1.95x [1.76, 2.19]   tau 2.33   drafts 6.78   plain 19%   identical 89%
+   ratio ours/eagle3: 2.679 [2.408, 3.039]
+   ratio ours/pld: 1.447 [1.349, 1.585]
+   ratio ours/sam: 1.262 [1.172, 1.386]
+   ratio ours/unispec: 1.321 [1.225, 1.459]
+Japanese (32 prompts, Aya; plain reply in Japanese script: n/a; mean prompt 105 tokens)
+   eagle3    0.83x [0.78, 0.89]   tau 1.23   drafts 7.00   plain 0%   identical 100%
+   pld       1.32x [1.24, 1.42]   tau 1.39   drafts 3.40   plain 51%   identical 100%
+   sam       1.40x [1.30, 1.52]   tau 1.55   drafts 3.60   plain 40%   identical 100%
+   unispec   1.46x [1.37, 1.57]   tau 1.46   drafts 5.38   plain 53%   identical 97%
+   ours      1.55x [1.43, 1.70]   tau 1.74   drafts 4.32   plain 37%   identical 100%
+   ratio ours/eagle3: 1.857 [1.744, 2.015]
+   ratio ours/pld: 1.174 [1.104, 1.252]
+   ratio ours/sam: 1.108 [1.058, 1.170]
+   ratio ours/unispec: 1.060 [1.020, 1.103]
+Korean (39 prompts, Aya; plain reply in Korean script: n/a; mean prompt 91 tokens)
+   eagle3    0.89x [0.86, 0.92]   tau 1.31   drafts 7.00   plain 0%   identical 92%
+   pld       1.37x [1.27, 1.51]   tau 1.44   drafts 2.47   plain 64%   identical 90%
+   sam       1.51x [1.40, 1.66]   tau 1.68   drafts 2.88   plain 45%   identical 95%
+   unispec   1.46x [1.35, 1.60]   tau 1.47   drafts 3.66   plain 66%   identical 90%
+   ours      1.77x [1.61, 1.96]   tau 2.02   drafts 4.72   plain 29%   identical 87%
+   ratio ours/eagle3: 1.995 [1.856, 2.171]
+   ratio ours/pld: 1.287 [1.193, 1.409]
+   ratio ours/sam: 1.169 [1.103, 1.261]
+   ratio ours/unispec: 1.212 [1.125, 1.326]
+Vietnamese (37 prompts, Aya; plain reply in Vietnamese script: n/a; mean prompt 71 tokens)
+   eagle3    0.80x [0.78, 0.83]   tau 1.18   drafts 7.00   plain 0%   identical 97%
+   pld       1.23x [1.18, 1.30]   tau 1.28   drafts 2.33   plain 66%   identical 92%
+   sam       1.28x [1.23, 1.36]   tau 1.40   drafts 2.57   plain 50%   identical 92%
+   unispec   1.29x [1.24, 1.37]   tau 1.30   drafts 3.63   plain 67%   identical 95%
+   ours      1.38x [1.33, 1.46]   tau 1.53   drafts 3.44   plain 40%   identical 89%
+   ratio ours/eagle3: 1.730 [1.659, 1.809]
+   ratio ours/pld: 1.126 [1.097, 1.157]
+   ratio ours/sam: 1.077 [1.055, 1.103]
+   ratio ours/unispec: 1.069 [1.044, 1.097]
+
+VS EAGLE-3 (IN) (ours >= 1.10 x eagle3): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+VS EAGLE-3 (OOD) (ours >= 1.10 x eagle3): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+VS UNISPEC (IN) (ours > unispec): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+VS UNISPEC (OOD) (ours > unispec): none (0 of 6, need 5) -> FAIL
+VS PLD (IN) (ours > pld): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+VS PLD (OOD) (ours >= 0.97 x pld): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+VS SAM (IN) (ours >= sam): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+ENGLISH (ours 1.49x >= 0.97 x eagle3 1.25x) -> PASS
+FLOOR: ours < 0.97x in none -> PASS
+EXACT: 116/116 differing outputs first differ at a near-tie; median gap 0.016 -> PASS
+SUMMARY A (speedup over plain): English eagle3 1.31 pld 1.36 sam 1.45 unispec 1.53 ours 1.56; Russian eagle3 0.74 pld 1.89 sam 1.88 unispec 2.14 ours 1.94; Arabic eagle3 0.73 pld 1.70 sam 1.70 unispec 1.92 ours 1.72; Thai eagle3 0.72 pld 2.44 sam 2.47 unispec 2.83 ours 2.66; Japanese eagle3 0.77 pld 1.92 sam 1.91 unispec 2.19 ours 1.92; Korean eagle3 0.91 pld 1.93 sam 1.97 unispec 2.17 ours 2.00; Vietnamese eagle3 0.84 pld 1.78 sam 1.78 unispec 2.00 ours 1.82
+GEOMEAN A over languages: eagle3 0.840x, pld 1.836x, sam 1.860x, unispec 2.082x, ours 1.922x
+SUMMARY B (speedup over plain): English eagle3 1.25 pld 1.12 sam 1.39 unispec 1.22 ours 1.49; Russian eagle3 0.77 pld 1.16 sam 1.29 unispec 1.24 ours 1.45; Arabic eagle3 0.75 pld 1.28 sam 1.37 unispec 1.38 ours 1.54; Thai eagle3 0.73 pld 1.35 sam 1.54 unispec 1.48 ours 1.95; Japanese eagle3 0.83 pld 1.32 sam 1.40 unispec 1.46 ours 1.55; Korean eagle3 0.89 pld 1.37 sam 1.51 unispec 1.46 ours 1.77; Vietnamese eagle3 0.80 pld 1.23 sam 1.28 unispec 1.29 ours 1.38
+GEOMEAN B over languages: eagle3 0.845x, pld 1.258x, sam 1.393x, unispec 1.359x, ours 1.580x

@@ -1,0 +1,20 @@
+== qwen3-4b
+pld        NEWS+CHAT rho(refund ratio, TAX) +0.77 (n=22); keys above English 22/22; TRANS rho(AL, TAX) +0.81 (n=11)
+goose_off  NEWS+CHAT rho(refund ratio, TAX) +0.80 (n=22); keys above English 22/22; TRANS rho(AL, TAX) +0.81 (n=11)
+tr         NEWS+CHAT rho(refund ratio, TAX) +0.46 (n=22); keys above English 20/22; TRANS rho(AL, TAX) +0.66 (n=11)
+L4         NEWS+CHAT rho(refund ratio, TAX) +0.81 (n=22); keys above English 22/22; TRANS rho(AL, TAX) +0.75 (n=11)
+L4cap      NEWS+CHAT rho(refund ratio, TAX) +0.81 (n=22); keys above English 22/22; TRANS rho(AL, TAX) +0.79 (n=11)
+== qwen3-1.7b
+pld        NEWS+CHAT rho(refund ratio, TAX) +0.76 (n=22); keys above English 22/22; TRANS rho(AL, TAX) +0.81 (n=11)
+goose_off  NEWS+CHAT rho(refund ratio, TAX) +0.83 (n=22); keys above English 22/22; TRANS rho(AL, TAX) +0.82 (n=11)
+tr         NEWS+CHAT rho(refund ratio, TAX) +0.54 (n=22); keys above English 21/22; TRANS rho(AL, TAX) +0.75 (n=11)
+L4         NEWS+CHAT rho(refund ratio, TAX) +0.80 (n=22); keys above English 22/22; TRANS rho(AL, TAX) +0.83 (n=11)
+L4cap      NEWS+CHAT rho(refund ratio, TAX) +0.80 (n=22); keys above English 22/22; TRANS rho(AL, TAX) +0.84 (n=11)
+== llama3.2-3b
+pld        NEWS+CHAT rho(refund ratio, TAX) +0.72 (n=22); keys above English 22/22; TRANS rho(AL, TAX) +0.76 (n=11)
+goose_off  NEWS+CHAT rho(refund ratio, TAX) +0.77 (n=22); keys above English 21/22; TRANS rho(AL, TAX) +0.82 (n=11)
+tr         NEWS+CHAT rho(refund ratio, TAX) +0.31 (n=22); keys above English 18/22; TRANS rho(AL, TAX) +0.73 (n=11)
+L4         NEWS+CHAT rho(refund ratio, TAX) +0.71 (n=22); keys above English 22/22; TRANS rho(AL, TAX) +0.80 (n=11)
+L4cap      NEWS+CHAT rho(refund ratio, TAX) +0.72 (n=22); keys above English 21/22; TRANS rho(AL, TAX) +0.71 (n=11)
+R1 COPY REFUND (rho > 0.30 on >= 2 of 3 models): {'pld': np.int64(3), 'goose_off': np.int64(3), 'L4cap': np.int64(3)} -> PASS
+R2 CLASS GAP (tr below every copy method, all models): [True, True, True] -> PASS

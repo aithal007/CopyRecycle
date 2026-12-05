@@ -1,0 +1,58 @@
+Exp20 (world): qwen3-1.7b fp16 on Tesla T4, final = per-language drafter choice, max chain 7, greedy, 32 new tokens.
+[world] target Qwen/Qwen3-1.7B, head AngelSlim/Qwen3-1.7B_eagle3, repaired head from /kaggle/input/datasets/kaggle-user/specdec-heads/17b/exp16_world; exp19 results /kaggle/input/datasets/kaggle-user/specdec-heads/exp19_17b/exp19_world
+DEV choice per language (default mix@1; switch if >= 1.03 x mix@1; Aya dev prompts):
+   English    head:1.00 mix@1:0.96 mix@2:0.99 mix@3:1.00  -> head
+   Russian    head:1.61 mix@1:1.88 mix@2:1.85 mix@3:1.84  -> mix@1
+head settings: {'English': 0.6, 'Russian': 0.6, 'Arabic': 0.8, 'Thai': 0.4, 'Japanese': 0.6, 'Korean': 0.4, 'Vietnamese': 0.6}
+final choice: {'English': 'head', 'Russian': 'mix@1'}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (1 prompts, XL-Sum; plain reply in English script: 99%; mean prompt 352 tokens)
+   pld       1.88x [1.88, 1.88]   tau 2.07   drafts 5.13   plain 27%   identical 100%
+   big_pl    1.48x [1.48, 1.48]   tau 1.72   drafts 0.83   plain 61%   identical 100%
+   mix       1.95x [1.95, 1.95]   tau 2.21   drafts 5.29   plain 14%   identical 100%
+   final     1.48x [1.48, 1.48]   tau 1.72   drafts 0.83   plain 61%   identical 100%
+   ratio final/mix: 0.760 [0.760, 0.760]
+   ratio final/pld: 0.785 [0.785, 0.785]
+   ratio final/big_pl: 1.000 [1.000, 1.000]
+Russian (1 prompts, XL-Sum; plain reply in Russian script: 100%; mean prompt 352 tokens)
+   pld       1.88x [1.88, 1.88]   tau 2.07   drafts 6.07   plain 13%   identical 100%
+   big_pl    1.02x [1.02, 1.02]   tau 1.11   drafts 0.39   plain 75%   identical 100%
+   mix       1.83x [1.83, 1.83]   tau 2.07   drafts 6.13   plain 7%   identical 100%
+   final     1.83x [1.83, 1.83]   tau 2.07   drafts 6.13   plain 7%   identical 100%
+   ratio final/mix: 1.000 [1.000, 1.000]
+   ratio final/pld: 0.972 [0.972, 0.972]
+   ratio final/big_pl: 1.795 [1.795, 1.795]
+
+PHASE B: in domain (Aya test prompts)
+English (1 prompts, Aya; plain reply in English script: n/a; mean prompt 45 tokens)
+   pld       1.11x [1.11, 1.11]   tau 1.19   drafts 1.62   plain 77%   identical 100%
+   big_pl    1.23x [1.23, 1.23]   tau 1.41   drafts 0.64   plain 68%   identical 100%
+   mix       1.17x [1.17, 1.17]   tau 1.29   drafts 1.75   plain 62%   identical 100%
+   final     1.23x [1.23, 1.23]   tau 1.41   drafts 0.64   plain 68%   identical 100%
+   ratio final/mix: 1.050 [1.050, 1.050]
+   ratio final/pld: 1.112 [1.112, 1.112]
+   ratio final/big_pl: 1.000 [1.000, 1.000]
+Russian (1 prompts, Aya; plain reply in Russian script: n/a; mean prompt 48 tokens)
+   pld       0.93x [0.93, 0.93]   tau 1.00   drafts 1.22   plain 83%   identical 100%
+   big_pl    1.06x [1.06, 1.06]   tau 1.15   drafts 0.35   plain 65%   identical 100%
+   mix       0.97x [0.97, 0.97]   tau 1.15   drafts 1.00   plain 60%   identical 100%
+   final     0.97x [0.97, 0.97]   tau 1.15   drafts 1.00   plain 60%   identical 100%
+   ratio final/mix: 1.000 [1.000, 1.000]
+   ratio final/pld: 1.045 [1.045, 1.045]
+   ratio final/big_pl: 0.918 [0.918, 0.918]
+
+ENGLISH FIX (final 1.23x >= 0.98 x big_pl 1.23x) -> PASS
+FINAL BEST (IN) (final >= 0.97 x max(pld, big_pl)): ['English'] (1 of 2, need 1) -> PASS
+FINAL BEST (OOD) (final >= 0.97 x max(pld, big_pl)): ['Russian'] (1 of 2, need 1) -> PASS
+NO HARM: final < 0.97 x mix in ['English A'] -> FAIL
+REPLICATE A detail (exp20 mix / exp19 mix): English 1.39, Russian 0.88
+REPLICATE A (mix within +-10% of exp19): none (0 of 2, need 1) -> FAIL
+REPLICATE B detail (exp20 mix / exp19 mix): English 0.87, Russian 0.67
+REPLICATE B (mix within +-10% of exp19): none (0 of 2, need 1) -> FAIL
+FLOOR: final < 0.97x in none -> PASS
+EXACT: every output identical to plain greedy -> PASS
+FINAL GAIN A (descriptive): English vs pld 0.78 [0.78, 0.78], vs mix 0.76; Russian vs pld 0.97 [0.97, 0.97], vs mix 1.00
+FINAL GAIN B (descriptive): English vs big_pl 1.00 [1.00, 1.00], vs mix 1.05; Russian vs big_pl 0.92 [0.92, 0.92], vs mix 1.00

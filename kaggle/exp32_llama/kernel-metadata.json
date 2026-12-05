@@ -1,0 +1,14 @@
+{
+  "id": "kaggle-user/specdec-exp32-llama",
+  "title": "specdec exp32-llama",
+  "code_file": "exp32_kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

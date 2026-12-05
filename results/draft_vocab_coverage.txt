@@ -1,0 +1,54 @@
+Share of target tokens that the EAGLE-3 drafter can never propose (outside its draft vocabulary).
+Text: first ~200k characters of Wikipedia per language (2023-11-01 dump); Hinglish from a public corpus.
+
+RedHatAI/Llama-3.1-8B-Instruct-speculator.eagle3  (target tokenizer unsloth/Llama-3.1-8B-Instruct, draft vocabulary 32000 of 128256)
+  English                        outside draft vocab   8.6%   tokens per character 0.21
+  Hindi                          outside draft vocab  93.4%   tokens per character 0.51
+  Bengali                        outside draft vocab  63.0%   tokens per character 1.19
+  Tamil                          outside draft vocab  64.4%   tokens per character 1.27
+  Telugu                         outside draft vocab  58.2%   tokens per character 1.65
+  Marathi                        outside draft vocab  93.2%   tokens per character 0.56
+  Kannada                        outside draft vocab  58.2%   tokens per character 1.69
+  Hinglish (romanized code-mix)  outside draft vocab  20.5%   tokens per character 0.32
+
+RedHatAI/Qwen3-8B-speculator.eagle3  (target tokenizer Qwen/Qwen3-8B, draft vocabulary 32000 of 151669)
+  English                        outside draft vocab   9.9%   tokens per character 0.22
+  Hindi                          outside draft vocab  19.2%   tokens per character 0.90
+  Bengali                        outside draft vocab  49.9%   tokens per character 1.06
+  Tamil                          outside draft vocab  67.1%   tokens per character 1.04
+  Telugu                         outside draft vocab  60.5%   tokens per character 1.42
+  Marathi                        outside draft vocab  20.2%   tokens per character 0.94
+  Kannada                        outside draft vocab  64.5%   tokens per character 1.35
+  Hinglish (romanized code-mix)  outside draft vocab  17.8%   tokens per character 0.33
+
+deepseek-ai/eagle3_qwen3_8b_ttt7: could not read (KeyError: 'd2t')
+AngelSlim/Qwen3-4B_eagle3  (target tokenizer Qwen/Qwen3-4B, draft vocabulary 32000 of 151669)
+  English                        outside draft vocab   7.0%   tokens per character 0.22
+  Hindi                          outside draft vocab  21.8%   tokens per character 0.90
+  Bengali                        outside draft vocab  62.8%   tokens per character 1.06
+  Tamil                          outside draft vocab  64.1%   tokens per character 1.04
+  Telugu                         outside draft vocab  56.5%   tokens per character 1.42
+  Marathi                        outside draft vocab  21.3%   tokens per character 0.94
+  Kannada                        outside draft vocab  61.4%   tokens per character 1.35
+  Hinglish (romanized code-mix)  outside draft vocab  19.6%   tokens per character 0.33
+
+taobao-mnn/Qwen3-4B-Instruct-2507-Eagle3  (target tokenizer Qwen/Qwen3-4B-Instruct-2507, draft vocabulary 32000 of 151669)
+  English                        outside draft vocab  13.0%   tokens per character 0.22
+  Hindi                          outside draft vocab  59.0%   tokens per character 0.90
+  Bengali                        outside draft vocab  62.9%   tokens per character 1.06
+  Tamil                          outside draft vocab  64.3%   tokens per character 1.04
+  Telugu                         outside draft vocab  56.6%   tokens per character 1.42
+  Marathi                        outside draft vocab  58.7%   tokens per character 0.94
+  Kannada                        outside draft vocab  61.4%   tokens per character 1.35
+  Hinglish (romanized code-mix)  outside draft vocab  27.0%   tokens per character 0.33
+
+thoughtworks/Qwen2.5-7B-Instruct-Eagle3  (target tokenizer Qwen/Qwen2.5-7B-Instruct, draft vocabulary 32000 of 151665)
+  English                        outside draft vocab   7.3%   tokens per character 0.22
+  Hindi                          outside draft vocab  70.6%   tokens per character 0.90
+  Bengali                        outside draft vocab  50.2%   tokens per character 1.06
+  Tamil                          outside draft vocab  69.5%   tokens per character 1.04
+  Telugu                         outside draft vocab  63.6%   tokens per character 1.42
+  Marathi                        outside draft vocab  71.1%   tokens per character 0.94
+  Kannada                        outside draft vocab  70.4%   tokens per character 1.35
+  Hinglish (romanized code-mix)  outside draft vocab  18.4%   tokens per character 0.33
+

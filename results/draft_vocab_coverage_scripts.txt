@@ -1,0 +1,40 @@
+Share of target tokens (%) outside each public EAGLE-3 head's draft vocabulary; ~100k characters of Wikipedia per
+language (2023-11-01). Columns are heads. Last column: tokens per character for the first head's tokenizer.
+
+language    script       RedHatAI/Llama-3 RedHatAI/Qwen3-8 AngelSlim/Qwen3- taobao-mnn/Qwen3 thoughtworks/Qwe  tok/char
+English     Latin                    7.9%             9.3%             6.9%            12.2%             6.8%      0.20
+French      Latin                   21.5%            21.0%            22.4%            31.2%            20.2%      0.28
+German      Latin                   24.3%            22.0%            25.3%            33.3%            25.2%      0.31
+Spanish     Latin                   23.1%            21.6%            23.7%            30.6%            23.0%      0.27
+Vietnamese  Latin                   68.4%            61.2%            61.2%            62.7%            61.4%      0.28
+Turkish     Latin                   48.2%            36.5%            36.4%            44.7%            36.4%      0.29
+Indonesian  Latin                   30.7%            25.7%            29.1%            36.7%            30.8%      0.29
+Swahili     Latin                   18.5%            16.9%            18.7%            27.3%            18.6%      0.37
+Russian     Cyrillic                83.2%            81.7%            83.7%            74.3%            81.5%      0.33
+Ukrainian   Cyrillic                85.3%            87.8%            88.7%            80.5%            88.2%      0.34
+Greek       Greek                   87.4%            18.2%            73.5%            60.8%            57.1%      0.39
+Arabic      Arabic                  91.0%            84.0%            90.6%            92.5%            91.4%      0.37
+Persian     Arabic                  88.8%            58.9%            78.9%            93.2%            92.7%      0.33
+Urdu        Arabic                  85.0%            60.5%            74.3%            92.7%            92.2%      0.60
+Hebrew      Hebrew                  54.2%            87.0%            87.1%            87.4%            87.3%      0.95
+Chinese     Han                     80.1%            72.5%            72.6%            21.5%            83.9%      0.73
+Japanese    Japanese                92.3%            80.9%            82.8%            44.3%            91.8%      0.72
+Korean      Hangul                  67.8%            46.3%            55.2%            69.0%            64.2%      0.64
+Thai        Thai                    94.3%            91.9%            91.8%            92.2%            91.9%      0.44
+Burmese     Myanmar                 60.6%            63.5%            60.9%            60.9%            68.4%      1.91
+Khmer       Khmer                   20.0%            62.9%            65.2%            61.0%            64.5%      1.46
+Georgian    Georgian                47.1%            81.3%            81.3%            81.3%            81.2%      1.75
+Armenian    Armenian                42.7%            83.4%            83.4%            83.3%            83.4%      1.56
+Amharic     Ethiopic                12.4%            60.9%            60.6%            60.2%            49.2%      2.24
+Sinhala     Sinhala                 57.5%            55.8%            55.6%            55.7%            51.3%      1.69
+Hindi       Devanagari              93.3%            18.7%            21.7%            58.5%            70.2%      0.52
+Marathi     Devanagari              93.0%            20.4%            21.4%            58.7%            71.2%      0.56
+Nepali      Devanagari              95.2%            18.3%            21.1%            57.8%            70.0%      0.55
+Bengali     Bengali                 62.5%            49.6%            62.3%            62.4%            49.6%      1.17
+Gujarati    Gujarati                59.8%            61.2%            55.0%            55.1%            64.1%      1.63
+Punjabi     Gurmukhi                58.7%            56.7%            52.6%            52.6%            60.8%      1.55
+Odia        Odia                    49.8%            45.7%            42.6%            42.7%            49.8%      2.31
+Tamil       Tamil                   64.0%            66.8%            63.7%            64.0%            69.1%      1.25
+Telugu      Telugu                  58.3%            60.3%            56.2%            56.3%            63.3%      1.66
+Kannada     Kannada                 58.1%            64.1%            61.1%            61.1%            70.1%      1.68
+Malayalam   Malayalam               30.9%            60.6%            57.2%            57.2%            56.9%      1.62

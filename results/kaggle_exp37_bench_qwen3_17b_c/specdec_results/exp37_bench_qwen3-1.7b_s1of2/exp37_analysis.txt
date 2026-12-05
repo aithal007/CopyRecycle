@@ -1,0 +1,156 @@
+Exp37 bench: folders ['/kaggle/working/specdec_results/exp37_bench_qwen3-1.7b_s1of2']
+
+SB|writing (10 prompts, bench; plain reply in SB|writing script: n/a; mean prompt 74 tokens)
+   goose_keep 1.60x [1.48, 1.71]   tau 1.76   drafts 37.58   plain 0%   identical 80%
+   goose64_keep 1.66x [1.52, 1.81]   tau 1.77   drafts 39.40   plain 0%   identical 80%
+   goose32_keep 1.54x [1.45, 1.64]   tau 1.60   drafts 20.32   plain 0%   identical 100%
+   tr        1.91x [1.76, 2.05]   tau 1.99   drafts 54.78   plain 14%   identical 90%
+   ours_cal_nc 1.84x [1.70, 2.03]   tau 1.94   drafts 52.06   plain 18%   identical 80%
+   ratio ours_cal_nc/goose_keep: 1.153 [1.045, 1.279]
+   ratio ours_cal_nc/goose64_keep: 1.106 [1.019, 1.229]
+   ratio ours_cal_nc/goose32_keep: 1.198 [1.110, 1.321]
+   ratio ours_cal_nc/tr: 0.966 [0.904, 1.040]
+SB|roleplay (10 prompts, bench; plain reply in SB|roleplay script: n/a; mean prompt 93 tokens)
+   goose_keep 1.63x [1.51, 1.77]   tau 1.74   drafts 43.44   plain 0%   identical 90%
+   goose64_keep 1.73x [1.52, 1.90]   tau 1.82   drafts 44.55   plain 0%   identical 90%
+   goose32_keep 1.58x [1.41, 1.70]   tau 1.58   drafts 23.17   plain 0%   identical 90%
+   tr        2.08x [1.87, 2.26]   tau 2.17   drafts 58.77   plain 8%   identical 100%
+   ours_cal_nc 1.94x [1.70, 2.12]   tau 2.09   drafts 58.68   plain 8%   identical 90%
+   ratio ours_cal_nc/goose_keep: 1.188 [1.087, 1.278]
+   ratio ours_cal_nc/goose64_keep: 1.119 [1.046, 1.199]
+   ratio ours_cal_nc/goose32_keep: 1.228 [1.186, 1.261]
+   ratio ours_cal_nc/tr: 0.933 [0.888, 0.982]
+SB|math (10 prompts, bench; plain reply in SB|math script: n/a; mean prompt 75 tokens)
+   goose_keep 2.39x [2.16, 2.64]   tau 2.46   drafts 41.43   plain 0%   identical 100%
+   goose64_keep 2.34x [2.14, 2.53]   tau 2.36   drafts 39.38   plain 0%   identical 100%
+   goose32_keep 2.15x [1.93, 2.40]   tau 2.24   drafts 22.49   plain 0%   identical 100%
+   tr        2.73x [2.56, 2.89]   tau 2.90   drafts 63.05   plain 1%   identical 100%
+   ours_cal_nc 2.83x [2.69, 2.97]   tau 3.14   drafts 62.24   plain 3%   identical 100%
+   ratio ours_cal_nc/goose_keep: 1.182 [1.102, 1.272]
+   ratio ours_cal_nc/goose64_keep: 1.209 [1.146, 1.286]
+   ratio ours_cal_nc/goose32_keep: 1.317 [1.201, 1.425]
+   ratio ours_cal_nc/tr: 1.036 [0.988, 1.079]
+SB|coding (10 prompts, bench; plain reply in SB|coding script: n/a; mean prompt 74 tokens)
+   goose_keep 1.77x [1.61, 1.94]   tau 1.92   drafts 35.04   plain 0%   identical 100%
+   goose64_keep 1.75x [1.61, 1.91]   tau 1.90   drafts 33.80   plain 0%   identical 100%
+   goose32_keep 1.65x [1.52, 1.82]   tau 1.71   drafts 19.64   plain 0%   identical 100%
+   tr        2.25x [2.11, 2.43]   tau 2.48   drafts 59.62   plain 7%   identical 100%
+   ours_cal_nc 2.18x [1.94, 2.44]   tau 2.42   drafts 57.47   plain 10%   identical 100%
+   ratio ours_cal_nc/goose_keep: 1.232 [1.156, 1.315]
+   ratio ours_cal_nc/goose64_keep: 1.247 [1.154, 1.335]
+   ratio ours_cal_nc/goose32_keep: 1.318 [1.223, 1.424]
+   ratio ours_cal_nc/tr: 0.966 [0.894, 1.056]
+SB|extraction (10 prompts, bench; plain reply in SB|extraction script: n/a; mean prompt 271 tokens)
+   goose_keep 2.48x [1.92, 3.11]   tau 2.63   drafts 36.69   plain 0%   identical 90%
+   goose64_keep 2.49x [1.94, 3.09]   tau 2.70   drafts 34.61   plain 0%   identical 100%
+   goose32_keep 2.34x [1.81, 2.93]   tau 2.56   drafts 20.11   plain 0%   identical 100%
+   tr        2.58x [2.20, 2.95]   tau 2.82   drafts 61.94   plain 3%   identical 100%
+   ours_cal_nc 2.99x [2.45, 3.53]   tau 3.43   drafts 60.53   plain 5%   identical 90%
+   ratio ours_cal_nc/goose_keep: 1.208 [1.048, 1.436]
+   ratio ours_cal_nc/goose64_keep: 1.202 [1.080, 1.355]
+   ratio ours_cal_nc/goose32_keep: 1.278 [1.171, 1.391]
+   ratio ours_cal_nc/tr: 1.161 [1.018, 1.289]
+SB|translation (80 prompts, bench; plain reply in SB|translation script: n/a; mean prompt 74 tokens)
+   goose_keep 1.52x [1.46, 1.57]   tau 1.65   drafts 41.78   plain 0%   identical 100%
+   goose64_keep 1.52x [1.47, 1.58]   tau 1.68   drafts 44.33   plain 0%   identical 99%
+   goose32_keep 1.41x [1.36, 1.47]   tau 1.50   drafts 23.32   plain 0%   identical 99%
+   tr        1.92x [1.85, 1.99]   tau 2.07   drafts 59.22   plain 7%   identical 99%
+   ours_cal_nc 1.79x [1.71, 1.87]   tau 2.00   drafts 57.88   plain 10%   identical 100%
+   ratio ours_cal_nc/goose_keep: 1.178 [1.140, 1.220]
+   ratio ours_cal_nc/goose64_keep: 1.175 [1.139, 1.212]
+   ratio ours_cal_nc/goose32_keep: 1.267 [1.221, 1.312]
+   ratio ours_cal_nc/tr: 0.933 [0.898, 0.970]
+SB|math_reasoning (80 prompts, bench; plain reply in SB|math_reasoning script: n/a; mean prompt 92 tokens)
+   goose_keep 2.11x [2.05, 2.18]   tau 2.21   drafts 40.12   plain 0%   identical 98%
+   goose64_keep 2.12x [2.06, 2.19]   tau 2.23   drafts 39.62   plain 0%   identical 96%
+   goose32_keep 2.01x [1.94, 2.08]   tau 2.09   drafts 23.38   plain 0%   identical 98%
+   tr        2.66x [2.59, 2.74]   tau 2.82   drafts 63.75   plain 0%   identical 95%
+   ours_cal_nc 2.77x [2.69, 2.86]   tau 3.07   drafts 63.70   plain 0%   identical 96%
+   ratio ours_cal_nc/goose_keep: 1.314 [1.273, 1.357]
+   ratio ours_cal_nc/goose64_keep: 1.306 [1.266, 1.347]
+   ratio ours_cal_nc/goose32_keep: 1.377 [1.334, 1.418]
+   ratio ours_cal_nc/tr: 1.041 [1.015, 1.066]
+SB|rag (79 prompts, bench; plain reply in SB|rag script: n/a; mean prompt 752 tokens)
+   goose_keep 1.78x [1.71, 1.87]   tau 2.14   drafts 48.47   plain 0%   identical 97%
+   goose64_keep 1.83x [1.76, 1.93]   tau 2.18   drafts 47.45   plain 0%   identical 99%
+   goose32_keep 1.77x [1.68, 1.86]   tau 2.04   drafts 25.54   plain 0%   identical 96%
+   tr        2.01x [1.93, 2.09]   tau 2.42   drafts 62.55   plain 2%   identical 99%
+   ours_cal_nc 2.06x [1.94, 2.17]   tau 2.63   drafts 61.49   plain 4%   identical 95%
+   ratio ours_cal_nc/goose_keep: 1.152 [1.099, 1.204]
+   ratio ours_cal_nc/goose64_keep: 1.121 [1.074, 1.168]
+   ratio ours_cal_nc/goose32_keep: 1.163 [1.121, 1.205]
+   ratio ours_cal_nc/tr: 1.022 [0.977, 1.067]
+GSM8K (100 prompts, bench; plain reply in GSM8K script: n/a; mean prompt 106 tokens)
+   goose_keep 2.21x [2.16, 2.27]   tau 2.32   drafts 42.20   plain 0%   identical 97%
+   goose64_keep 2.25x [2.18, 2.30]   tau 2.34   drafts 41.29   plain 0%   identical 97%
+   goose32_keep 2.12x [2.06, 2.19]   tau 2.17   drafts 24.10   plain 0%   identical 98%
+   tr        2.72x [2.65, 2.80]   tau 2.89   drafts 63.92   plain 0%   identical 96%
+   ours_cal_nc 2.92x [2.84, 3.01]   tau 3.26   drafts 63.70   plain 0%   identical 98%
+   ratio ours_cal_nc/goose_keep: 1.321 [1.284, 1.356]
+   ratio ours_cal_nc/goose64_keep: 1.301 [1.262, 1.336]
+   ratio ours_cal_nc/goose32_keep: 1.378 [1.343, 1.412]
+   ratio ours_cal_nc/tr: 1.073 [1.047, 1.097]
+MGSM|de (30 prompts, bench; plain reply in MGSM|de script: n/a; mean prompt 113 tokens)
+   goose_keep 2.23x [2.15, 2.31]   tau 2.35   drafts 43.34   plain 0%   identical 97%
+   goose64_keep 2.22x [2.15, 2.29]   tau 2.35   drafts 41.80   plain 0%   identical 97%
+   goose32_keep 2.17x [2.06, 2.28]   tau 2.22   drafts 24.01   plain 0%   identical 97%
+   tr        2.59x [2.48, 2.69]   tau 2.72   drafts 63.68   plain 1%   identical 93%
+   ours_cal_nc 2.70x [2.59, 2.80]   tau 2.98   drafts 63.30   plain 1%   identical 100%
+   ratio ours_cal_nc/goose_keep: 1.212 [1.147, 1.276]
+   ratio ours_cal_nc/goose64_keep: 1.219 [1.165, 1.268]
+   ratio ours_cal_nc/goose32_keep: 1.245 [1.182, 1.314]
+   ratio ours_cal_nc/tr: 1.044 [1.002, 1.089]
+MGSM|es (30 prompts, bench; plain reply in MGSM|es script: n/a; mean prompt 108 tokens)
+   goose_keep 2.15x [2.04, 2.26]   tau 2.31   drafts 41.83   plain 0%   identical 100%
+   goose64_keep 2.19x [2.05, 2.32]   tau 2.38   drafts 41.23   plain 0%   identical 97%
+   goose32_keep 2.07x [1.94, 2.19]   tau 2.20   drafts 23.82   plain 0%   identical 100%
+   tr        2.64x [2.49, 2.79]   tau 2.83   drafts 63.57   plain 1%   identical 100%
+   ours_cal_nc 2.81x [2.62, 2.99]   tau 3.10   drafts 63.26   plain 1%   identical 97%
+   ratio ours_cal_nc/goose_keep: 1.308 [1.217, 1.398]
+   ratio ours_cal_nc/goose64_keep: 1.285 [1.214, 1.357]
+   ratio ours_cal_nc/goose32_keep: 1.361 [1.288, 1.435]
+   ratio ours_cal_nc/tr: 1.066 [1.008, 1.116]
+MGSM|ja (30 prompts, bench; plain reply in MGSM|ja script: n/a; mean prompt 111 tokens)
+   goose_keep 2.35x [2.22, 2.48]   tau 2.48   drafts 45.68   plain 0%   identical 100%
+   goose64_keep 2.38x [2.25, 2.51]   tau 2.55   drafts 44.80   plain 0%   identical 97%
+   goose32_keep 2.25x [2.13, 2.38]   tau 2.37   drafts 25.27   plain 0%   identical 97%
+   tr        2.66x [2.54, 2.77]   tau 2.85   drafts 63.32   plain 1%   identical 93%
+   ours_cal_nc 2.86x [2.64, 3.09]   tau 3.21   drafts 62.60   plain 2%   identical 97%
+   ratio ours_cal_nc/goose_keep: 1.220 [1.143, 1.300]
+   ratio ours_cal_nc/goose64_keep: 1.201 [1.128, 1.282]
+   ratio ours_cal_nc/goose32_keep: 1.271 [1.210, 1.335]
+   ratio ours_cal_nc/tr: 1.076 [1.012, 1.140]
+MGSM|sw (29 prompts, bench; plain reply in MGSM|sw script: n/a; mean prompt 138 tokens)
+   goose_keep 6.52x [5.01, 8.53]   tau 7.25   drafts 57.35   plain 0%   identical 97%
+   goose64_keep 6.10x [4.74, 8.07]   tau 6.58   drafts 50.32   plain 0%   identical 100%
+   goose32_keep 5.68x [4.47, 7.27]   tau 6.43   drafts 27.43   plain 0%   identical 97%
+   tr        3.75x [3.38, 4.07]   tau 4.05   drafts 63.86   plain 0%   identical 100%
+   ours_cal_nc 6.94x [5.79, 8.29]   tau 8.29   drafts 63.59   plain 1%   identical 93%
+   ratio ours_cal_nc/goose_keep: 1.064 [0.918, 1.222]
+   ratio ours_cal_nc/goose64_keep: 1.138 [0.943, 1.353]
+   ratio ours_cal_nc/goose32_keep: 1.223 [1.073, 1.368]
+   ratio ours_cal_nc/tr: 1.853 [1.634, 2.116]
+MGSM|th (30 prompts, bench; plain reply in MGSM|th script: n/a; mean prompt 159 tokens)
+   goose_keep 2.85x [2.63, 3.07]   tau 3.09   drafts 45.59   plain 0%   identical 100%
+   goose64_keep 2.89x [2.65, 3.12]   tau 3.15   drafts 41.41   plain 0%   identical 100%
+   goose32_keep 2.79x [2.60, 3.00]   tau 2.98   drafts 23.99   plain 0%   identical 97%
+   tr        2.57x [2.39, 2.76]   tau 2.86   drafts 63.87   plain 0%   identical 100%
+   ours_cal_nc 3.48x [3.24, 3.72]   tau 3.90   drafts 63.56   plain 1%   identical 100%
+   ratio ours_cal_nc/goose_keep: 1.218 [1.147, 1.304]
+   ratio ours_cal_nc/goose64_keep: 1.202 [1.125, 1.294]
+   ratio ours_cal_nc/goose32_keep: 1.247 [1.199, 1.314]
+   ratio ours_cal_nc/tr: 1.352 [1.262, 1.430]
+
+OURS >= TUNED GOOSE (Spec-Bench, 8 keys): ours_cal_nc 2.256x >= best_goose 1.914x -> PASS
+OURS >= TUNED GOOSE (all keys, 14 keys): ours_cal_nc 2.689x >= best_goose 2.257x -> PASS
+MATH (GSM8K): ours_cal_nc 2.923x >= 0.98 x best_goose 2.247x -> PASS
+MGSM: ours_cal_nc 3.500x >= 0.98 x best_goose 2.940x -> PASS
+BUDGET (Spec-Bench, diagnostic): goose_keep 1.880x, goose64_keep 1.906x, goose32_keep 1.782x -> fastest goose64_keep
+BUDGET (GSM8K, diagnostic): goose_keep 2.212x, goose64_keep 2.247x, goose32_keep 2.120x -> fastest goose64_keep
+BUDGET (MGSM, diagnostic): goose_keep 2.912x, goose64_keep 2.897x, goose32_keep 2.759x -> fastest goose_keep
+FLOOR: below 0.97x in none -> PASS
+OFFICIAL EXACT: 27/27 differing outputs first differ at a near-tie -> PASS
+EXACT (ours): 20/20 differing outputs first differ at a near-tie -> PASS
+GEOMEAN Spec-Bench: goose_keep 1.880x, goose64_keep 1.906x, goose32_keep 1.782x, tr 2.245x, ours_cal_nc 2.256x, best_goose 1.914x
+GEOMEAN MGSM non-English: goose_keep 2.912x, goose64_keep 2.897x, goose32_keep 2.759x, tr 2.809x, ours_cal_nc 3.500x, best_goose 2.940x
+GEOMEAN all keys: goose_keep 2.224x, goose64_keep 2.239x, goose32_keep 2.109x, tr 2.466x, ours_cal_nc 2.689x, best_goose 2.257x

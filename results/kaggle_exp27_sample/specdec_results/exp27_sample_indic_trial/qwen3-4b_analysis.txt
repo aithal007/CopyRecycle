@@ -1,0 +1,37 @@
+Exp27 sample (indic): qwen3-4b fp16 on Tesla T4; variants ['pld', 'sssd64', 'ours']; sampling T=0.7, top-p 0.8, top-k 20, 32 new tokens.
+[indic] target Qwen/Qwen3-4B; corpus answers: 2800; word starts 53055
+
+PHASE news
+English (1 prompts, news; plain reply in English script: n/a; mean prompt 0 tokens)
+   pld       1.93x [1.93, 1.93]   tau 1.94   drafts 5.25   plain 25%   identical 0%
+   sssd64    1.67x [1.67, 1.67]   tau 1.94   drafts 41.88   plain 25%   identical 100%
+   ours      1.99x [1.99, 1.99]   tau 2.29   drafts 31.50   plain 14%   identical 0%
+   ratio ours/sssd64: 1.189 [1.189, 1.189]
+   ratio ours/pld: 1.029 [1.029, 1.029]
+Hindi (1 prompts, news; plain reply in Hindi script: n/a; mean prompt 0 tokens)
+   pld       4.13x [4.13, 4.13]   tau 7.40   drafts 7.00   plain 0%   identical 100%
+   sssd64    4.48x [4.48, 4.48]   tau 12.67   drafts 64.00   plain 0%   identical 0%
+   ours      3.90x [3.90, 3.90]   tau 8.00   drafts 51.75   plain 0%   identical 0%
+   ratio ours/sssd64: 0.870 [0.870, 0.870]
+   ratio ours/pld: 0.945 [0.945, 0.945]
+
+PHASE chat
+English (1 prompts, chat; plain reply in English script: n/a; mean prompt 0 tokens)
+   pld       1.11x [1.11, 1.11]   tau 1.19   drafts 2.08   plain 69%   identical 0%
+   sssd64    1.20x [1.20, 1.20]   tau 1.41   drafts 34.91   plain 14%   identical 0%
+   ours      1.26x [1.26, 1.26]   tau 1.48   drafts 25.76   plain 10%   identical 0%
+   ratio ours/sssd64: 1.048 [1.048, 1.048]
+   ratio ours/pld: 1.132 [1.132, 1.132]
+Hindi (1 prompts, chat; plain reply in Hindi script: n/a; mean prompt 0 tokens)
+   pld       2.59x [2.59, 2.59]   tau 2.82   drafts 4.18   plain 36%   identical 0%
+   sssd64    4.98x [4.98, 4.98]   tau 10.00   drafts 56.00   plain 0%   identical 0%
+   ours      5.36x [5.36, 5.36]   tau 10.00   drafts 39.25   plain 0%   identical 0%
+   ratio ours/sssd64: 1.076 [1.076, 1.076]
+   ratio ours/pld: 2.069 [2.069, 2.069]
+
+FLOOR: below 0.97x in none -> PASS
+OURS >= EQUAL BUDGET (chat): ['Hindi'] (1 of 1, need 0) -> PASS
+OURS KEEPS NEWS (news): none (0 of 1, need 0) -> PASS
+SAMPLING KEEPS GAIN (geomean NE chat ours 5.362x >= 1.3x) -> PASS
+GEOMEAN news over NE languages: pld 4.126x, sssd64 4.482x, ours 3.901x
+GEOMEAN chat over NE languages: pld 2.592x, sssd64 4.984x, ours 5.362x

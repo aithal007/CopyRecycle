@@ -1,0 +1,67 @@
+Exp25 (indic): qwen3-1.7b fp16 on Tesla T4; word-aligned retrieval (WAR) vs SSSD-style token retrieval; greedy, 32 new tokens.
+[indic] target Qwen/Qwen3-1.7B, head AngelSlim/Qwen3-1.7B_eagle3 (repaired, from /kaggle/input/datasets/kaggle-user/specdec-heads/17b/exp16_indic) used only by ours_hf
+[indic] corpus answers per language: {'English': 600, 'Hindi': 600, 'Bengali': 600, 'Tamil': 600, 'Telugu': 600, 'Marathi': 600, 'Hinglish': 444}; word vocabulary 28655
+rounds in which the head drafted (ours_hf): 6
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (1 prompts, XL-Sum; plain reply in English script: 99%; mean prompt 352 tokens)
+   pld       1.84x [1.84, 1.84]   tau 2.07   drafts 5.13   plain 27%   identical 100%
+   sssd      1.86x [1.86, 1.86]   tau 2.07   drafts 23.47   plain 27%   identical 100%
+   sssd64    1.85x [1.85, 1.85]   tau 2.07   drafts 43.87   plain 27%   identical 100%
+   war       1.75x [1.75, 1.75]   tau 2.07   drafts 19.20   plain 40%   identical 100%
+   ours      1.85x [1.85, 1.85]   tau 2.07   drafts 24.80   plain 27%   identical 100%
+   ours_hf   2.15x [2.15, 2.15]   tau 2.58   drafts 23.58   plain 8%   identical 100%
+   ratio war/sssd: 0.941 [0.941, 0.941]
+   ratio ours/sssd64: 0.999 [0.999, 0.999]
+   ratio ours_hf/ours: 1.159 [1.159, 1.159]
+   ratio ours/sssd: 0.996 [0.996, 0.996]
+Hindi (1 prompts, XL-Sum; plain reply in Hindi script: 100%; mean prompt 352 tokens)
+   pld       2.98x [2.98, 2.98]   tau 3.56   drafts 7.00   plain 0%   identical 100%
+   sssd      2.45x [2.45, 2.45]   tau 4.55   drafts 32.00   plain 0%   identical 100%
+   sssd64    2.41x [2.41, 2.41]   tau 4.55   drafts 57.91   plain 0%   identical 100%
+   war       2.01x [2.01, 2.01]   tau 3.85   drafts 19.69   plain 38%   identical 100%
+   ours      2.63x [2.63, 2.63]   tau 5.00   drafts 45.90   plain 0%   identical 100%
+   ours_hf   2.55x [2.55, 2.55]   tau 5.00   drafts 45.90   plain 0%   identical 100%
+   ratio war/sssd: 0.818 [0.818, 0.818]
+   ratio ours/sssd64: 1.089 [1.089, 1.089]
+   ratio ours_hf/ours: 0.969 [0.969, 0.969]
+   ratio ours/sssd: 1.073 [1.073, 1.073]
+
+PHASE B: in domain (Aya test prompts)
+English (1 prompts, Aya; plain reply in English script: n/a; mean prompt 45 tokens)
+   pld       1.14x [1.14, 1.14]   tau 1.19   drafts 1.62   plain 77%   identical 100%
+   sssd      1.36x [1.36, 1.36]   tau 1.45   drafts 25.55   plain 14%   identical 100%
+   sssd64    1.46x [1.46, 1.46]   tau 1.55   drafts 44.40   plain 15%   identical 100%
+   war       1.35x [1.35, 1.35]   tau 1.45   drafts 22.59   plain 23%   identical 100%
+   ours      1.34x [1.34, 1.34]   tau 1.45   drafts 26.27   plain 14%   identical 100%
+   ours_hf   1.42x [1.42, 1.42]   tau 1.60   drafts 26.05   plain 5%   identical 100%
+   ratio war/sssd: 0.992 [0.992, 0.992]
+   ratio ours/sssd64: 0.916 [0.916, 0.916]
+   ratio ours_hf/ours: 1.058 [1.058, 1.058]
+   ratio ours/sssd: 0.984 [0.984, 0.984]
+Hindi (1 prompts, Aya; plain reply in Hindi script: n/a; mean prompt 63 tokens)
+   pld       2.52x [2.52, 2.52]   tau 2.82   drafts 3.55   plain 45%   identical 100%
+   sssd      7.96x [7.96, 7.96]   tau 12.67   drafts 32.00   plain 0%   identical 100%
+   sssd64    7.85x [7.85, 7.85]   tau 12.67   drafts 49.33   plain 0%   identical 100%
+   war       2.69x [2.69, 2.69]   tau 3.45   drafts 11.64   plain 64%   identical 100%
+   ours      7.26x [7.26, 7.26]   tau 12.67   drafts 42.00   plain 0%   identical 100%
+   ours_hf   7.50x [7.50, 7.50]   tau 12.67   drafts 42.00   plain 0%   identical 100%
+   ratio war/sssd: 0.338 [0.338, 0.338]
+   ratio ours/sssd64: 0.925 [0.925, 0.925]
+   ratio ours_hf/ours: 1.032 [1.032, 1.032]
+   ratio ours/sssd: 0.912 [0.912, 0.912]
+
+WORD > TOKEN (IN, Indic) (war >= 1.02 x sssd): none (0 of 1, need 0) -> PASS
+OURS > EQUAL BUDGET (IN) (ours > sssd64): none (0 of 1, need 0) -> PASS
+OURS KEEPS NEWS (OOD) (ours >= 0.98 x sssd64): ['Hindi'] (1 of 1, need 0) -> PASS
+FALLBACK KEEPS ENGLISH (ours_hf 1.42x >= 1.02 x ours 1.34x) -> PASS
+FALLBACK NO HARM (OOD) (ours_hf >= 0.98 x ours): none (0 of 1, need 0) -> PASS
+FALLBACK NO HARM (IN) (ours_hf >= 0.98 x ours): ['Hindi'] (1 of 1, need 0) -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT: every output identical to plain greedy -> PASS
+PER WORD A (target calls per word | ms per word): English plain 1.14|56 pld 0.54|31 sssd 0.54|30 sssd64 0.54|30 war 0.54|32 ours 0.54|30 ours_hf 0.43|26; Hindi plain 4.00|197 pld 1.12|66 sssd 1.38|80 sssd64 1.38|82 war 1.62|98 ours 1.25|75 ours_hf 1.25|77
+GEOMEAN A over NE languages: pld 2.982x, sssd 2.452x, sssd64 2.414x, war 2.006x, ours 2.630x, ours_hf 2.548x
+PER WORD B (target calls per word | ms per word): English plain 1.39|68 pld 1.13|60 sssd 0.96|50 sssd64 0.87|47 war 0.96|50 ours 0.96|51 ours_hf 0.87|48; Hindi plain 6.40|327 pld 2.20|130 sssd 0.60|41 sssd64 0.60|42 war 2.20|121 ours 0.60|45 ours_hf 0.60|44
+GEOMEAN B over NE languages: pld 2.515x, sssd 7.962x, sssd64 7.848x, war 2.688x, ours 7.263x, ours_hf 7.499x

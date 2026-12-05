@@ -1,0 +1,16 @@
+{
+  "id": "kaggle-user/specdec-exp12",
+  "title": "specdec exp12",
+  "code_file": "exp12_kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "kaggle-user/specdec-exp11"
+  ]
+}

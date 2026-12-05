@@ -1,0 +1,63 @@
+Exp24 base (world): qwen3-1.7b fp16 on Tesla T4; variants ['pld', 'unispec', 'unispec_c', 'sssd', 'suffix', 'LW']; greedy, 32 new tokens.
+[world] target Qwen/Qwen3-1.7B, head AngelSlim/Qwen3-1.7B_eagle3, repaired head from /kaggle/input/datasets/kaggle-user/specdec-heads/17b/exp16_world
+[world] calibration: t_step 47.0 ms, LAMBDA 0.0000
+[world] corpus answers per language: {'English': 600, 'Russian': 600, 'Arabic': 600, 'Thai': 600, 'Japanese': 600, 'Korean': 600, 'Vietnamese': 600}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (1 prompts, XL-Sum; plain reply in English script: 99%; mean prompt 352 tokens)
+   pld       1.84x [1.84, 1.84]   tau 2.07   drafts 5.13   plain 27%   identical 100%
+   unispec   1.89x [1.89, 1.89]   tau 2.07   drafts 5.73   plain 27%   identical 100%
+   unispec_c 1.69x [1.69, 1.69]   tau 1.82   drafts 6.06   plain 24%   identical 100%
+   sssd      1.86x [1.86, 1.86]   tau 2.07   drafts 23.47   plain 27%   identical 100%
+   suffix    1.50x [1.50, 1.50]   tau 1.63   drafts 2.79   plain 26%   identical 100%
+   LW        1.78x [1.78, 1.78]   tau 2.21   drafts 8.86   plain 14%   identical 100%
+   ratio LW/unispec_c: 1.055 [1.055, 1.055]
+   ratio LW/sssd: 0.956 [0.956, 0.956]
+   ratio LW/suffix: 1.184 [1.184, 1.184]
+   ratio unispec_c/unispec: 0.893 [0.893, 0.893]
+Russian (1 prompts, XL-Sum; plain reply in Russian script: 100%; mean prompt 352 tokens)
+   pld       1.87x [1.87, 1.87]   tau 2.07   drafts 6.07   plain 13%   identical 100%
+   unispec   1.82x [1.82, 1.82]   tau 1.94   drafts 6.69   plain 12%   identical 100%
+   unispec_c 1.83x [1.83, 1.83]   tau 1.94   drafts 7.88   plain 0%   identical 100%
+   sssd      1.99x [1.99, 1.99]   tau 2.21   drafts 29.79   plain 0%   identical 100%
+   suffix    1.67x [1.67, 1.67]   tau 1.72   drafts 3.22   plain 0%   identical 100%
+   LW        2.01x [2.01, 2.01]   tau 2.38   drafts 12.92   plain 0%   identical 100%
+   ratio LW/unispec_c: 1.097 [1.097, 1.097]
+   ratio LW/sssd: 1.009 [1.009, 1.009]
+   ratio LW/suffix: 1.203 [1.203, 1.203]
+   ratio unispec_c/unispec: 1.004 [1.004, 1.004]
+
+PHASE B: in domain (Aya test prompts)
+English (1 prompts, Aya; plain reply in English script: n/a; mean prompt 45 tokens)
+   pld       1.12x [1.12, 1.12]   tau 1.19   drafts 1.62   plain 77%   identical 100%
+   unispec   1.22x [1.22, 1.22]   tau 1.19   drafts 1.69   plain 77%   identical 100%
+   unispec_c 1.40x [1.40, 1.40]   tau 1.35   drafts 6.87   plain 13%   identical 100%
+   sssd      1.34x [1.34, 1.34]   tau 1.45   drafts 25.55   plain 14%   identical 100%
+   suffix    1.21x [1.21, 1.21]   tau 1.29   drafts 2.67   plain 17%   identical 100%
+   LW        1.49x [1.49, 1.49]   tau 1.72   drafts 7.67   plain 6%   identical 100%
+   ratio LW/unispec_c: 1.061 [1.061, 1.061]
+   ratio LW/sssd: 1.112 [1.112, 1.112]
+   ratio LW/suffix: 1.227 [1.227, 1.227]
+   ratio unispec_c/unispec: 1.146 [1.146, 1.146]
+Russian (1 prompts, Aya; plain reply in Russian script: n/a; mean prompt 48 tokens)
+   pld       0.94x [0.94, 0.94]   tau 1.00   drafts 1.22   plain 83%   identical 100%
+   unispec   0.98x [0.98, 0.98]   tau 1.00   drafts 1.35   plain 83%   identical 100%
+   unispec_c 1.36x [1.36, 1.36]   tau 1.35   drafts 7.47   plain 6%   identical 0%
+   sssd      1.27x [1.27, 1.27]   tau 1.35   drafts 28.35   plain 6%   identical 0%
+   suffix    1.22x [1.22, 1.22]   tau 1.28   drafts 2.89   plain 11%   identical 100%
+   LW        1.24x [1.24, 1.24]   tau 1.35   drafts 8.59   plain 6%   identical 100%
+   ratio LW/unispec_c: 0.909 [0.909, 0.909]
+   ratio LW/sssd: 0.977 [0.977, 0.977]
+   ratio LW/suffix: 1.013 [1.013, 1.013]
+   ratio unispec_c/unispec: 1.398 [1.398, 1.398]
+
+FAIR VS UNISPEC_C (IN) (LW > unispec_c): none (0 of 1, need 0) -> PASS
+FAIR VS SSSD (IN) (LW > sssd): none (0 of 1, need 0) -> PASS
+FAIR VS SUFFIX (IN) (LW > suffix): ['Russian'] (1 of 1, need 0) -> PASS
+FAIR (OOD) (LW >= 0.98 x max(unispec_c, sssd, suffix)): ['Russian'] (1 of 1, need 0) -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT: 2/2 differing outputs first differ at a near-tie; median gap 0.016 -> PASS
+GEOMEAN A over NE languages: pld 1.866x, unispec 1.824x, unispec_c 1.832x, sssd 1.991x, suffix 1.669x, LW 2.009x
+GEOMEAN B over NE languages: pld 0.938x, unispec 0.975x, unispec_c 1.363x, sssd 1.268x, suffix 1.224x, LW 1.240x

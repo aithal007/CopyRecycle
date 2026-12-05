@@ -1,0 +1,54 @@
+Exp19 (indic): qwen3-1.7b fp16 on Tesla T4, mix M=2, max chain 7, greedy, 32 new tokens.
+[indic] target Qwen/Qwen3-1.7B, head AngelSlim/Qwen3-1.7B_eagle3, repaired head from /kaggle/input/notebooks/kaggle-user/specdec-exp16/specdec_results/exp16_indic
+DEV choice of M (geometric mean speedup over languages, Aya dev prompts):
+   M=1: 2.006x  M=2: 2.033x  M=3: 1.976x  -> 2
+   English    M=1:1.04 M=2:1.08 M=3:1.08
+   Hindi      M=1:3.86 M=2:3.81 M=3:3.61
+head settings: {'English': 0.4, 'Hindi': 0.2, 'Bengali': 'fx', 'Tamil': 'fx', 'Telugu': 'fx', 'Marathi': 0.2, 'Hinglish': 'fx'}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (1 prompts, XL-Sum; plain reply in English script: 99%; mean prompt 352 tokens)
+   pld       1.91x [1.91, 1.91]   tau 2.07   drafts 5.13   plain 27%   identical 100%
+   big_pl    1.73x [1.73, 1.73]   tau 2.21   drafts 1.79   plain 29%   identical 100%
+   mix       1.70x [1.70, 1.70]   tau 2.21   drafts 2.86   plain 29%   identical 100%
+   ratio mix/pld: 0.887 [0.887, 0.887]
+   ratio mix/big_pl: 0.979 [0.979, 0.979]
+   ratio big_pl/pld: 0.906 [0.906, 0.906]
+Hindi (1 prompts, XL-Sum; plain reply in Hindi script: 100%; mean prompt 352 tokens)
+   pld       2.93x [2.93, 2.93]   tau 3.56   drafts 7.00   plain 0%   identical 100%
+   big_pl    1.45x [1.45, 1.45]   tau 1.82   drafts 1.88   plain 35%   identical 100%
+   mix       2.53x [2.53, 2.53]   tau 3.20   drafts 5.30   plain 10%   identical 100%
+   ratio mix/pld: 0.866 [0.866, 0.866]
+   ratio mix/big_pl: 1.744 [1.744, 1.744]
+   ratio big_pl/pld: 0.496 [0.496, 0.496]
+
+PHASE B: in domain (Aya test prompts)
+English (1 prompts, Aya; plain reply in English script: n/a; mean prompt 45 tokens)
+   pld       1.12x [1.12, 1.12]   tau 1.19   drafts 1.62   plain 77%   identical 100%
+   big_pl    1.48x [1.48, 1.48]   tau 1.72   drafts 1.33   plain 44%   identical 100%
+   mix       1.47x [1.47, 1.47]   tau 1.72   drafts 2.39   plain 33%   identical 100%
+   ratio mix/pld: 1.307 [1.307, 1.307]
+   ratio mix/big_pl: 0.993 [0.993, 0.993]
+   ratio big_pl/pld: 1.316 [1.316, 1.316]
+Hindi (1 prompts, Aya; plain reply in Hindi script: n/a; mean prompt 63 tokens)
+   pld       2.62x [2.62, 2.62]   tau 2.82   drafts 3.55   plain 45%   identical 100%
+   big_pl    1.88x [1.88, 1.88]   tau 2.29   drafts 1.64   plain 14%   identical 100%
+   mix       3.17x [3.17, 3.17]   tau 4.00   drafts 3.62   plain 12%   identical 100%
+   ratio mix/pld: 1.207 [1.207, 1.207]
+   ratio mix/big_pl: 1.687 [1.687, 1.687]
+   ratio big_pl/pld: 0.716 [0.716, 0.716]
+
+BEST OF BOTH (IN) (mix >= 0.97 x max(pld, big_pl)): ['Hindi'] (1 of 1, need 0) -> PASS
+BEST OF BOTH (OOD) (mix >= 0.97 x max(pld, big_pl)): none (0 of 1, need 0) -> PASS
+VS PLD (IN) (mix > pld): ['Hindi'] (1 of 1, need 0) -> PASS
+VS HEAD (OOD) (mix >= 1.10 x big_pl): ['Hindi'] (1 of 1, need 0) -> PASS
+HEAD OOD ABOVE 1 (big_pl lower bound > 1.0x): ['Hindi'] (1 of 1, need 0) -> PASS
+HEAD OOD RETAIN (big_pl OOD >= 0.80 x in-domain): none (0 of 1, need 0) -> PASS
+FLOOR: mix < 0.97x in none -> PASS
+EXACT: every output identical to plain greedy -> PASS
+STRICT GAIN A (descriptive, mix / better of pld and big_pl): English 0.89 [0.89, 0.89] vs pld; Hindi 0.87 [0.87, 0.87] vs pld
+PLD vs HEAD A (descriptive, pld / big_pl): English 1.10, Hindi 2.01
+STRICT GAIN B (descriptive, mix / better of pld and big_pl): English 0.99 [0.99, 0.99] vs big_pl; Hindi 1.21 [1.21, 1.21] vs pld
+PLD vs HEAD B (descriptive, pld / big_pl): English 0.76, Hindi 1.40

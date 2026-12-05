@@ -1,0 +1,80 @@
+Exp17 (world): qwen3-4b fp16 on Tesla T4, max chain 7, greedy, 128 new tokens.
+[world] target Qwen/Qwen3-4B, head AngelSlim/Qwen3-4B_eagle3
+[world] training prompts per language (source counts): {'English': {'aya': 400, 'wiki': 0}, 'Russian': {'aya': 312, 'wiki': 88}, 'Arabic': {'aya': 400, 'wiki': 0}, 'Thai': {'aya': 400, 'wiki': 0}, 'Japanese': {'aya': 400, 'wiki': 0}, 'Korean': {'aya': 235, 'wiki': 165}, 'Vietnamese': {'aya': 400, 'wiki': 0}}
+[world] repaired head: 38140 rows (6140 new), chosen from target answers
+DEV choice (pooled speedup over plain on dev prompts):
+   base_ad global: thr 0.0: 0.991x  thr 0.2: 1.006x  thr 0.4: 1.028x  thr 0.6: 1.032x  thr 0.8: 1.018x  -> 0.6
+   English    big: fx:1.39 0.0:1.25 0.2:1.38 0.4:1.43 0.6:1.46 0.8:1.33 -> 0.6
+   Russian    big: fx:1.14 0.0:1.11 0.2:1.17 0.4:1.22 0.6:1.23 0.8:1.16 -> 0.6
+   Arabic     big: fx:1.03 0.0:1.07 0.2:1.16 0.4:1.18 0.6:1.16 0.8:1.13 -> 0.4
+   Thai       big: fx:1.20 0.0:1.16 0.2:1.24 0.4:1.32 0.6:1.30 0.8:1.25 -> 0.4
+   Japanese   big: fx:1.02 0.0:1.01 0.2:1.11 0.4:1.12 0.6:1.14 0.8:1.10 -> 0.6
+   Korean     big: fx:1.07 0.0:1.05 0.2:1.12 0.4:1.22 0.6:1.21 0.8:1.16 -> 0.4
+   Vietnamese big: fx:0.97 0.0:1.01 0.2:1.09 0.4:1.12 0.6:1.11 0.8:1.08 -> 0.4
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+English (34 prompts)  base_ad thr 0.6, big_pl 0.6
+   base_fx   1.25x [1.18, 1.32]   tau 1.86   drafts 7.00   plain 0%   identical 94%
+   base_ad   1.32x [1.27, 1.38]   tau 1.49   drafts 0.91   plain 58%   identical 97%
+   ngram_ad  1.11x [1.07, 1.15]   tau 1.10   drafts 0.44   plain 79%   identical 94%
+   big_fx    1.38x [1.29, 1.48]   tau 2.11   drafts 7.00   plain 0%   identical 94%
+   big_pl    1.42x [1.36, 1.48]   tau 1.64   drafts 1.03   plain 53%   identical 94%
+   ratio big_pl/base_ad: 1.072 [1.038, 1.108]
+   ratio big_pl/ngram_ad: 1.279 [1.214, 1.343]
+Russian (33 prompts)  base_ad thr 0.6, big_pl 0.6
+   base_fx   0.76x [0.74, 0.80]   tau 1.12   drafts 7.00   plain 0%   identical 100%
+   base_ad   0.99x [0.97, 1.02]   tau 1.06   drafts 0.30   plain 86%   identical 97%
+   ngram_ad  1.13x [1.09, 1.17]   tau 1.12   drafts 0.29   plain 80%   identical 100%
+   big_fx    1.05x [0.97, 1.13]   tau 1.57   drafts 7.00   plain 0%   identical 100%
+   big_pl    1.17x [1.12, 1.24]   tau 1.30   drafts 0.66   plain 71%   identical 100%
+   ratio big_pl/base_ad: 1.184 [1.133, 1.239]
+   ratio big_pl/ngram_ad: 1.042 [1.010, 1.080]
+Arabic (37 prompts)  base_ad thr 0.6, big_pl 0.4
+   base_fx   0.76x [0.73, 0.80]   tau 1.11   drafts 7.00   plain 0%   identical 95%
+   base_ad   0.98x [0.95, 1.02]   tau 1.06   drafts 0.44   plain 86%   identical 97%
+   ngram_ad  1.09x [1.06, 1.11]   tau 1.08   drafts 0.30   plain 83%   identical 92%
+   big_fx    1.03x [0.95, 1.13]   tau 1.55   drafts 7.00   plain 0%   identical 95%
+   big_pl    1.19x [1.12, 1.27]   tau 1.32   drafts 0.78   plain 70%   identical 97%
+   ratio big_pl/base_ad: 1.208 [1.160, 1.272]
+   ratio big_pl/ngram_ad: 1.091 [1.036, 1.169]
+Thai (38 prompts)  base_ad thr 0.6, big_pl 0.4
+   base_fx   0.73x [0.71, 0.75]   tau 1.07   drafts 7.00   plain 0%   identical 89%
+   base_ad   0.96x [0.94, 0.98]   tau 1.04   drafts 0.28   plain 93%   identical 92%
+   ngram_ad  1.16x [1.13, 1.19]   tau 1.16   drafts 0.26   plain 78%   identical 89%
+   big_fx    1.30x [1.23, 1.38]   tau 1.97   drafts 7.00   plain 0%   identical 89%
+   big_pl    1.41x [1.34, 1.49]   tau 1.62   drafts 1.16   plain 53%   identical 100%
+   ratio big_pl/base_ad: 1.468 [1.387, 1.553]
+   ratio big_pl/ngram_ad: 1.217 [1.153, 1.293]
+Japanese (32 prompts)  base_ad thr 0.6, big_pl 0.6
+   base_fx   0.83x [0.78, 0.89]   tau 1.23   drafts 7.00   plain 0%   identical 100%
+   base_ad   1.00x [0.97, 1.03]   tau 1.08   drafts 0.69   plain 82%   identical 97%
+   ngram_ad  1.16x [1.12, 1.19]   tau 1.17   drafts 0.51   plain 73%   identical 100%
+   big_fx    1.06x [0.97, 1.16]   tau 1.62   drafts 7.00   plain 0%   identical 100%
+   big_pl    1.17x [1.09, 1.27]   tau 1.31   drafts 0.56   plain 73%   identical 97%
+   ratio big_pl/base_ad: 1.179 [1.123, 1.238]
+   ratio big_pl/ngram_ad: 1.010 [0.945, 1.087]
+Korean (39 prompts)  base_ad thr 0.6, big_pl 0.4
+   base_fx   0.89x [0.86, 0.93]   tau 1.31   drafts 7.00   plain 0%   identical 92%
+   base_ad   1.07x [1.04, 1.10]   tau 1.16   drafts 0.65   plain 77%   identical 97%
+   ngram_ad  1.11x [1.09, 1.14]   tau 1.12   drafts 0.24   plain 80%   identical 92%
+   big_fx    1.19x [1.12, 1.26]   tau 1.79   drafts 7.00   plain 0%   identical 92%
+   big_pl    1.30x [1.23, 1.37]   tau 1.46   drafts 0.93   plain 62%   identical 97%
+   ratio big_pl/base_ad: 1.214 [1.171, 1.266]
+   ratio big_pl/ngram_ad: 1.163 [1.101, 1.235]
+Vietnamese (37 prompts)  base_ad thr 0.6, big_pl 0.4
+   base_fx   0.80x [0.78, 0.83]   tau 1.18   drafts 7.00   plain 0%   identical 97%
+   base_ad   1.01x [0.98, 1.03]   tau 1.09   drafts 0.37   plain 84%   identical 92%
+   ngram_ad  1.09x [1.07, 1.11]   tau 1.10   drafts 0.20   plain 83%   identical 95%
+   big_fx    0.99x [0.96, 1.03]   tau 1.49   drafts 7.00   plain 0%   identical 97%
+   big_pl    1.15x [1.11, 1.19]   tau 1.26   drafts 0.59   plain 71%   identical 95%
+   ratio big_pl/base_ad: 1.141 [1.113, 1.177]
+   ratio big_pl/ngram_ad: 1.057 [1.023, 1.102]
+
+DIAGNOSIS: base_fx < 1.0x in ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (need 4 of 6) -> PASS
+REPAIR: big_pl >= 1.10 x base_ad in ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (need 5 of 6) -> PASS
+ABOVE 1: big_pl lower bound > 1.0x in ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (need 5 of 6) -> PASS
+FLOOR: big_pl < 0.97x in none -> PASS
+ENGLISH: big_pl / base_ad = 1.072 (need >= 0.97) -> PASS
+VS NGRAM: big_pl > ngram_ad in ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (need 5 of 6) -> PASS
+EXACT: 28/28 differing outputs first differ at a near-tie; median gap 0.016 -> PASS

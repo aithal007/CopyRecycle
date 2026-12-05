@@ -1,0 +1,88 @@
+Theory v2 (exogenous predictors)
+TAX English 1.00, Hindi 4.42, Bengali 5.03, Tamil 6.11, Telugu 6.99, Marathi 4.62, Russian 1.75, Arabic 1.63, Thai 2.55, Japanese 1.40, Korean 1.63, Vietnamese 1.44
+
+[1.7B] 35 cells, 12 languages
+  CHAT|Arabic        TAX 1.63 REFCOPY 1.25 | L4cap 2.30 L4 2.11 goose_off 2.20 tr 2.00
+  CHAT|Bengali       TAX 5.03 REFCOPY 1.66 | L4cap 3.65 L4 3.56 goose_off 3.33 tr 2.47
+  CHAT|English       TAX 1.00 REFCOPY 1.10 | L4cap 1.88 L4 1.77 goose_off 1.64 tr 2.03
+  CHAT|Hindi         TAX 4.42 REFCOPY 1.99 | L4cap 2.73 L4 2.63 goose_off 2.89 tr 2.28
+  CHAT|Japanese      TAX 1.40 REFCOPY 1.13 | L4cap 2.35 L4 2.26 goose_off 2.10 tr 2.27
+  CHAT|Korean        TAX 1.63 REFCOPY 1.31 | L4cap 2.18 L4 2.13 goose_off 2.28 tr 2.11
+  CHAT|Marathi       TAX 4.62 REFCOPY 2.38 | L4cap 3.49 L4 3.54 goose_off 3.38 tr 2.35
+  CHAT|Russian       TAX 1.75 REFCOPY 1.08 | L4cap 2.22 L4 2.13 goose_off 2.04 tr 1.95
+  CHAT|Tamil         TAX 6.11 REFCOPY 3.26 | L4cap 4.90 L4 4.80 goose_off 4.85 tr 2.70
+  CHAT|Telugu        TAX 6.99 REFCOPY 2.14 | L4cap 4.74 L4 4.61 goose_off 4.05 tr 2.65
+  CHAT|Thai          TAX 2.55 REFCOPY 2.36 | L4cap 2.61 L4 2.52 goose_off 2.71 tr 2.26
+  CHAT|Vietnamese    TAX 1.44 REFCOPY 1.30 | L4cap 2.32 L4 2.10 goose_off 2.09 tr 2.19
+  NEWS|Arabic        TAX 1.63 REFCOPY 1.24 | L4cap 2.64 L4 2.65 goose_off 2.54 tr 2.17
+  NEWS|Bengali       TAX 5.03 REFCOPY 2.60 | L4cap 7.29 L4 7.65 goose_off 7.11 tr 2.73
+  NEWS|English       TAX 1.00 REFCOPY 1.12 | L4cap 2.13 L4 1.99 goose_off 2.01 tr 2.12
+  NEWS|Hindi         TAX 4.42 REFCOPY 1.59 | L4cap 5.86 L4 5.85 goose_off 5.32 tr 2.61
+  NEWS|Japanese      TAX 1.40 REFCOPY 1.43 | L4cap 2.93 L4 2.78 goose_off 2.82 tr 2.58
+  NEWS|Korean        TAX 1.63 REFCOPY 1.37 | L4cap 3.15 L4 3.03 goose_off 2.87 tr 2.44
+  NEWS|Marathi       TAX 4.62 REFCOPY 1.53 | L4cap 6.89 L4 6.73 goose_off 6.14 tr 2.49
+  NEWS|Russian       TAX 1.75 REFCOPY 1.21 | L4cap 2.98 L4 2.88 goose_off 2.69 tr 2.24
+  NEWS|Tamil         TAX 6.11 REFCOPY 1.60 | L4cap 7.55 L4 7.83 goose_off 7.19 tr 2.69
+  NEWS|Telugu        TAX 6.99 REFCOPY 1.84 | L4cap 9.13 L4 9.03 goose_off 9.11 tr 2.97
+  NEWS|Thai          TAX 2.55 REFCOPY 1.62 | L4cap 3.90 L4 3.83 goose_off 3.70 tr 2.30
+  NEWS|Vietnamese    TAX 1.44 REFCOPY 1.30 | L4cap 2.90 L4 2.76 goose_off 2.65 tr 2.44
+  TRANS|Arabic       TAX 1.63 REFCOPY 1.07 | L4cap 1.74 L4 1.68 goose_off 1.64 tr 1.99
+  TRANS|Bengali      TAX 5.03 REFCOPY 1.18 | L4cap 2.41 L4 2.30 goose_off 2.51 tr 2.29
+  TRANS|Hindi        TAX 4.42 REFCOPY 1.14 | L4cap 2.36 L4 2.17 goose_off 2.55 tr 2.28
+  TRANS|Japanese     TAX 1.40 REFCOPY 1.10 | L4cap 1.89 L4 1.81 goose_off 1.78 tr 2.11
+  TRANS|Korean       TAX 1.63 REFCOPY 1.09 | L4cap 1.79 L4 1.74 goose_off 1.74 tr 2.02
+  TRANS|Marathi      TAX 4.62 REFCOPY 1.12 | L4cap 2.40 L4 2.20 goose_off 2.56 tr 2.27
+  TRANS|Russian      TAX 1.75 REFCOPY 1.08 | L4cap 1.68 L4 1.63 goose_off 1.59 tr 1.93
+  TRANS|Tamil        TAX 6.11 REFCOPY 1.21 | L4cap 2.75 L4 2.66 goose_off 3.02 tr 2.50
+  TRANS|Telugu       TAX 6.99 REFCOPY 1.28 | L4cap 2.88 L4 2.86 goose_off 2.73 tr 2.82
+  TRANS|Thai         TAX 2.55 REFCOPY 1.16 | L4cap 2.00 L4 1.88 goose_off 2.07 tr 2.09
+  TRANS|Vietnamese   TAX 1.44 REFCOPY 1.16 | L4cap 1.93 L4 1.83 goose_off 1.97 tr 2.15
+  L4cap     M0 R^2 +0.442 | M1 R^2 +0.545 coef (const, logTAX, logREFCOPY) [0.554, 0.297, 0.685]
+  V2 RULE [1.7B] L4cap: M1 0.545 >= 0.60 and >= M0 0.442 + 0.20 -> FAIL
+  L4        M0 R^2 +0.444 | M1 R^2 +0.551 coef (const, logTAX, logREFCOPY) [0.493, 0.309, 0.729]
+  goose_off M0 R^2 +0.515 | M1 R^2 +0.610 coef (const, logTAX, logREFCOPY) [0.492, 0.338, 0.641]
+  tr        M0 R^2 +0.433 | M1 R^2 +0.474 coef (const, logTAX, logREFCOPY) [0.701, 0.097, 0.119]
+
+[4B] 35 cells, 12 languages
+  CHAT|Arabic        TAX 1.63 REFCOPY 1.25 | L4cap 1.75 L4 1.72 goose_off 1.75 tr 1.71
+  CHAT|Bengali       TAX 5.03 REFCOPY 1.66 | L4cap 3.18 L4 3.02 goose_off 2.93 tr 2.17
+  CHAT|English       TAX 1.00 REFCOPY 1.10 | L4cap 1.61 L4 1.51 goose_off 1.49 tr 1.66
+  CHAT|Hindi         TAX 4.42 REFCOPY 1.99 | L4cap 2.32 L4 2.11 goose_off 2.15 tr 1.90
+  CHAT|Japanese      TAX 1.40 REFCOPY 1.13 | L4cap 2.23 L4 2.25 goose_off 2.15 tr 2.00
+  CHAT|Korean        TAX 1.63 REFCOPY 1.31 | L4cap 2.03 L4 1.90 goose_off 1.87 tr 1.86
+  CHAT|Marathi       TAX 4.62 REFCOPY 2.38 | L4cap 2.76 L4 2.99 goose_off 2.57 tr 2.00
+  CHAT|Russian       TAX 1.75 REFCOPY 1.08 | L4cap 1.62 L4 1.57 goose_off 1.44 tr 1.57
+  CHAT|Tamil         TAX 6.11 REFCOPY 3.26 | L4cap 3.63 L4 3.33 goose_off 3.45 tr 2.31
+  CHAT|Telugu        TAX 6.99 REFCOPY 2.14 | L4cap 3.69 L4 3.55 goose_off 3.23 tr 2.30
+  CHAT|Thai          TAX 2.55 REFCOPY 2.36 | L4cap 2.32 L4 2.25 goose_off 2.30 tr 1.98
+  CHAT|Vietnamese    TAX 1.44 REFCOPY 1.30 | L4cap 1.96 L4 1.76 goose_off 1.85 tr 1.88
+  NEWS|Arabic        TAX 1.63 REFCOPY 1.24 | L4cap 2.28 L4 2.21 goose_off 2.06 tr 1.83
+  NEWS|Bengali       TAX 5.03 REFCOPY 2.60 | L4cap 4.90 L4 4.91 goose_off 4.54 tr 2.14
+  NEWS|English       TAX 1.00 REFCOPY 1.12 | L4cap 2.07 L4 1.97 goose_off 1.89 tr 1.94
+  NEWS|Hindi         TAX 4.42 REFCOPY 1.59 | L4cap 4.34 L4 4.27 goose_off 3.77 tr 2.01
+  NEWS|Japanese      TAX 1.40 REFCOPY 1.43 | L4cap 2.87 L4 2.76 goose_off 2.61 tr 2.20
+  NEWS|Korean        TAX 1.63 REFCOPY 1.37 | L4cap 2.57 L4 2.49 goose_off 2.34 tr 1.93
+  NEWS|Marathi       TAX 4.62 REFCOPY 1.53 | L4cap 5.45 L4 5.41 goose_off 4.49 tr 2.07
+  NEWS|Russian       TAX 1.75 REFCOPY 1.21 | L4cap 2.41 L4 2.34 goose_off 2.19 tr 1.80
+  NEWS|Tamil         TAX 6.11 REFCOPY 1.60 | L4cap 5.65 L4 5.66 goose_off 5.11 tr 2.29
+  NEWS|Telugu        TAX 6.99 REFCOPY 1.84 | L4cap 6.56 L4 6.61 goose_off 6.30 tr 2.24
+  NEWS|Thai          TAX 2.55 REFCOPY 1.62 | L4cap 3.27 L4 3.30 goose_off 3.09 tr 1.98
+  NEWS|Vietnamese    TAX 1.44 REFCOPY 1.30 | L4cap 2.46 L4 2.35 goose_off 2.17 tr 1.99
+  TRANS|Arabic       TAX 1.63 REFCOPY 1.07 | L4cap 1.75 L4 1.72 goose_off 1.51 tr 1.77
+  TRANS|Bengali      TAX 5.03 REFCOPY 1.18 | L4cap 2.14 L4 1.97 goose_off 2.18 tr 2.12
+  TRANS|Hindi        TAX 4.42 REFCOPY 1.14 | L4cap 2.10 L4 1.94 goose_off 1.95 tr 1.99
+  TRANS|Japanese     TAX 1.40 REFCOPY 1.10 | L4cap 1.75 L4 1.70 goose_off 1.71 tr 1.84
+  TRANS|Korean       TAX 1.63 REFCOPY 1.09 | L4cap 1.82 L4 1.75 goose_off 1.66 tr 1.85
+  TRANS|Marathi      TAX 4.62 REFCOPY 1.12 | L4cap 2.04 L4 1.87 goose_off 1.90 tr 1.88
+  TRANS|Russian      TAX 1.75 REFCOPY 1.08 | L4cap 1.75 L4 1.64 goose_off 1.58 tr 1.76
+  TRANS|Tamil        TAX 6.11 REFCOPY 1.21 | L4cap 2.53 L4 2.29 goose_off 2.64 tr 2.10
+  TRANS|Telugu       TAX 6.99 REFCOPY 1.28 | L4cap 2.61 L4 2.47 goose_off 2.50 tr 2.49
+  TRANS|Thai         TAX 2.55 REFCOPY 1.16 | L4cap 1.88 L4 1.81 goose_off 1.83 tr 1.83
+  TRANS|Vietnamese   TAX 1.44 REFCOPY 1.16 | L4cap 1.99 L4 1.89 goose_off 1.85 tr 2.04
+  L4cap     M0 R^2 +0.426 | M1 R^2 +0.506 coef (const, logTAX, logREFCOPY) [0.502, 0.259, 0.506]
+  V2 RULE [4B] L4cap: M1 0.506 >= 0.60 and >= M0 0.426 + 0.20 -> FAIL
+  L4        M0 R^2 +0.392 | M1 R^2 +0.479 coef (const, logTAX, logREFCOPY) [0.457, 0.248, 0.554]
+  goose_off M0 R^2 +0.459 | M1 R^2 +0.543 coef (const, logTAX, logREFCOPY) [0.42, 0.272, 0.489]
+  tr        M0 R^2 +0.338 | M1 R^2 +0.351 coef (const, logTAX, logREFCOPY) [0.564, 0.091, 0.073]
+
+V2 overall -> FAIL

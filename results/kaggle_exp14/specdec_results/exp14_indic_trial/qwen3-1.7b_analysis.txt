@@ -1,0 +1,40 @@
+Exp14 (indic): qwen3-1.7b fp16 on Tesla T4, max chain 7, greedy, 32 new tokens.
+[indic] training prompts per language (source counts): {'English': {'aya': 4, 'wiki': 0}, 'Hindi': {'aya': 4, 'wiki': 2}, 'Bengali': {'aya': 4, 'wiki': 0}, 'Tamil': {'aya': 4, 'wiki': 0}, 'Telugu': {'aya': 4, 'wiki': 0}, 'Marathi': {'aya': 4, 'wiki': 0}, 'Hinglish': {'aya': 4, 'wiki': 0}}
+[indic] test [('English', 1), ('Hindi', 1), ('Bengali', 1), ('Tamil', 1), ('Telugu', 1), ('Marathi', 1), ('Hinglish', 1)], dev [('English', 1), ('Hindi', 1), ('Bengali', 1), ('Tamil', 1), ('Telugu', 1), ('Marathi', 1), ('Hinglish', 1)]
+[indic] new head: 32108 rows (108 new), chosen from target answers
+DEV choice (pooled speedup over plain on dev prompts):
+   big_ad global: thr 0.0: 0.991x  thr 0.4: 1.052x  -> 0.4
+   English    big: fx:0.83 0.0:0.95 0.4:1.02 -> 0.4   hy: 0.4:0.96 -> 0.4
+   Hindi      big: fx:0.83 0.0:1.03 0.4:1.08 -> 0.4   hy: 0.4:1.09 -> 0.4
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+English (1 prompts)  per-language choice: big_pl 0.4, hy_pl 0.4
+   old_ad    1.22x [1.22, 1.22]   tau 1.60   drafts 1.50   plain 50%   identical 100%
+   ngram_ad  1.08x [1.08, 1.08]   tau 1.15   drafts 1.04   plain 81%   identical 100%
+   big_fx    1.06x [1.06, 1.06]   tau 1.63   drafts 7.00   plain 0%   identical 100%
+   big_ad    1.10x [1.10, 1.10]   tau 1.35   drafts 1.13   plain 61%   identical 100%
+   big_pl    1.15x [1.15, 1.15]   tau 1.35   drafts 1.13   plain 61%   identical 100%
+   hy_pl     1.17x [1.17, 1.17]   tau 1.35   drafts 1.35   plain 61%   identical 100%
+   ratio big_ad/old_ad: 0.900 [0.900, 0.900]
+   ratio big_pl/big_fx: 1.085 [1.085, 1.085]
+   ratio hy_pl/big_pl: 1.013 [1.013, 1.013]
+Hindi (1 prompts)  per-language choice: big_pl 0.4, hy_pl 0.4
+   old_ad    1.57x [1.57, 1.57]   tau 1.78   drafts 1.11   plain 33%   identical 100%
+   ngram_ad  1.29x [1.29, 1.29]   tau 1.24   drafts 0.52   plain 60%   identical 100%
+   big_fx    0.93x [0.93, 0.93]   tau 1.29   drafts 7.00   plain 0%   identical 100%
+   big_ad    1.07x [1.07, 1.07]   tau 1.07   drafts 0.17   plain 83%   identical 100%
+   big_pl    1.06x [1.06, 1.06]   tau 1.07   drafts 0.17   plain 83%   identical 100%
+   hy_pl     1.22x [1.22, 1.22]   tau 1.24   drafts 0.52   plain 52%   identical 100%
+   ratio big_ad/old_ad: 0.682 [0.682, 0.682]
+   ratio big_pl/big_fx: 1.141 [1.141, 1.141]
+   ratio hy_pl/big_pl: 1.151 [1.151, 1.151]
+
+DATA: big_ad >= 1.05 x old_ad in none (need 3 of 1) -> FAIL
+ENGLISH: big_ad / old_ad = 0.900 (need >= 0.97) -> FAIL
+KEEP: big_pl < 0.97 x big_fx in none -> PASS
+FLOOR: big_pl < 0.97x in none -> PASS
+HYBRID: hy_pl > big_pl in Hinglish: False; hy_pl < 0.97 x big_pl in none -> FAIL
+VS NGRAM: final = big_pl; faster than ngram_ad in none (need 5 of 1) -> FAIL
+EXACT: every output identical to plain greedy -> PASS
+REPLICATE (descriptive): old_ad differs from exp13 lora_ad by > 0.10x in ['English 1.22 vs 1.45', 'Hindi 1.57 vs 1.30']

@@ -1,0 +1,56 @@
+Final CPU analyses (code/analysis_final.py)
+
+PART 1: pooled ours vs sssd64 (geomean over non-English languages, stratified bootstrap)
+  exp25 4B         indic  chat         1.027 [1.015, 1.039]  significant per language: 4/6 ['Hindi', 'Bengali', 'Tamil', 'Telugu']
+  exp25 4B         indic  news         1.081 [1.067, 1.097]  significant per language: 5/5 ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi']
+  exp25 4B         world  chat         1.023 [0.979, 1.066]  significant per language: 3/6 ['Japanese', 'Korean', 'Vietnamese']
+  exp25 4B         world  news         1.037 [1.031, 1.044]  significant per language: 6/6 ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese']
+  exp25 1.7B       indic  chat         1.025 [1.015, 1.036]  significant per language: 4/6 ['Bengali', 'Tamil', 'Telugu', 'Marathi']
+  exp25 1.7B       indic  news         1.036 [1.019, 1.053]  significant per language: 2/5 ['Bengali', 'Marathi']
+  exp25 1.7B       world  chat         0.983 [0.968, 1.004]  significant per language: 0/6 []
+  exp25 1.7B       world  news         0.974 [0.967, 0.981]  significant per language: 0/6 []
+  exp26 4B         indic  news         1.067 [1.057, 1.075]  significant per language: 9/10 ['Hindi', 'Marathi', 'Bengali', 'Tamil', 'Telugu', 'Gujarati', 'Nepali', 'Urdu', 'Sinhala']
+  exp26 4B         indic  romanized    1.014 [1.004, 1.023]  significant per language: 1/5 ['Bengali|rom']
+  exp26 4B         indic  translation  1.103 [1.093, 1.113]  significant per language: 10/10 ['Hindi|tr', 'Marathi|tr', 'Bengali|tr', 'Tamil|tr', 'Telugu|tr', 'Gujarati|tr', 'Punjabi|tr', 'Nepali|tr', 'Urdu|tr', 'Sinhala|tr']
+  exp26 4B         world  news         1.074 [1.067, 1.080]  significant per language: 10/10 ['Russian', 'Arabic', 'Korean', 'Vietnamese', 'Turkish', 'Swahili', 'Ukrainian', 'Amharic', 'Thai', 'Japanese']
+  exp26 4B         world  translation  1.063 [1.057, 1.068]  significant per language: 10/10 ['Russian|tr', 'Arabic|tr', 'Korean|tr', 'Vietnamese|tr', 'Turkish|tr', 'Swahili|tr', 'Ukrainian|tr', 'Amharic|tr', 'Thai|tr', 'Japanese|tr']
+  exp26 1.7B       indic  news         1.006 [0.994, 1.018]  significant per language: 1/10 ['Urdu']
+  exp26 1.7B       indic  romanized    0.973 [0.965, 0.981]  significant per language: 0/5 []
+  exp26 1.7B       indic  translation  0.987 [0.974, 1.001]  significant per language: 0/10 []
+  exp26 1.7B       world  news         0.980 [0.972, 0.987]  significant per language: 0/10 []
+  exp26 1.7B       world  translation  0.980 [0.975, 0.985]  significant per language: 0/10 []
+  exp27 sample 4B  indic  chat         1.133 [1.082, 1.185]  significant per language: 5/6 ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi']
+  exp27 sample 4B  indic  news         1.097 [1.057, 1.137]  significant per language: 4/5 ['Hindi', 'Tamil', 'Telugu', 'Marathi']
+  exp27 sample 4B  world  chat         1.196 [1.134, 1.271]  significant per language: 5/6 ['Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese']
+  exp27 sample 4B  world  news         1.126 [1.104, 1.148]  significant per language: 6/6 ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese']
+  exp27 llama      indic  news         1.071 [1.061, 1.080]  significant per language: 10/10 ['Hindi', 'Marathi', 'Bengali', 'Tamil', 'Telugu', 'Gujarati', 'Punjabi', 'Nepali', 'Urdu', 'Sinhala']
+  exp27 llama      indic  translation  1.076 [1.065, 1.084]  significant per language: 9/10 ['Hindi|tr', 'Bengali|tr', 'Tamil|tr', 'Telugu|tr', 'Gujarati|tr', 'Punjabi|tr', 'Nepali|tr', 'Urdu|tr', 'Sinhala|tr']
+  exp27 llama      world  news         1.061 [1.054, 1.068]  significant per language: 10/10 ['Russian', 'Arabic', 'Korean', 'Vietnamese', 'Turkish', 'Swahili', 'Ukrainian', 'Amharic', 'Thai', 'Japanese']
+  exp27 llama      world  translation  1.048 [1.042, 1.056]  significant per language: 10/10 ['Russian|tr', 'Arabic|tr', 'Korean|tr', 'Vietnamese|tr', 'Turkish|tr', 'Swahili|tr', 'Ukrainian|tr', 'Amharic|tr', 'Thai|tr', 'Japanese|tr']
+OURS BEATS SSSD (pooled, exp25 Indic chat+news, both sizes): 4/4 with CI > 1 -> PASS
+
+PART 2: copy decomposition (C = PLD match coverage, R = accepted per drafted PLD round)
+  exp26 4B: 45 cells; R^2 logF 0.02, C 0.74, logF+C 0.74 (coef logF -0.02, C +2.17)
+    sensitivity (not fixed in advance; Thai, Japanese dropped: no spaces, F undefined): 41 cells; R^2 logF 0.23, logF+C 0.74, logF+C+logR 0.96 (coef logF +0.30, C +0.50, logR +0.43)
+    TWO FACTORS: 0.74 >= 0.02 + 0.10 -> PASS
+    Hindi    native F 4.59 C 0.96 R 2.74 sp 4.51 | romanized F 2.11 C 0.59 R 2.88 sp 3.00
+    Marathi  native F 6.78 C 0.97 R 2.65 sp 4.56 | romanized F 3.40 C 0.69 R 4.17 sp 4.77
+    Bengali  native F 7.26 C 0.97 R 3.28 sp 5.21 | romanized F 2.17 C 0.55 R 2.50 sp 2.79
+    Tamil    native F 9.19 C 0.99 R 3.31 sp 5.58 | romanized F 4.25 C 0.75 R 4.42 sp 5.64
+    Telugu   native F 11.13 C 0.99 R 3.75 sp 6.42 | romanized F 3.26 C 0.64 R 4.02 sp 4.48
+    COPY EXPLAINS ROMANIZED: romanized C > native C in 0/5 -> FAIL
+    news: R^2 logF 0.09, logF+C 0.87 over 20 languages
+    translation: R^2 logF 0.05, logF+C 0.61 over 20 languages
+  exp26 1.7B: 45 cells; R^2 logF 0.00, C 0.76, logF+C 0.76 (coef logF -0.05, C +2.84)
+    sensitivity (not fixed in advance; Thai, Japanese dropped: no spaces, F undefined): 41 cells; R^2 logF 0.13, logF+C 0.77, logF+C+logR 0.95 (coef logF +0.22, C +0.37, logR +0.71)
+    TWO FACTORS: 0.76 >= 0.00 + 0.10 -> PASS
+    Hindi    native F 4.63 C 0.96 R 2.65 sp 5.18 | romanized F 2.20 C 0.68 R 4.37 sp 5.27
+    Marathi  native F 6.89 C 0.97 R 3.38 sp 6.63 | romanized F 3.79 C 0.84 R 5.56 sp 9.43
+    Bengali  native F 7.00 C 0.98 R 3.62 sp 6.72 | romanized F 3.02 C 0.89 R 5.31 sp 9.36
+    Tamil    native F 9.39 C 0.98 R 4.06 sp 7.81 | romanized F 4.19 C 0.96 R 6.24 sp 15.70
+    Telugu   native F 11.26 C 0.99 R 3.45 sp 7.32 | romanized F 3.46 C 0.74 R 4.95 sp 6.79
+    COPY EXPLAINS ROMANIZED: romanized C > native C in 0/5 -> FAIL
+    news: R^2 logF 0.04, logF+C 0.87 over 20 languages
+    translation: R^2 logF 0.02, logF+C 0.66 over 20 languages
+  exp27 llama: 40 cells; R^2 logF 0.15, C 0.91, logF+C 0.91 (coef logF -0.01, C +2.01)
+    sensitivity (not fixed in advance; Thai, Japanese dropped: no spaces, F undefined): 36 cells; R^2 logF 0.39, logF+C 0.92, logF+C+logR 0.97 (coef logF +0.17, C +0.84, logR +0.30)

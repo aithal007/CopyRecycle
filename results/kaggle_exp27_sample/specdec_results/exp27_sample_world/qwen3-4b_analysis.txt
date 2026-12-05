@@ -1,0 +1,97 @@
+Exp27 sample (world): qwen3-4b fp16 on Tesla T4; variants ['pld', 'sssd64', 'ours']; sampling T=0.7, top-p 0.8, top-k 20, 128 new tokens.
+[world] target Qwen/Qwen3-4B; corpus answers: 2800; word starts 53055
+
+PHASE news
+English (30 prompts, news; plain reply in English script: n/a; mean prompt 0 tokens)
+   pld       1.36x [1.30, 1.43]   tau 1.46   drafts 4.85   plain 31%   identical 0%
+   sssd64    1.27x [1.21, 1.34]   tau 1.67   drafts 43.93   plain 15%   identical 3%
+   ours      1.35x [1.29, 1.42]   tau 1.64   drafts 27.27   plain 15%   identical 0%
+   ratio ours/sssd64: 1.061 [1.031, 1.093]
+   ratio ours/pld: 0.992 [0.960, 1.027]
+Russian (30 prompts, news; plain reply in Russian script: n/a; mean prompt 0 tokens)
+   pld       1.88x [1.78, 1.97]   tau 2.04   drafts 4.74   plain 32%   identical 0%
+   sssd64    1.60x [1.52, 1.69]   tau 2.31   drafts 52.20   plain 3%   identical 3%
+   ours      1.80x [1.72, 1.89]   tau 2.28   drafts 32.79   plain 3%   identical 0%
+   ratio ours/sssd64: 1.125 [1.075, 1.181]
+   ratio ours/pld: 0.961 [0.922, 1.002]
+Arabic (30 prompts, news; plain reply in Arabic script: n/a; mean prompt 0 tokens)
+   pld       1.60x [1.51, 1.71]   tau 1.73   drafts 5.05   plain 28%   identical 3%
+   sssd64    1.41x [1.33, 1.50]   tau 1.98   drafts 50.23   plain 6%   identical 0%
+   ours      1.56x [1.48, 1.66]   tau 1.95   drafts 32.77   plain 3%   identical 0%
+   ratio ours/sssd64: 1.107 [1.067, 1.150]
+   ratio ours/pld: 0.973 [0.935, 1.017]
+Thai (30 prompts, news; plain reply in Thai script: n/a; mean prompt 0 tokens)
+   pld       2.38x [2.21, 2.58]   tau 2.66   drafts 6.06   plain 13%   identical 3%
+   sssd64    2.34x [2.21, 2.50]   tau 3.44   drafts 49.11   plain 5%   identical 10%
+   ours      2.60x [2.46, 2.76]   tau 3.46   drafts 34.15   plain 1%   identical 0%
+   ratio ours/sssd64: 1.111 [1.063, 1.158]
+   ratio ours/pld: 1.092 [1.022, 1.154]
+Japanese (30 prompts, news; plain reply in Japanese script: n/a; mean prompt 0 tokens)
+   pld       1.90x [1.80, 2.01]   tau 2.08   drafts 5.35   plain 23%   identical 0%
+   sssd64    1.68x [1.60, 1.77]   tau 2.42   drafts 51.35   plain 2%   identical 0%
+   ours      1.84x [1.77, 1.92]   tau 2.30   drafts 30.58   plain 3%   identical 0%
+   ratio ours/sssd64: 1.092 [1.050, 1.132]
+   ratio ours/pld: 0.966 [0.927, 1.007]
+Korean (30 prompts, news; plain reply in Korean script: n/a; mean prompt 0 tokens)
+   pld       1.88x [1.78, 2.00]   tau 2.03   drafts 4.97   plain 29%   identical 0%
+   sssd64    1.72x [1.60, 1.87]   tau 2.51   drafts 52.82   plain 1%   identical 0%
+   ours      1.93x [1.81, 2.08]   tau 2.54   drafts 37.41   plain 0%   identical 0%
+   ratio ours/sssd64: 1.120 [1.055, 1.195]
+   ratio ours/pld: 1.023 [0.969, 1.074]
+Vietnamese (30 prompts, news; plain reply in Vietnamese script: n/a; mean prompt 0 tokens)
+   pld       1.82x [1.73, 1.92]   tau 1.97   drafts 5.26   plain 25%   identical 0%
+   sssd64    1.58x [1.50, 1.66]   tau 2.30   drafts 54.58   plain 1%   identical 0%
+   ours      1.73x [1.65, 1.81]   tau 2.20   drafts 33.38   plain 1%   identical 0%
+   ratio ours/sssd64: 1.095 [1.072, 1.119]
+   ratio ours/pld: 0.951 [0.913, 0.988]
+
+PHASE chat
+English (26 prompts, chat; plain reply in English script: n/a; mean prompt 0 tokens)
+   pld       1.11x [1.03, 1.23]   tau 1.19   drafts 2.79   plain 60%   identical 23%
+   sssd64    1.12x [1.03, 1.25]   tau 1.40   drafts 40.81   plain 22%   identical 35%
+   ours      1.21x [1.12, 1.36]   tau 1.42   drafts 24.64   plain 21%   identical 46%
+   ratio ours/sssd64: 1.087 [1.061, 1.112]
+   ratio ours/pld: 1.093 [1.041, 1.146]
+Russian (24 prompts, chat; plain reply in Russian script: n/a; mean prompt 0 tokens)
+   pld       1.19x [1.08, 1.37]   tau 1.28   drafts 1.92   plain 72%   identical 38%
+   sssd64    1.53x [1.35, 1.85]   tau 2.07   drafts 51.10   plain 6%   identical 42%
+   ours      1.79x [1.50, 2.28]   tau 2.19   drafts 31.56   plain 5%   identical 46%
+   ratio ours/sssd64: 1.170 [1.035, 1.451]
+   ratio ours/pld: 1.497 [1.270, 1.924]
+Arabic (26 prompts, chat; plain reply in Arabic script: n/a; mean prompt 0 tokens)
+   pld       1.21x [1.13, 1.32]   tau 1.29   drafts 2.48   plain 64%   identical 35%
+   sssd64    1.33x [1.22, 1.51]   tau 1.82   drafts 50.05   plain 5%   identical 31%
+   ours      1.53x [1.37, 1.74]   tau 1.88   drafts 31.83   plain 5%   identical 31%
+   ratio ours/sssd64: 1.147 [1.059, 1.237]
+   ratio ours/pld: 1.265 [1.144, 1.384]
+Thai (29 prompts, chat; plain reply in Thai script: n/a; mean prompt 0 tokens)
+   pld       1.38x [1.24, 1.57]   tau 1.47   drafts 3.02   plain 56%   identical 14%
+   sssd64    2.08x [1.81, 2.41]   tau 2.97   drafts 52.25   plain 3%   identical 17%
+   ours      2.41x [2.14, 2.75]   tau 3.00   drafts 32.29   plain 2%   identical 3%
+   ratio ours/sssd64: 1.158 [1.071, 1.255]
+   ratio ours/pld: 1.745 [1.547, 1.982]
+Japanese (25 prompts, chat; plain reply in Japanese script: n/a; mean prompt 0 tokens)
+   pld       1.30x [1.21, 1.44]   tau 1.38   drafts 3.47   plain 50%   identical 20%
+   sssd64    1.45x [1.34, 1.58]   tau 2.05   drafts 51.45   plain 7%   identical 16%
+   ours      1.61x [1.49, 1.75]   tau 1.95   drafts 29.82   plain 6%   identical 24%
+   ratio ours/sssd64: 1.112 [1.062, 1.160]
+   ratio ours/pld: 1.241 [1.109, 1.336]
+Korean (29 prompts, chat; plain reply in Korean script: n/a; mean prompt 0 tokens)
+   pld       1.30x [1.17, 1.45]   tau 1.39   drafts 2.39   plain 66%   identical 17%
+   sssd64    1.60x [1.39, 1.86]   tau 2.26   drafts 53.69   plain 1%   identical 21%
+   ours      1.87x [1.60, 2.24]   tau 2.40   drafts 36.88   plain 1%   identical 21%
+   ratio ours/sssd64: 1.164 [1.095, 1.263]
+   ratio ours/pld: 1.436 [1.264, 1.705]
+Vietnamese (29 prompts, chat; plain reply in Vietnamese script: n/a; mean prompt 0 tokens)
+   pld       1.23x [1.17, 1.30]   tau 1.30   drafts 2.32   plain 66%   identical 28%
+   sssd64    1.37x [1.30, 1.46]   tau 1.93   drafts 54.47   plain 3%   identical 31%
+   ours      1.55x [1.47, 1.64]   tau 1.89   drafts 32.88   plain 3%   identical 24%
+   ratio ours/sssd64: 1.127 [1.075, 1.181]
+   ratio ours/pld: 1.262 [1.202, 1.322]
+
+FLOOR: below 0.97x in none -> PASS
+OURS >= EQUAL BUDGET (chat): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+OURS KEEPS NEWS (news): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+SAMPLING KEEPS GAIN (geomean NE chat ours 1.770x >= 1.3x) -> PASS
+GEOMEAN news over NE languages: pld 1.898x, sssd64 1.700x, ours 1.884x
+GEOMEAN chat over NE languages: pld 1.267x, sssd64 1.544x, ours 1.770x

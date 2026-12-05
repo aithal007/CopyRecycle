@@ -1,0 +1,111 @@
+Exp32 sample (world): qwen3-4b fp16 on Tesla T4 x 1; separate TR matrix per variant; sampling T=0.7 top-p 0.8 top-k 20.
+[world] target qwen3-4b; corpus answers per language: {'English': 400, 'Russian': 400, 'Arabic': 400, 'Thai': 400, 'Japanese': 400, 'Korean': 400, 'Vietnamese': 400}; variants ['sssd64', 'ours', 'goose', 'ours_g']; budget 64
+
+PHASE news
+English (30 prompts, news; plain reply in English script: n/a; mean prompt 0 tokens)
+   sssd64    1.35x [1.28, 1.43]   tau 1.67   drafts 43.93   plain 15%   identical 3%
+   ours      1.36x [1.28, 1.45]   tau 1.64   drafts 27.27   plain 15%   identical 0%
+   goose     1.71x [1.63, 1.81]   tau 2.28   drafts 57.14   plain 10%   identical 3%
+   ours_g    1.67x [1.58, 1.76]   tau 2.25   drafts 54.84   plain 10%   identical 0%
+   ratio ours_g/goose: 0.976 [0.944, 1.006]
+   ratio ours_g/ours: 1.229 [1.186, 1.272]
+Russian (30 prompts, news; plain reply in Russian script: n/a; mean prompt 0 tokens)
+   sssd64    1.76x [1.67, 1.86]   tau 2.31   drafts 52.20   plain 3%   identical 3%
+   ours      1.87x [1.77, 1.96]   tau 2.28   drafts 32.79   plain 3%   identical 0%
+   goose     2.16x [2.02, 2.31]   tau 2.98   drafts 60.72   plain 4%   identical 3%
+   ours_g    2.16x [2.05, 2.28]   tau 2.96   drafts 59.61   plain 2%   identical 0%
+   ratio ours_g/goose: 0.998 [0.948, 1.052]
+   ratio ours_g/ours: 1.158 [1.110, 1.201]
+Arabic (30 prompts, news; plain reply in Arabic script: n/a; mean prompt 0 tokens)
+   sssd64    1.53x [1.45, 1.64]   tau 1.98   drafts 50.23   plain 6%   identical 0%
+   ours      1.60x [1.51, 1.71]   tau 1.95   drafts 32.77   plain 3%   identical 0%
+   goose     1.91x [1.81, 2.04]   tau 2.60   drafts 61.51   plain 3%   identical 0%
+   ours_g    1.96x [1.84, 2.12]   tau 2.71   drafts 59.50   plain 2%   identical 0%
+   ratio ours_g/goose: 1.027 [0.976, 1.084]
+   ratio ours_g/ours: 1.228 [1.172, 1.285]
+Thai (30 prompts, news; plain reply in Thai script: n/a; mean prompt 0 tokens)
+   sssd64    2.58x [2.43, 2.76]   tau 3.44   drafts 49.11   plain 5%   identical 10%
+   ours      2.73x [2.58, 2.91]   tau 3.46   drafts 34.15   plain 1%   identical 0%
+   goose     2.80x [2.61, 3.01]   tau 4.03   drafts 62.64   plain 1%   identical 0%
+   ours_g    3.02x [2.81, 3.27]   tau 4.36   drafts 61.44   plain 0%   identical 0%
+   ratio ours_g/goose: 1.080 [1.007, 1.164]
+   ratio ours_g/ours: 1.108 [1.042, 1.172]
+Japanese (30 prompts, news; plain reply in Japanese script: n/a; mean prompt 0 tokens)
+   sssd64    1.86x [1.76, 1.95]   tau 2.42   drafts 51.35   plain 2%   identical 0%
+   ours      1.90x [1.83, 1.99]   tau 2.30   drafts 30.58   plain 3%   identical 0%
+   goose     2.41x [2.27, 2.57]   tau 3.36   drafts 61.33   plain 3%   identical 0%
+   ours_g    2.40x [2.27, 2.55]   tau 3.36   drafts 59.46   plain 1%   identical 3%
+   ratio ours_g/goose: 0.998 [0.936, 1.068]
+   ratio ours_g/ours: 1.262 [1.197, 1.334]
+Korean (30 prompts, news; plain reply in Korean script: n/a; mean prompt 0 tokens)
+   sssd64    1.91x [1.78, 2.07]   tau 2.51   drafts 52.82   plain 1%   identical 0%
+   ours      2.02x [1.89, 2.19]   tau 2.54   drafts 37.41   plain 0%   identical 0%
+   goose     2.39x [2.21, 2.59]   tau 3.29   drafts 62.08   plain 2%   identical 0%
+   ours_g    2.39x [2.25, 2.56]   tau 3.31   drafts 59.73   plain 0%   identical 0%
+   ratio ours_g/goose: 1.002 [0.955, 1.050]
+   ratio ours_g/ours: 1.182 [1.133, 1.229]
+Vietnamese (30 prompts, news; plain reply in Vietnamese script: n/a; mean prompt 0 tokens)
+   sssd64    1.73x [1.65, 1.82]   tau 2.30   drafts 54.58   plain 1%   identical 0%
+   ours      1.76x [1.68, 1.85]   tau 2.20   drafts 33.38   plain 1%   identical 0%
+   goose     2.25x [2.15, 2.35]   tau 3.12   drafts 62.65   plain 1%   identical 0%
+   ours_g    2.26x [2.17, 2.36]   tau 3.17   drafts 60.02   plain 0%   identical 0%
+   ratio ours_g/goose: 1.006 [0.970, 1.042]
+   ratio ours_g/ours: 1.284 [1.238, 1.331]
+
+PHASE chat
+English (26 prompts, chat; plain reply in English script: n/a; mean prompt 0 tokens)
+   sssd64    1.16x [1.07, 1.31]   tau 1.40   drafts 40.81   plain 22%   identical 35%
+   ours      1.22x [1.12, 1.39]   tau 1.42   drafts 24.64   plain 21%   identical 46%
+   goose     1.59x [1.46, 1.77]   tau 2.06   drafts 55.83   plain 12%   identical 42%
+   ours_g    1.48x [1.36, 1.63]   tau 1.91   drafts 50.06   plain 12%   identical 27%
+   ratio ours_g/goose: 0.929 [0.876, 0.984]
+   ratio ours_g/ours: 1.209 [1.131, 1.288]
+Russian (24 prompts, chat; plain reply in Russian script: n/a; mean prompt 0 tokens)
+   sssd64    1.63x [1.44, 1.97]   tau 2.07   drafts 51.10   plain 6%   identical 42%
+   ours      1.80x [1.52, 2.28]   tau 2.19   drafts 31.56   plain 5%   identical 46%
+   goose     1.66x [1.48, 1.88]   tau 2.21   drafts 61.24   plain 3%   identical 38%
+   ours_g    1.94x [1.66, 2.41]   tau 2.55   drafts 56.70   plain 2%   identical 33%
+   ratio ours_g/goose: 1.167 [1.021, 1.397]
+   ratio ours_g/ours: 1.074 [0.928, 1.239]
+Arabic (26 prompts, chat; plain reply in Arabic script: n/a; mean prompt 0 tokens)
+   sssd64    1.45x [1.33, 1.65]   tau 1.82   drafts 50.05   plain 5%   identical 31%
+   ours      1.57x [1.41, 1.79]   tau 1.88   drafts 31.83   plain 5%   identical 31%
+   goose     1.63x [1.49, 1.81]   tau 2.15   drafts 61.14   plain 3%   identical 19%
+   ours_g    1.80x [1.61, 2.07]   tau 2.41   drafts 57.06   plain 2%   identical 27%
+   ratio ours_g/goose: 1.104 [0.990, 1.248]
+   ratio ours_g/ours: 1.151 [1.063, 1.234]
+Thai (29 prompts, chat; plain reply in Thai script: n/a; mean prompt 0 tokens)
+   sssd64    2.26x [1.98, 2.63]   tau 2.97   drafts 52.25   plain 3%   identical 17%
+   ours      2.43x [2.15, 2.77]   tau 3.00   drafts 32.29   plain 2%   identical 3%
+   goose     1.72x [1.58, 1.90]   tau 2.32   drafts 62.17   plain 1%   identical 3%
+   ours_g    2.48x [2.19, 2.81]   tau 3.41   drafts 58.72   plain 2%   identical 10%
+   ratio ours_g/goose: 1.440 [1.311, 1.595]
+   ratio ours_g/ours: 1.020 [0.937, 1.099]
+Japanese (25 prompts, chat; plain reply in Japanese script: n/a; mean prompt 0 tokens)
+   sssd64    1.59x [1.45, 1.73]   tau 2.05   drafts 51.45   plain 7%   identical 16%
+   ours      1.65x [1.51, 1.81]   tau 1.95   drafts 29.82   plain 6%   identical 24%
+   goose     1.73x [1.65, 1.85]   tau 2.30   drafts 61.55   plain 2%   identical 24%
+   ours_g    1.92x [1.73, 2.12]   tau 2.52   drafts 55.75   plain 3%   identical 24%
+   ratio ours_g/goose: 1.106 [1.010, 1.206]
+   ratio ours_g/ours: 1.162 [1.097, 1.240]
+Korean (29 prompts, chat; plain reply in Korean script: n/a; mean prompt 0 tokens)
+   sssd64    1.77x [1.52, 2.06]   tau 2.26   drafts 53.69   plain 1%   identical 21%
+   ours      1.93x [1.65, 2.32]   tau 2.40   drafts 36.88   plain 1%   identical 21%
+   goose     1.88x [1.72, 2.06]   tau 2.51   drafts 62.24   plain 2%   identical 17%
+   ours_g    2.18x [1.92, 2.52]   tau 2.92   drafts 57.62   plain 0%   identical 21%
+   ratio ours_g/goose: 1.156 [1.038, 1.316]
+   ratio ours_g/ours: 1.125 [0.984, 1.246]
+Vietnamese (29 prompts, chat; plain reply in Vietnamese script: n/a; mean prompt 0 tokens)
+   sssd64    1.49x [1.40, 1.58]   tau 1.93   drafts 54.47   plain 3%   identical 31%
+   ours      1.56x [1.48, 1.65]   tau 1.89   drafts 32.88   plain 3%   identical 24%
+   goose     1.72x [1.65, 1.83]   tau 2.29   drafts 62.18   plain 2%   identical 17%
+   ours_g    1.77x [1.68, 1.86]   tau 2.32   drafts 54.66   plain 2%   identical 24%
+   ratio ours_g/goose: 1.028 [0.968, 1.082]
+   ratio ours_g/ours: 1.135 [1.091, 1.177]
+
+OURS_G >= GOOSE (news, ours_g >= 0.98 x goose): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+OURS_G >= GOOSE (chat): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+OURS_G >= OURS (chat, ours_g >= 0.98 x ours): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+FLOOR: below 0.97x in none -> PASS
+GEOMEAN news: sssd64 1.870x, ours 1.952x, goose 2.305x, ours_g 2.346x
+GEOMEAN chat: sssd64 1.680x, ours 1.801x, goose 1.724x, ours_g 1.999x

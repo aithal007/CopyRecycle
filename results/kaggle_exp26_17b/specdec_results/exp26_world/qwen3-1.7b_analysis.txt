@@ -1,0 +1,177 @@
+Exp26 (world): qwen3-1.7b fp16 on Tesla T4; drafters ['eagle3', 'pld', 'sssd64', 'ours']; greedy, 128 new tokens.
+[world] target Qwen/Qwen3-1.7B, stock head AngelSlim/Qwen3-1.7B_eagle3 (published, untouched); retrieval drafters use no corpus (prompt, reply and previous replies of the language only)
+
+PHASE news
+English (30 prompts, news; plain reply in English script: n/a; mean prompt 346 tokens)
+   eagle3    1.25x [1.21, 1.29]   tau 1.82   drafts 7.00   plain 0%   identical 93%
+   pld       1.32x [1.26, 1.39]   tau 1.42   drafts 5.04   plain 28%   identical 90%
+   sssd64    1.50x [1.43, 1.57]   tau 1.64   drafts 40.30   plain 23%   identical 90%
+   ours      1.47x [1.40, 1.54]   tau 1.61   drafts 24.76   plain 23%   identical 90%
+   ratio ours/sssd64: 0.979 [0.965, 0.992]
+   ratio pld/eagle3: 1.061 [1.012, 1.109]
+Russian (30 prompts, news; plain reply in Russian script: n/a; mean prompt 348 tokens)
+   eagle3    0.76x [0.74, 0.77]   tau 1.10   drafts 7.00   plain 0%   identical 93%
+   pld       2.02x [1.90, 2.17]   tau 2.21   drafts 4.86   plain 31%   identical 93%
+   sssd64    2.37x [2.19, 2.57]   tau 2.67   drafts 42.57   plain 19%   identical 97%
+   ours      2.31x [2.16, 2.51]   tau 2.62   drafts 26.42   plain 19%   identical 93%
+   ratio ours/sssd64: 0.977 [0.967, 0.988]
+   ratio pld/eagle3: 2.664 [2.479, 2.882]
+Arabic (30 prompts, news; plain reply in Arabic script: n/a; mean prompt 352 tokens)
+   eagle3    0.73x [0.72, 0.74]   tau 1.05   drafts 7.00   plain 0%   identical 87%
+   pld       1.82x [1.71, 1.96]   tau 1.98   drafts 5.22   plain 25%   identical 93%
+   sssd64    2.11x [1.97, 2.28]   tau 2.36   drafts 46.72   plain 14%   identical 93%
+   ours      2.08x [1.96, 2.25]   tau 2.32   drafts 28.46   plain 13%   identical 90%
+   ratio ours/sssd64: 0.989 [0.975, 1.003]
+   ratio pld/eagle3: 2.494 [2.343, 2.691]
+Korean (29 prompts, news; plain reply in Korean script: n/a; mean prompt 352 tokens)
+   eagle3    0.94x [0.93, 0.96]   tau 1.37   drafts 7.00   plain 0%   identical 100%
+   pld       2.16x [2.04, 2.30]   tau 2.36   drafts 5.31   plain 24%   identical 100%
+   sssd64    2.62x [2.46, 2.81]   tau 2.97   drafts 48.03   plain 10%   identical 100%
+   ours      2.62x [2.48, 2.79]   tau 2.92   drafts 30.11   plain 10%   identical 93%
+   ratio ours/sssd64: 1.000 [0.984, 1.014]
+   ratio pld/eagle3: 2.300 [2.180, 2.427]
+Vietnamese (30 prompts, news; plain reply in Vietnamese script: n/a; mean prompt 350 tokens)
+   eagle3    0.84x [0.82, 0.86]   tau 1.22   drafts 7.00   plain 0%   identical 83%
+   pld       1.90x [1.79, 2.04]   tau 2.06   drafts 5.40   plain 23%   identical 87%
+   sssd64    2.26x [2.09, 2.45]   tau 2.48   drafts 47.81   plain 10%   identical 77%
+   ours      2.20x [2.05, 2.39]   tau 2.42   drafts 29.34   plain 10%   identical 90%
+   ratio ours/sssd64: 0.974 [0.963, 0.987]
+   ratio pld/eagle3: 2.252 [2.120, 2.393]
+Turkish (30 prompts, news; plain reply in Turkish script: n/a; mean prompt 351 tokens)
+   eagle3    1.01x [0.98, 1.04]   tau 1.46   drafts 7.00   plain 0%   identical 87%
+   pld       2.14x [2.00, 2.32]   tau 2.33   drafts 5.12   plain 27%   identical 93%
+   sssd64    2.67x [2.46, 2.95]   tau 2.99   drafts 44.92   plain 13%   identical 83%
+   ours      2.66x [2.47, 2.91]   tau 2.97   drafts 28.77   plain 13%   identical 93%
+   ratio ours/sssd64: 0.996 [0.974, 1.019]
+   ratio pld/eagle3: 2.127 [2.003, 2.272]
+Swahili (30 prompts, news; plain reply in Swahili script: n/a; mean prompt 354 tokens)
+   eagle3    1.44x [1.39, 1.48]   tau 2.14   drafts 7.00   plain 0%   identical 97%
+   pld       4.90x [4.53, 5.28]   tau 5.60   drafts 6.51   plain 6%   identical 93%
+   sssd64    9.64x [8.47, 11.18]   tau 13.14   drafts 44.26   plain 3%   identical 97%
+   ours      9.06x [7.96, 10.49]   tau 12.52   drafts 32.50   plain 2%   identical 93%
+   ratio ours/sssd64: 0.940 [0.901, 0.985]
+   ratio pld/eagle3: 3.413 [3.146, 3.697]
+Ukrainian (30 prompts, news; plain reply in Ukrainian script: n/a; mean prompt 352 tokens)
+   eagle3    0.74x [0.73, 0.75]   tau 1.07   drafts 7.00   plain 0%   identical 97%
+   pld       2.30x [2.12, 2.52]   tau 2.50   drafts 5.72   plain 18%   identical 97%
+   sssd64    3.16x [2.90, 3.47]   tau 3.59   drafts 48.29   plain 9%   identical 100%
+   ours      3.10x [2.84, 3.40]   tau 3.55   drafts 30.72   plain 9%   identical 97%
+   ratio ours/sssd64: 0.980 [0.966, 0.994]
+   ratio pld/eagle3: 3.107 [2.865, 3.415]
+Amharic (30 prompts, news; plain reply in Amharic script: n/a; mean prompt 354 tokens)
+   eagle3    0.81x [0.80, 0.83]   tau 1.18   drafts 7.00   plain 0%   identical 97%
+   pld       5.07x [4.67, 5.54]   tau 5.78   drafts 6.78   plain 3%   identical 97%
+   sssd64    10.18x [8.70, 12.00]   tau 13.86   drafts 43.85   plain 2%   identical 97%
+   ours      9.91x [8.61, 11.57]   tau 13.61   drafts 35.86   plain 2%   identical 97%
+   ratio ours/sssd64: 0.973 [0.938, 1.018]
+   ratio pld/eagle3: 6.226 [5.747, 6.776]
+Thai (30 prompts, news; plain reply in Thai script: n/a; mean prompt 352 tokens)
+   eagle3    0.74x [0.73, 0.75]   tau 1.07   drafts 7.00   plain 0%   identical 100%
+   pld       2.64x [2.44, 2.91]   tau 2.92   drafts 6.11   plain 13%   identical 100%
+   sssd64    3.55x [3.24, 4.00]   tau 4.16   drafts 50.07   plain 5%   identical 97%
+   ours      3.45x [3.16, 3.87]   tau 3.99   drafts 31.44   plain 5%   identical 100%
+   ratio ours/sssd64: 0.972 [0.954, 0.988]
+   ratio pld/eagle3: 3.565 [3.302, 3.899]
+Japanese (30 prompts, news; plain reply in Japanese script: n/a; mean prompt 352 tokens)
+   eagle3    0.76x [0.75, 0.77]   tau 1.10   drafts 7.00   plain 0%   identical 93%
+   pld       1.96x [1.86, 2.07]   tau 2.13   drafts 5.45   plain 22%   identical 90%
+   sssd64    2.26x [2.14, 2.39]   tau 2.52   drafts 44.73   plain 14%   identical 97%
+   ours      2.24x [2.12, 2.37]   tau 2.47   drafts 27.22   plain 13%   identical 93%
+   ratio ours/sssd64: 0.992 [0.983, 1.001]
+   ratio pld/eagle3: 2.579 [2.463, 2.713]
+
+  PER WORD news English: tokens/word 1.29, target calls/word plain 1.29 eagle3 0.69 pld 0.88 sssd64 0.77 ours 0.79 | speedup eagle3 1.25 pld 1.32 sssd64 1.50 ours 1.47
+  PER WORD news Russian: tokens/word 2.58, target calls/word plain 2.58 eagle3 2.32 pld 1.16 sssd64 0.97 ours 0.99 | speedup eagle3 0.76 pld 2.02 sssd64 2.37 ours 2.31
+  PER WORD news Arabic: tokens/word 2.36, target calls/word plain 2.36 eagle3 2.22 pld 1.19 sssd64 1.00 ours 1.02 | speedup eagle3 0.73 pld 1.82 sssd64 2.11 ours 2.08
+  PER WORD news Korean: tokens/word 3.11, target calls/word plain 3.11 eagle3 2.26 pld 1.31 sssd64 1.05 ours 1.07 | speedup eagle3 0.94 pld 2.16 sssd64 2.62 ours 2.62
+  PER WORD news Vietnamese: tokens/word 1.29, target calls/word plain 1.29 eagle3 1.05 pld 0.62 sssd64 0.52 ours 0.53 | speedup eagle3 0.84 pld 1.90 sssd64 2.26 ours 2.20
+  PER WORD news Turkish: tokens/word 2.71, target calls/word plain 2.71 eagle3 1.85 pld 1.16 sssd64 0.91 ours 0.92 | speedup eagle3 1.01 pld 2.14 sssd64 2.67 ours 2.66
+  PER WORD news Swahili: tokens/word 2.42, target calls/word plain 2.42 eagle3 1.13 pld 0.44 sssd64 0.20 ours 0.21 | speedup eagle3 1.44 pld 4.90 sssd64 9.64 ours 9.06
+  PER WORD news Ukrainian: tokens/word 3.75, target calls/word plain 3.75 eagle3 3.49 pld 1.50 sssd64 1.06 ours 1.08 | speedup eagle3 0.74 pld 2.30 sssd64 3.16 ours 3.10
+  PER WORD news Amharic: tokens/word 6.39, target calls/word plain 6.39 eagle3 5.36 pld 1.11 sssd64 0.50 ours 0.51 | speedup eagle3 0.81 pld 5.07 sssd64 10.18 ours 9.91
+  PER WORD news Thai: tokens/word 14.37, target calls/word plain 14.37 eagle3 13.32 pld 4.97 sssd64 3.54 ours 3.68 | speedup eagle3 0.74 pld 2.64 sssd64 3.55 ours 3.45
+  PER WORD news Japanese: tokens/word 108.77, target calls/word plain 108.77 eagle3 98.00 pld 50.77 sssd64 43.10 ours 43.87 | speedup eagle3 0.76 pld 1.96 sssd64 2.26 ours 2.24
+
+PHASE translation
+Russian|tr (20 prompts, translation; plain reply in Russian|tr script: n/a; mean prompt 161 tokens)
+   eagle3    0.79x [0.75, 0.87]   tau 1.15   drafts 7.00   plain 0%   identical 75%
+   pld       1.03x [0.97, 1.14]   tau 1.12   drafts 1.60   plain 77%   identical 80%
+   sssd64    1.13x [1.06, 1.27]   tau 1.22   drafts 31.25   plain 40%   identical 85%
+   ours      1.11x [1.04, 1.25]   tau 1.22   drafts 18.73   plain 40%   identical 75%
+   ratio ours/sssd64: 0.982 [0.971, 0.993]
+   ratio pld/eagle3: 1.295 [1.275, 1.319]
+Arabic|tr (20 prompts, translation; plain reply in Arabic|tr script: n/a; mean prompt 161 tokens)
+   eagle3    0.75x [0.74, 0.76]   tau 1.08   drafts 7.00   plain 0%   identical 75%
+   pld       1.02x [1.00, 1.05]   tau 1.10   drafts 1.96   plain 71%   identical 95%
+   sssd64    1.15x [1.12, 1.18]   tau 1.24   drafts 36.48   plain 33%   identical 80%
+   ours      1.13x [1.11, 1.16]   tau 1.23   drafts 20.85   plain 34%   identical 80%
+   ratio ours/sssd64: 0.988 [0.978, 0.997]
+   ratio pld/eagle3: 1.365 [1.339, 1.395]
+Korean|tr (20 prompts, translation; plain reply in Korean|tr script: n/a; mean prompt 161 tokens)
+   eagle3    0.83x [0.81, 0.86]   tau 1.21   drafts 7.00   plain 0%   identical 90%
+   pld       1.03x [1.01, 1.06]   tau 1.13   drafts 1.74   plain 75%   identical 95%
+   sssd64    1.18x [1.14, 1.23]   tau 1.28   drafts 35.29   plain 33%   identical 85%
+   ours      1.19x [1.15, 1.24]   tau 1.29   drafts 21.08   plain 33%   identical 90%
+   ratio ours/sssd64: 1.006 [0.993, 1.023]
+   ratio pld/eagle3: 1.242 [1.205, 1.276]
+Vietnamese|tr (20 prompts, translation; plain reply in Vietnamese|tr script: n/a; mean prompt 161 tokens)
+   eagle3    0.81x [0.79, 0.83]   tau 1.19   drafts 7.00   plain 0%   identical 85%
+   pld       1.09x [1.05, 1.12]   tau 1.19   drafts 2.03   plain 71%   identical 95%
+   sssd64    1.24x [1.19, 1.29]   tau 1.34   drafts 32.94   plain 36%   identical 85%
+   ours      1.22x [1.17, 1.27]   tau 1.34   drafts 19.90   plain 36%   identical 100%
+   ratio ours/sssd64: 0.983 [0.974, 0.994]
+   ratio pld/eagle3: 1.336 [1.309, 1.365]
+Turkish|tr (20 prompts, translation; plain reply in Turkish|tr script: n/a; mean prompt 161 tokens)
+   eagle3    0.80x [0.79, 0.82]   tau 1.17   drafts 7.00   plain 0%   identical 75%
+   pld       1.08x [1.05, 1.12]   tau 1.18   drafts 2.03   plain 70%   identical 80%
+   sssd64    1.25x [1.20, 1.31]   tau 1.35   drafts 31.12   plain 38%   identical 80%
+   ours      1.24x [1.18, 1.29]   tau 1.35   drafts 19.38   plain 38%   identical 85%
+   ratio ours/sssd64: 0.986 [0.976, 0.996]
+   ratio pld/eagle3: 1.346 [1.319, 1.375]
+Swahili|tr (20 prompts, translation; plain reply in Swahili|tr script: n/a; mean prompt 163 tokens)
+   eagle3    1.92x [1.67, 2.29]   tau 2.83   drafts 7.00   plain 0%   identical 95%
+   pld       3.71x [3.23, 4.22]   tau 4.08   drafts 4.90   plain 27%   identical 85%
+   sssd64    6.58x [5.61, 7.97]   tau 8.34   drafts 34.97   plain 14%   identical 95%
+   ours      6.12x [5.20, 7.40]   tau 7.72   drafts 25.17   plain 13%   identical 95%
+   ratio ours/sssd64: 0.929 [0.904, 0.952]
+   ratio pld/eagle3: 1.934 [1.709, 2.186]
+Ukrainian|tr (20 prompts, translation; plain reply in Ukrainian|tr script: n/a; mean prompt 161 tokens)
+   eagle3    0.75x [0.74, 0.77]   tau 1.08   drafts 7.00   plain 0%   identical 95%
+   pld       1.08x [1.03, 1.13]   tau 1.15   drafts 2.50   plain 63%   identical 100%
+   sssd64    1.37x [1.31, 1.46]   tau 1.50   drafts 39.56   plain 27%   identical 90%
+   ours      1.34x [1.27, 1.43]   tau 1.46   drafts 23.41   plain 27%   identical 95%
+   ratio ours/sssd64: 0.973 [0.956, 0.988]
+   ratio pld/eagle3: 1.434 [1.368, 1.528]
+Amharic|tr (20 prompts, translation; plain reply in Amharic|tr script: n/a; mean prompt 163 tokens)
+   eagle3    0.87x [0.79, 0.98]   tau 1.26   drafts 7.00   plain 0%   identical 100%
+   pld       2.12x [1.70, 2.81]   tau 2.33   drafts 4.82   plain 29%   identical 100%
+   sssd64    3.22x [2.41, 4.61]   tau 3.94   drafts 39.09   plain 20%   identical 95%
+   ours      3.04x [2.29, 4.40]   tau 3.77   drafts 26.23   plain 19%   identical 95%
+   ratio ours/sssd64: 0.946 [0.917, 0.975]
+   ratio pld/eagle3: 2.441 [2.036, 3.063]
+Thai|tr (20 prompts, translation; plain reply in Thai|tr script: n/a; mean prompt 161 tokens)
+   eagle3    0.75x [0.73, 0.77]   tau 1.08   drafts 7.00   plain 0%   identical 85%
+   pld       1.08x [1.06, 1.11]   tau 1.18   drafts 2.48   plain 64%   identical 95%
+   sssd64    1.45x [1.37, 1.52]   tau 1.60   drafts 42.42   plain 22%   identical 90%
+   ours      1.45x [1.38, 1.54]   tau 1.57   drafts 24.81   plain 22%   identical 85%
+   ratio ours/sssd64: 1.007 [0.992, 1.022]
+   ratio pld/eagle3: 1.447 [1.404, 1.491]
+Japanese|tr (20 prompts, translation; plain reply in Japanese|tr script: n/a; mean prompt 161 tokens)
+   eagle3    0.75x [0.73, 0.77]   tau 1.09   drafts 7.00   plain 0%   identical 80%
+   pld       1.06x [1.01, 1.15]   tau 1.16   drafts 1.83   plain 73%   identical 80%
+   sssd64    1.18x [1.12, 1.30]   tau 1.29   drafts 30.65   plain 41%   identical 90%
+   ours      1.19x [1.12, 1.31]   tau 1.28   drafts 17.92   plain 42%   identical 80%
+   ratio ours/sssd64: 1.001 [0.988, 1.012]
+   ratio pld/eagle3: 1.416 [1.349, 1.534]
+
+  PER WORD translation Russian|tr: tokens/word 2.37, target calls/word plain 2.37 eagle3 2.04 pld 2.09 sssd64 1.93 ours 1.94 | speedup eagle3 0.79 pld 1.03 sssd64 1.13 ours 1.11
+  PER WORD translation Arabic|tr: tokens/word 2.32, target calls/word plain 2.32 eagle3 2.14 pld 2.10 sssd64 1.86 ours 1.88 | speedup eagle3 0.75 pld 1.02 sssd64 1.15 ours 1.13
+  PER WORD translation Korean|tr: tokens/word 3.10, target calls/word plain 3.10 eagle3 2.55 pld 2.74 sssd64 2.41 ours 2.40 | speedup eagle3 0.83 pld 1.03 sssd64 1.18 ours 1.19
+  PER WORD translation Vietnamese|tr: tokens/word 1.29, target calls/word plain 1.29 eagle3 1.08 pld 1.09 sssd64 0.96 ours 0.97 | speedup eagle3 0.81 pld 1.09 sssd64 1.24 ours 1.22
+  PER WORD translation Turkish|tr: tokens/word 2.53, target calls/word plain 2.53 eagle3 2.15 pld 2.13 sssd64 1.88 ours 1.88 | speedup eagle3 0.80 pld 1.08 sssd64 1.25 ours 1.24
+  PER WORD translation Swahili|tr: tokens/word 2.19, target calls/word plain 2.19 eagle3 0.78 pld 0.54 sssd64 0.29 ours 0.31 | speedup eagle3 1.92 pld 3.71 sssd64 6.58 ours 6.12
+  PER WORD translation Ukrainian|tr: tokens/word 3.66, target calls/word plain 3.66 eagle3 3.37 pld 3.15 sssd64 2.46 ours 2.52 | speedup eagle3 0.75 pld 1.08 sssd64 1.37 ours 1.34
+  PER WORD translation Amharic|tr: tokens/word 5.00, target calls/word plain 5.00 eagle3 3.94 pld 2.17 sssd64 1.39 ours 1.48 | speedup eagle3 0.87 pld 2.12 sssd64 3.22 ours 3.04
+  PER WORD translation Thai|tr: tokens/word 9.55, target calls/word plain 9.55 eagle3 8.75 pld 8.08 sssd64 6.00 ours 6.09 | speedup eagle3 0.75 pld 1.08 sssd64 1.45 ours 1.45
+  PER WORD translation Japanese|tr: tokens/word 59.53, target calls/word plain 59.53 eagle3 54.33 pld 51.33 sssd64 46.12 ours 46.37 | speedup eagle3 0.75 pld 1.06 sssd64 1.18 ours 1.19
+

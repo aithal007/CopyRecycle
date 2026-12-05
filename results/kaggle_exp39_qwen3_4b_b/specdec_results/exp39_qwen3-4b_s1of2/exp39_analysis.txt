@@ -1,0 +1,230 @@
+Exp39 ladder: folders ['/kaggle/working/specdec_results/exp39_qwen3-4b_s1of2']; analysed on Tesla T4
+
+SB|writing (10 prompts, ladder; plain reply in SB|writing script: n/a; mean prompt 74 tokens)
+   goose_off 1.55x [1.47, 1.67]   tau 1.70   drafts 35.24   plain 0%   identical 90%
+   tr        1.72x [1.66, 1.81]   tau 2.03   drafts 53.28   plain 16%   identical 100%
+   L0        1.54x [1.46, 1.64]   tau 1.67   drafts 34.71   plain 22%   identical 100%
+   L1        1.48x [1.38, 1.62]   tau 1.68   drafts 36.75   plain 26%   identical 100%
+   L2        1.49x [1.41, 1.60]   tau 1.79   drafts 52.63   plain 17%   identical 100%
+   L3        1.56x [1.47, 1.71]   tau 1.80   drafts 50.83   plain 18%   identical 100%
+   L4        1.54x [1.44, 1.67]   tau 1.78   drafts 49.99   plain 19%   identical 90%
+   o_cm      1.55x [1.47, 1.67]   tau 1.76   drafts 43.75   plain 22%   identical 100%
+   o_gtab    1.50x [1.40, 1.65]   tau 1.76   drafts 47.38   plain 23%   identical 100%
+   o_gbld    1.49x [1.41, 1.62]   tau 1.71   drafts 46.56   plain 20%   identical 100%
+   ratio L4/goose_off: 0.991 [0.957, 1.027]
+   ratio L0/goose_off: 0.992 [0.954, 1.025]
+SB|roleplay (10 prompts, ladder; plain reply in SB|roleplay script: n/a; mean prompt 93 tokens)
+   goose_off 1.52x [1.33, 1.70]   tau 1.70   drafts 40.21   plain 0%   identical 100%
+   tr        1.72x [1.53, 1.89]   tau 2.10   drafts 55.94   plain 13%   identical 80%
+   L0        1.53x [1.36, 1.67]   tau 1.72   drafts 40.72   plain 16%   identical 90%
+   L1        1.42x [1.25, 1.58]   tau 1.63   drafts 43.01   plain 17%   identical 80%
+   L2        1.54x [1.36, 1.70]   tau 1.88   drafts 54.90   plain 14%   identical 90%
+   L3        1.51x [1.33, 1.64]   tau 1.78   drafts 53.18   plain 15%   identical 100%
+   L4        1.51x [1.34, 1.69]   tau 1.77   drafts 51.20   plain 18%   identical 80%
+   o_cm      1.56x [1.36, 1.74]   tau 1.79   drafts 44.80   plain 19%   identical 90%
+   o_gtab    1.49x [1.32, 1.65]   tau 1.79   drafts 52.24   plain 16%   identical 80%
+   o_gbld    1.55x [1.35, 1.70]   tau 1.78   drafts 48.89   plain 17%   identical 100%
+   ratio L4/goose_off: 0.995 [0.958, 1.039]
+   ratio L0/goose_off: 1.010 [0.977, 1.053]
+SB|coding (10 prompts, ladder; plain reply in SB|coding script: n/a; mean prompt 74 tokens)
+   goose_off 1.75x [1.57, 1.96]   tau 1.89   drafts 30.17   plain 0%   identical 90%
+   tr        2.08x [1.93, 2.26]   tau 2.55   drafts 56.37   plain 11%   identical 90%
+   L0        1.78x [1.59, 2.02]   tau 1.90   drafts 29.89   plain 17%   identical 90%
+   L1        1.71x [1.52, 1.96]   tau 1.93   drafts 36.23   plain 18%   identical 90%
+   L2        1.87x [1.71, 2.07]   tau 2.29   drafts 56.77   plain 11%   identical 90%
+   L3        2.00x [1.78, 2.26]   tau 2.33   drafts 54.62   plain 12%   identical 90%
+   L4        1.84x [1.67, 2.04]   tau 2.16   drafts 53.63   plain 12%   identical 90%
+   o_cm      2.00x [1.81, 2.22]   tau 2.28   drafts 50.40   plain 12%   identical 90%
+   o_gtab    1.83x [1.63, 2.11]   tau 2.16   drafts 51.58   plain 15%   identical 90%
+   o_gbld    1.88x [1.68, 2.11]   tau 2.15   drafts 49.74   plain 12%   identical 90%
+   ratio L4/goose_off: 1.055 [1.004, 1.109]
+   ratio L0/goose_off: 1.019 [0.978, 1.062]
+SB|humanities (10 prompts, ladder; plain reply in SB|humanities script: n/a; mean prompt 55 tokens)
+   goose_off 1.61x [1.52, 1.69]   tau 1.84   drafts 42.12   plain 0%   identical 70%
+   tr        1.71x [1.62, 1.77]   tau 2.08   drafts 56.69   plain 11%   identical 80%
+   L0        1.59x [1.48, 1.69]   tau 1.81   drafts 42.74   plain 16%   identical 100%
+   L1        1.52x [1.38, 1.62]   tau 1.77   drafts 44.52   plain 17%   identical 90%
+   L2        1.59x [1.48, 1.69]   tau 1.97   drafts 57.82   plain 10%   identical 90%
+   L3        1.64x [1.50, 1.76]   tau 1.95   drafts 54.21   plain 15%   identical 90%
+   L4        1.59x [1.48, 1.66]   tau 1.87   drafts 52.00   plain 17%   identical 100%
+   o_cm      1.63x [1.51, 1.71]   tau 1.88   drafts 48.73   plain 15%   identical 90%
+   o_gtab    1.53x [1.41, 1.61]   tau 1.85   drafts 52.04   plain 16%   identical 70%
+   o_gbld    1.63x [1.52, 1.71]   tau 1.90   drafts 51.17   plain 13%   identical 80%
+   ratio L4/goose_off: 0.984 [0.942, 1.015]
+   ratio L0/goose_off: 0.987 [0.947, 1.024]
+SB|summarization (10 prompts, ladder; plain reply in SB|summarization script: n/a; mean prompt 709 tokens)
+   goose_off 1.56x [1.50, 1.62]   tau 2.11   drafts 46.83   plain 0%   identical 100%
+   tr        1.69x [1.64, 1.74]   tau 2.50   drafts 62.45   plain 2%   identical 100%
+   L0        1.59x [1.51, 1.66]   tau 2.12   drafts 47.04   plain 4%   identical 100%
+   L1        1.61x [1.54, 1.70]   tau 2.27   drafts 55.01   plain 4%   identical 100%
+   L2        1.58x [1.50, 1.66]   tau 2.30   drafts 62.27   plain 3%   identical 90%
+   L3        1.61x [1.54, 1.68]   tau 2.25   drafts 60.63   plain 4%   identical 100%
+   L4        1.61x [1.55, 1.68]   tau 2.28   drafts 59.92   plain 4%   identical 100%
+   o_cm      1.68x [1.62, 1.76]   tau 2.30   drafts 53.55   plain 5%   identical 100%
+   o_gtab    1.57x [1.51, 1.64]   tau 2.21   drafts 58.79   plain 6%   identical 100%
+   o_gbld    1.60x [1.54, 1.66]   tau 2.16   drafts 53.29   plain 4%   identical 100%
+   ratio L4/goose_off: 1.033 [0.976, 1.088]
+   ratio L0/goose_off: 1.018 [0.974, 1.062]
+SB|math_reasoning (10 prompts, ladder; plain reply in SB|math_reasoning script: n/a; mean prompt 94 tokens)
+   goose_off 1.96x [1.83, 2.09]   tau 2.16   drafts 35.96   plain 0%   identical 100%
+   tr        2.14x [2.04, 2.21]   tau 2.78   drafts 62.11   plain 3%   identical 100%
+   L0        1.97x [1.82, 2.10]   tau 2.17   drafts 36.07   plain 4%   identical 100%
+   L1        1.92x [1.71, 2.05]   tau 2.22   drafts 45.00   plain 3%   identical 100%
+   L2        2.02x [1.90, 2.11]   tau 2.62   drafts 63.11   plain 1%   identical 100%
+   L3        2.07x [1.88, 2.20]   tau 2.51   drafts 61.10   plain 2%   identical 100%
+   L4        2.15x [1.99, 2.28]   tau 2.57   drafts 59.49   plain 3%   identical 100%
+   o_cm      2.15x [1.94, 2.31]   tau 2.52   drafts 55.54   plain 4%   identical 100%
+   o_gtab    1.97x [1.81, 2.06]   tau 2.36   drafts 58.85   plain 4%   identical 100%
+   o_gbld    2.09x [1.92, 2.21]   tau 2.44   drafts 53.02   plain 3%   identical 100%
+   ratio L4/goose_off: 1.099 [1.054, 1.143]
+   ratio L0/goose_off: 1.008 [0.953, 1.067]
+SB|rag (10 prompts, ladder; plain reply in SB|rag script: n/a; mean prompt 747 tokens)
+   goose_off 1.37x [1.22, 1.52]   tau 2.20   drafts 46.41   plain 0%   identical 100%
+   tr        1.48x [1.30, 1.63]   tau 2.56   drafts 61.75   plain 4%   identical 100%
+   L0        1.43x [1.28, 1.58]   tau 2.20   drafts 45.14   plain 8%   identical 100%
+   L1        1.49x [1.27, 1.71]   tau 2.43   drafts 50.94   plain 7%   identical 100%
+   L2        1.47x [1.30, 1.63]   tau 2.52   drafts 60.14   plain 6%   identical 100%
+   L3        1.46x [1.30, 1.60]   tau 2.35   drafts 58.69   plain 7%   identical 100%
+   L4        1.54x [1.35, 1.73]   tau 2.61   drafts 59.44   plain 5%   identical 100%
+   o_cm      1.49x [1.30, 1.69]   tau 2.39   drafts 53.73   plain 7%   identical 100%
+   o_gtab    1.46x [1.29, 1.64]   tau 2.41   drafts 58.20   plain 7%   identical 100%
+   o_gbld    1.50x [1.31, 1.67]   tau 2.43   drafts 52.70   plain 4%   identical 100%
+   ratio L4/goose_off: 1.124 [1.072, 1.167]
+   ratio L0/goose_off: 1.047 [0.979, 1.127]
+HumanEval (30 prompts, ladder; plain reply in HumanEval script: n/a; mean prompt 140 tokens)
+   goose_off 2.80x [2.39, 3.29]   tau 3.14   drafts 30.06   plain 0%   identical 100%
+   tr        2.33x [2.25, 2.41]   tau 3.13   drafts 63.81   plain 0%   identical 100%
+   L0        2.82x [2.40, 3.35]   tau 3.11   drafts 27.93   plain 3%   identical 100%
+   L1        2.71x [2.34, 3.15]   tau 3.17   drafts 37.67   plain 4%   identical 100%
+   L2        2.81x [2.43, 3.24]   tau 3.82   drafts 63.30   plain 1%   identical 100%
+   L3        3.09x [2.72, 3.51]   tau 3.98   drafts 61.22   plain 2%   identical 100%
+   L4        3.28x [2.86, 3.76]   tau 4.14   drafts 59.38   plain 2%   identical 100%
+   o_cm      3.19x [2.77, 3.66]   tau 4.01   drafts 56.87   plain 2%   identical 100%
+   o_gtab    3.19x [2.74, 3.72]   tau 4.06   drafts 59.57   plain 2%   identical 100%
+   o_gbld    3.16x [2.74, 3.67]   tau 3.91   drafts 54.88   plain 3%   identical 100%
+   ratio L4/goose_off: 1.170 [1.112, 1.234]
+   ratio L0/goose_off: 1.007 [0.978, 1.034]
+MGSM|bn (10 prompts, ladder; plain reply in MGSM|bn script: n/a; mean prompt 295 tokens)
+   goose_off 3.06x [2.75, 3.34]   tau 3.79   drafts 44.36   plain 0%   identical 100%
+   tr        2.09x [2.00, 2.18]   tau 2.84   drafts 64.00   plain 0%   identical 100%
+   L0        3.04x [2.73, 3.31]   tau 3.72   drafts 44.00   plain 0%   identical 100%
+   L1        3.31x [2.93, 3.65]   tau 4.30   drafts 52.62   plain 0%   identical 100%
+   L2        3.07x [2.71, 3.40]   tau 4.28   drafts 64.00   plain 0%   identical 100%
+   L3        3.25x [2.87, 3.60]   tau 4.23   drafts 62.90   plain 0%   identical 100%
+   L4        3.50x [3.10, 3.92]   tau 4.57   drafts 61.91   plain 0%   identical 100%
+   o_cm      3.41x [3.02, 3.78]   tau 4.37   drafts 59.65   plain 0%   identical 100%
+   o_gtab    3.55x [3.17, 3.88]   tau 4.68   drafts 61.47   plain 1%   identical 100%
+   o_gbld    3.59x [3.19, 3.93]   tau 4.58   drafts 53.88   plain 0%   identical 100%
+   ratio L4/goose_off: 1.144 [1.103, 1.203]
+   ratio L0/goose_off: 0.993 [0.966, 1.026]
+MGSM|ja (10 prompts, ladder; plain reply in MGSM|ja script: n/a; mean prompt 116 tokens)
+   goose_off 2.12x [1.93, 2.24]   tau 2.38   drafts 38.38   plain 0%   identical 100%
+   tr        2.18x [2.03, 2.33]   tau 2.86   drafts 62.98   plain 2%   identical 100%
+   L0        2.14x [1.88, 2.33]   tau 2.44   drafts 42.24   plain 3%   identical 80%
+   L1        2.24x [2.00, 2.44]   tau 2.62   drafts 47.70   plain 3%   identical 100%
+   L2        2.07x [1.93, 2.19]   tau 2.70   drafts 62.80   plain 2%   identical 100%
+   L3        2.22x [2.01, 2.40]   tau 2.70   drafts 61.59   plain 2%   identical 100%
+   L4        2.28x [2.05, 2.47]   tau 2.73   drafts 58.38   plain 4%   identical 90%
+   o_cm      2.23x [2.00, 2.44]   tau 2.63   drafts 55.57   plain 3%   identical 100%
+   o_gtab    2.22x [2.01, 2.38]   tau 2.70   drafts 58.88   plain 4%   identical 90%
+   o_gbld    2.16x [2.00, 2.30]   tau 2.52   drafts 53.39   plain 4%   identical 100%
+   ratio L4/goose_off: 1.075 [0.985, 1.160]
+   ratio L0/goose_off: 1.009 [0.940, 1.065]
+MGSM|te (9 prompts, ladder; plain reply in MGSM|te script: n/a; mean prompt 428 tokens)
+   goose_off 3.51x [2.58, 4.50]   tau 4.90   drafts 46.01   plain 0%   identical 100%
+   tr        2.16x [1.97, 2.31]   tau 3.12   drafts 64.00   plain 0%   identical 100%
+   L0        3.57x [2.63, 4.61]   tau 5.03   drafts 46.96   plain 0%   identical 89%
+   L1        3.90x [2.91, 4.86]   tau 5.71   drafts 52.05   plain 0%   identical 89%
+   L2        3.78x [2.90, 4.61]   tau 5.93   drafts 64.00   plain 0%   identical 89%
+   L3        3.90x [3.02, 4.74]   tau 5.87   drafts 62.97   plain 0%   identical 89%
+   L4        4.41x [3.32, 5.44]   tau 6.72   drafts 61.44   plain 1%   identical 100%
+   o_cm      4.07x [3.25, 4.70]   tau 6.30   drafts 60.71   plain 0%   identical 89%
+   o_gtab    4.37x [3.37, 5.34]   tau 6.76   drafts 61.82   plain 0%   identical 100%
+   o_gbld    4.49x [3.45, 5.49]   tau 6.72   drafts 54.68   plain 0%   identical 100%
+   ratio L4/goose_off: 1.256 [1.174, 1.339]
+   ratio L0/goose_off: 1.016 [0.989, 1.041]
+NEWS|Bengali (12 prompts, ladder; plain reply in NEWS|Bengali script: n/a; mean prompt 353 tokens)
+   goose_off 4.43x [3.71, 5.48]   tau 6.05   drafts 46.45   plain 0%   identical 100%
+   tr        2.11x [2.06, 2.16]   tau 2.95   drafts 64.00   plain 0%   identical 100%
+   L0        4.44x [3.71, 5.49]   tau 6.57   drafts 48.95   plain 0%   identical 100%
+   L1        4.66x [4.03, 5.50]   tau 7.00   drafts 55.42   plain 0%   identical 100%
+   L2        4.34x [3.65, 5.28]   tau 6.88   drafts 64.00   plain 0%   identical 100%
+   L3        4.51x [3.80, 5.48]   tau 6.61   drafts 62.99   plain 0%   identical 100%
+   L4        4.89x [4.08, 5.94]   tau 7.24   drafts 62.21   plain 0%   identical 100%
+   o_cm      4.48x [3.74, 5.44]   tau 6.38   drafts 59.53   plain 0%   identical 100%
+   o_gtab    4.96x [4.12, 6.04]   tau 7.38   drafts 61.83   plain 0%   identical 100%
+   o_gbld    5.07x [4.28, 6.09]   tau 7.34   drafts 52.91   plain 0%   identical 100%
+   ratio L4/goose_off: 1.103 [1.049, 1.158]
+   ratio L0/goose_off: 1.003 [0.961, 1.043]
+NEWS|Tamil (12 prompts, ladder; plain reply in NEWS|Tamil script: n/a; mean prompt 352 tokens)
+   goose_off 4.53x [3.66, 5.76]   tau 6.25   drafts 47.56   plain 0%   identical 92%
+   tr        2.10x [2.03, 2.19]   tau 2.94   drafts 63.88   plain 0%   identical 92%
+   L0        4.77x [3.94, 5.91]   tau 7.05   drafts 48.13   plain 0%   identical 92%
+   L1        4.79x [4.10, 5.71]   tau 7.46   drafts 57.75   plain 0%   identical 83%
+   L2        4.71x [4.01, 5.59]   tau 7.73   drafts 63.70   plain 0%   identical 92%
+   L3        4.62x [3.83, 5.64]   tau 6.92   drafts 62.81   plain 0%   identical 92%
+   L4        5.26x [4.43, 6.30]   tau 8.14   drafts 61.68   plain 0%   identical 92%
+   o_cm      4.92x [4.22, 5.79]   tau 7.40   drafts 59.57   plain 0%   identical 92%
+   o_gtab    5.42x [4.57, 6.54]   tau 8.48   drafts 61.24   plain 1%   identical 100%
+   o_gbld    5.39x [4.54, 6.48]   tau 8.24   drafts 53.89   plain 1%   identical 100%
+   ratio L4/goose_off: 1.161 [1.068, 1.245]
+   ratio L0/goose_off: 1.054 [1.009, 1.089]
+NEWS|Marathi (12 prompts, ladder; plain reply in NEWS|Marathi script: n/a; mean prompt 353 tokens)
+   goose_off 4.56x [4.01, 5.22]   tau 6.32   drafts 48.10   plain 0%   identical 92%
+   tr        1.97x [1.91, 2.04]   tau 2.72   drafts 63.77   plain 0%   identical 92%
+   L0        4.48x [3.93, 5.19]   tau 6.37   drafts 46.63   plain 1%   identical 75%
+   L1        4.94x [4.41, 5.56]   tau 7.57   drafts 55.80   plain 1%   identical 75%
+   L2        4.23x [3.73, 4.83]   tau 6.65   drafts 63.73   plain 0%   identical 83%
+   L3        4.49x [4.08, 5.03]   tau 6.51   drafts 62.58   plain 1%   identical 75%
+   L4        5.12x [4.54, 5.87]   tau 7.72   drafts 61.80   plain 1%   identical 83%
+   o_cm      4.58x [3.98, 5.30]   tau 6.90   drafts 59.52   plain 1%   identical 83%
+   o_gtab    5.22x [4.65, 5.95]   tau 7.94   drafts 61.60   plain 1%   identical 83%
+   o_gbld    5.12x [4.54, 5.87]   tau 7.51   drafts 52.88   plain 1%   identical 75%
+   ratio L4/goose_off: 1.123 [1.039, 1.218]
+   ratio L0/goose_off: 0.983 [0.955, 1.008]
+NEWS|Thai (12 prompts, ladder; plain reply in NEWS|Thai script: n/a; mean prompt 352 tokens)
+   goose_off 2.83x [2.64, 3.05]   tau 3.69   drafts 46.09   plain 0%   identical 92%
+   tr        1.85x [1.80, 1.89]   tau 2.57   drafts 63.66   plain 1%   identical 92%
+   L0        2.86x [2.70, 3.01]   tau 3.79   drafts 46.48   plain 2%   identical 92%
+   L1        3.17x [2.95, 3.43]   tau 4.46   drafts 52.11   plain 3%   identical 100%
+   L2        2.70x [2.48, 2.93]   tau 3.93   drafts 62.65   plain 2%   identical 92%
+   L3        2.86x [2.61, 3.10]   tau 3.96   drafts 62.56   plain 1%   identical 92%
+   L4        3.09x [2.83, 3.34]   tau 4.30   drafts 61.37   plain 2%   identical 100%
+   o_cm      3.00x [2.77, 3.21]   tau 4.04   drafts 56.89   plain 2%   identical 92%
+   o_gtab    3.14x [2.91, 3.37]   tau 4.43   drafts 61.15   plain 2%   identical 92%
+   o_gbld    3.05x [2.78, 3.30]   tau 4.07   drafts 52.31   plain 3%   identical 92%
+   ratio L4/goose_off: 1.093 [1.053, 1.131]
+   ratio L0/goose_off: 1.010 [0.965, 1.053]
+NEWS|Japanese (12 prompts, ladder; plain reply in NEWS|Japanese script: n/a; mean prompt 352 tokens)
+   goose_off 2.40x [2.22, 2.56]   tau 3.13   drafts 45.60   plain 0%   identical 92%
+   tr        2.06x [1.99, 2.15]   tau 2.92   drafts 63.17   plain 1%   identical 92%
+   L0        2.42x [2.22, 2.65]   tau 3.12   drafts 44.82   plain 3%   identical 100%
+   L1        2.72x [2.51, 2.97]   tau 3.76   drafts 53.80   plain 2%   identical 100%
+   L2        2.38x [2.23, 2.53]   tau 3.41   drafts 63.04   plain 2%   identical 92%
+   L3        2.52x [2.32, 2.74]   tau 3.46   drafts 61.82   plain 2%   identical 92%
+   L4        2.55x [2.36, 2.78]   tau 3.47   drafts 60.32   plain 4%   identical 100%
+   o_cm      2.52x [2.34, 2.74]   tau 3.45   drafts 56.69   plain 2%   identical 100%
+   o_gtab    2.61x [2.36, 2.89]   tau 3.60   drafts 61.21   plain 2%   identical 92%
+   o_gbld    2.53x [2.35, 2.74]   tau 3.31   drafts 52.53   plain 2%   identical 100%
+   ratio L4/goose_off: 1.063 [1.010, 1.116]
+   ratio L0/goose_off: 1.007 [0.958, 1.057]
+
+GEOMEAN SB: goose_off 1.607x, tr 1.779x, L0 1.625x, L1 1.583x, L2 1.640x, L3 1.678x, L4 1.669x, o_cm 1.709x, o_gtab 1.611x, o_gbld 1.664x
+GEOMEAN CM: goose_off 2.826x, tr 2.191x, L0 2.843x, L1 2.973x, L2 2.866x, L3 3.051x, L4 3.276x, o_cm 3.151x, o_gtab 3.238x, o_gbld 3.240x
+GEOMEAN INDIC: goose_off 4.507x, tr 2.061x, L0 4.565x, L1 4.797x, L2 4.422x, L3 4.542x, L4 5.087x, o_cm 4.658x, o_gtab 5.198x, o_gbld 5.192x
+GEOMEAN WORLD: goose_off 2.605x, tr 1.953x, L0 2.627x, L1 2.940x, L2 2.533x, L3 2.681x, L4 2.808x, o_cm 2.749x, o_gtab 2.861x, o_gbld 2.779x
+TOKENS PER ROUND (pooled): goose_off 2.94, tr 2.67, L0 2.94, L1 3.09, L2 3.28, L3 3.25, L4 3.33, o_cm 3.26, o_gtab 3.32, o_gbld 3.24
+HARNESS: tau L0 / goose_off = 0.999 (need 0.95-1.05) -> PASS
+OURS > GOOSE: L4 >= goose_off in all groups [('SB', 1.039), ('CM', 1.159), ('INDIC', 1.129), ('WORLD', 1.078)] -> PASS
+STEP L1/L0 (spine cm -> pld): speed ratio per group [('SB', 0.974), ('CM', 1.046), ('INDIC', 1.051), ('WORLD', 1.119)], tau ratio 1.054 -> MATTERS
+STEP L2/L1 (table goose -> tr): speed ratio per group [('SB', 1.036), ('CM', 0.964), ('INDIC', 0.922), ('WORLD', 0.862)], tau ratio 1.060 -> HURTS
+STEP L3/L2 (builder goose -> ours): speed ratio per group [('SB', 1.023), ('CM', 1.065), ('INDIC', 1.027), ('WORLD', 1.058)], tau ratio 0.991 -> MATTERS
+STEP L4/L3 (+ retrieval chains): speed ratio per group [('SB', 0.995), ('CM', 1.074), ('INDIC', 1.12), ('WORLD', 1.047)], tau ratio 1.023 -> MATTERS
+LOO L4/o_cm (spine (pld vs cm)): speed ratio per group [('SB', 0.977), ('CM', 1.04), ('INDIC', 1.092), ('WORLD', 1.021)], tau ratio 1.020 -> MATTERS (part NEEDED)
+LOO L4/o_gtab (table (tr vs goose)): speed ratio per group [('SB', 1.036), ('CM', 1.012), ('INDIC', 0.979), ('WORLD', 0.981)], tau ratio 1.003 -> SMALL
+LOO L4/o_gbld (builder (ours vs goose)): speed ratio per group [('SB', 1.003), ('CM', 1.011), ('INDIC', 0.98), ('WORLD', 1.01)], tau ratio 1.026 -> SMALL
+MAIN CAUSE: + retrieval chains (geomean speed ratio 1.058)
+FLOOR: below 0.97x in none -> PASS
+OFFICIAL EXACT: 8/8 differing outputs first differ at a near-tie -> PASS
+EXACT (ours): 55/55 differing outputs first differ at a near-tie -> PASS
+keys 16, rows 189

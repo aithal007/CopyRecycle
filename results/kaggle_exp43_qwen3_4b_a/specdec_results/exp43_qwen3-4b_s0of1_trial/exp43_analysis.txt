@@ -1,0 +1,61 @@
+Exp43 CCR A/B: folders ['/kaggle/working/specdec_results/exp43_qwen3-4b_s0of1_trial']
+
+SB|writing (1 prompts, exp43; plain reply in SB|writing script: n/a; mean prompt 55 tokens)
+   goose_off 1.23x [1.23, 1.23]   tau 1.24   drafts 19.60   plain 0%   identical 100%
+   tr        1.42x [1.42, 1.42]   tau 1.57   drafts 42.67   plain 33%   identical 100%
+   L4        1.14x [1.14, 1.14]   tau 1.24   drafts 32.64   plain 48%   identical 100%
+   L4ccr     1.11x [1.11, 1.11]   tau 1.24   drafts 30.20   plain 52%   identical 100%
+   ratio L4ccr/L4: 0.976 [0.976, 0.976]
+   ratio L4/goose_off: 0.924 [0.924, 0.924]
+   ratio L4/tr: 0.802 [0.802, 0.802]
+HumanEval (1 prompts, exp43; plain reply in HumanEval script: n/a; mean prompt 167 tokens)
+   goose_off 1.94x [1.94, 1.94]   tau 2.07   drafts 16.40   plain 0%   identical 100%
+   tr        2.08x [2.08, 2.08]   tau 2.38   drafts 54.15   plain 15%   identical 100%
+   L4        2.37x [2.37, 2.37]   tau 2.82   drafts 31.36   plain 45%   identical 100%
+   L4ccr     2.83x [2.83, 2.83]   tau 3.44   drafts 49.44   plain 22%   identical 100%
+   ratio L4ccr/L4: 1.194 [1.194, 1.194]
+   ratio L4/goose_off: 1.223 [1.223, 1.223]
+   ratio L4/tr: 1.140 [1.140, 1.140]
+MGSM|te (1 prompts, exp43; plain reply in MGSM|te script: n/a; mean prompt 495 tokens)
+   goose_off 3.29x [3.29, 3.29]   tau 6.20   drafts 46.80   plain 0%   identical 100%
+   tr        2.11x [2.11, 2.11]   tau 3.20   drafts 64.00   plain 0%   identical 100%
+   L4        4.18x [4.18, 4.18]   tau 11.67   drafts 62.33   plain 0%   identical 100%
+   L4ccr     4.21x [4.21, 4.21]   tau 11.67   drafts 61.33   plain 0%   identical 100%
+   ratio L4ccr/L4: 1.007 [1.007, 1.007]
+   ratio L4/goose_off: 1.273 [1.273, 1.273]
+   ratio L4/tr: 1.982 [1.982, 1.982]
+NEWS|Telugu (1 prompts, exp43; plain reply in NEWS|Telugu script: n/a; mean prompt 353 tokens)
+   goose_off 4.35x [4.35, 4.35]   tau 7.75   drafts 41.50   plain 0%   identical 100%
+   tr        2.18x [2.18, 2.18]   tau 2.82   drafts 64.00   plain 0%   identical 100%
+   L4        5.15x [5.15, 5.15]   tau 11.00   drafts 61.33   plain 0%   identical 100%
+   L4ccr     5.08x [5.08, 5.08]   tau 11.00   drafts 61.00   plain 0%   identical 100%
+   ratio L4ccr/L4: 0.987 [0.987, 0.987]
+   ratio L4/goose_off: 1.183 [1.183, 1.183]
+   ratio L4/tr: 2.357 [2.357, 2.357]
+CHAT|Telugu (1 prompts, exp43; plain reply in CHAT|Telugu script: n/a; mean prompt 122 tokens)
+   goose_off 2.20x [2.20, 2.20]   tau 2.38   drafts 38.00   plain 0%   identical 100%
+   tr        2.28x [2.28, 2.28]   tau 2.67   drafts 64.00   plain 0%   identical 100%
+   L4        3.23x [3.23, 3.23]   tau 4.00   drafts 62.38   plain 0%   identical 100%
+   L4ccr     3.65x [3.65, 3.65]   tau 4.43   drafts 61.86   plain 0%   identical 100%
+   ratio L4ccr/L4: 1.132 [1.132, 1.132]
+   ratio L4/goose_off: 1.464 [1.464, 1.464]
+   ratio L4/tr: 1.414 [1.414, 1.414]
+TRANS|Telugu (1 prompts, exp43; plain reply in TRANS|Telugu script: n/a; mean prompt 145 tokens)
+   goose_off 2.01x [2.01, 2.01]   tau 2.21   drafts 51.71   plain 0%   identical 100%
+   tr        1.93x [1.93, 1.93]   tau 2.29   drafts 59.43   plain 7%   identical 100%
+   L4        1.96x [1.96, 1.96]   tau 2.21   drafts 55.86   plain 7%   identical 100%
+   L4ccr     2.22x [2.22, 2.22]   tau 2.58   drafts 57.17   plain 8%   identical 100%
+   ratio L4ccr/L4: 1.133 [1.133, 1.133]
+   ratio L4/goose_off: 0.976 [0.976, 0.976]
+   ratio L4/tr: 1.016 [1.016, 1.016]
+
+GROUP SB: speed goose_off 1.229x, tr 1.417x, L4 1.136x, L4ccr 1.109x | tau goose_off 1.28, tr 1.52, L4 1.28, L4ccr 1.28
+GROUP CM: speed goose_off 2.523x, tr 2.095x, L4 3.148x, L4ccr 3.452x | tau goose_off 3.20, tr 2.78, L4 4.57, L4ccr 5.33
+GROUP NEWS-XX: speed goose_off 4.350x, tr 2.184x, L4 5.148x, L4ccr 5.081x | tau goose_off 8.00, tr 2.91, L4 10.67, L4ccr 10.67
+GROUP CHAT-XX: speed goose_off 2.205x, tr 2.283x, L4 3.228x, L4ccr 3.653x | tau goose_off 2.46, tr 2.67, L4 4.00, L4ccr 4.57
+GROUP TRANS-XX: speed goose_off 2.005x, tr 1.928x, L4 1.958x, L4ccr 2.218x | tau goose_off 2.29, tr 2.29, L4 2.29, L4ccr 2.67
+CCR ADOPT: L4ccr/L4 [('SB', 0.976), ('CM', 1.096), ('NEWS-XX', 0.987), ('CHAT-XX', 1.132), ('TRANS-XX', 1.133)] -> FAIL
+BENCH: (group, L4/goose_off, L4/tr) [('NEWS-XX', 1.183, 2.357), ('CHAT-XX', 1.464, 1.414), ('TRANS-XX', 0.976, 1.016), ('CM', 1.248, 1.503)] -> FAIL
+FLOOR (L4, L4ccr): below 0.97x in none -> PASS
+EXACT (ours): 0/0 differing outputs first differ at a near-tie -> PASS
+keys 6, rows 6

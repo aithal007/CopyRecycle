@@ -1,0 +1,56 @@
+Exp33 qwen (world): qwen3-4b fp16 on Tesla T4 x 1; official Goose (c5c8bb3, default GooseConfig) vs ours; greedy, 32 new tokens.
+[world] target qwen3-4b; corpus answers per language: {'English': 400, 'Russian': 400, 'Arabic': 400, 'Thai': 400, 'Japanese': 400, 'Korean': 400, 'Vietnamese': 400}; variants ['goose_off', 'goose_off_keep', 'goose', 'ours_g', 'ours_g_nc']; ours budget 64; official GooseConfig GooseConfig(node_budget=60, max_branch_depth=6, adjacency_top_k=10, min_score=0.01, spine_branch_ratio=0.5, max_chain=20, max_extended_chain=100, long_match=8, ema_alpha=0.3, ngram_lengths=(5, 4, 3), spine_ratio_tiers=(0.15, 0.3, 0.5), use_bigram=True, use_context_match=True, use_adjacency=True, use_prefill_harvest=True, use_confidence=True, topology='spine', branching_factor=3)
+
+PHASE news
+English (1 prompts, news; plain reply in English script: n/a; mean prompt 352 tokens)
+   goose_off 2.52x [2.52, 2.52]   tau 3.10   drafts 43.50   plain 0%   identical 100%
+   goose_off_keep 2.51x [2.51, 2.51]   tau 3.10   drafts 43.50   plain 0%   identical 100%
+   goose     2.27x [2.27, 2.27]   tau 2.82   drafts 57.73   plain 9%   identical 100%
+   ours_g    2.63x [2.63, 2.63]   tau 3.44   drafts 56.22   plain 11%   identical 100%
+   ours_g_nc 2.63x [2.63, 2.63]   tau 3.44   drafts 55.44   plain 11%   identical 100%
+   ratio ours_g_nc/goose_off: 1.044 [1.044, 1.044]
+   ratio ours_g_nc/goose_off_keep: 1.047 [1.047, 1.047]
+   ratio ours_g/goose_off: 1.044 [1.044, 1.044]
+   ratio goose/goose_off: 0.903 [0.903, 0.903]
+Russian (1 prompts, news; plain reply in Russian script: n/a; mean prompt 352 tokens)
+   goose_off 2.56x [2.56, 2.56]   tau 3.44   drafts 41.56   plain 0%   identical 100%
+   goose_off_keep 2.60x [2.60, 2.60]   tau 3.44   drafts 41.56   plain 0%   identical 100%
+   goose     3.33x [3.33, 3.33]   tau 5.17   drafts 43.33   plain 17%   identical 100%
+   ours_g    3.42x [3.42, 3.42]   tau 5.17   drafts 56.00   plain 0%   identical 100%
+   ours_g_nc 3.85x [3.85, 3.85]   tau 6.20   drafts 52.40   plain 0%   identical 100%
+   ratio ours_g_nc/goose_off: 1.504 [1.504, 1.504]
+   ratio ours_g_nc/goose_off_keep: 1.481 [1.481, 1.481]
+   ratio ours_g/goose_off: 1.338 [1.338, 1.338]
+   ratio goose/goose_off: 1.303 [1.303, 1.303]
+
+PHASE chat
+English (1 prompts, chat; plain reply in English script: n/a; mean prompt 45 tokens)
+   goose_off 1.33x [1.33, 1.33]   tau 1.35   drafts 7.13   plain 0%   identical 100%
+   goose_off_keep 1.32x [1.32, 1.32]   tau 1.35   drafts 19.78   plain 0%   identical 100%
+   goose     1.60x [1.60, 1.60]   tau 1.94   drafts 36.94   plain 33%   identical 100%
+   ours_g    1.76x [1.76, 1.76]   tau 2.06   drafts 37.44   plain 12%   identical 100%
+   ours_g_nc 1.53x [1.53, 1.53]   tau 1.94   drafts 36.89   plain 33%   identical 100%
+   ratio ours_g_nc/goose_off: 1.153 [1.153, 1.153]
+   ratio ours_g_nc/goose_off_keep: 1.162 [1.162, 1.162]
+   ratio ours_g/goose_off: 1.328 [1.328, 1.328]
+   ratio goose/goose_off: 1.203 [1.203, 1.203]
+Russian (1 prompts, chat; plain reply in Russian script: n/a; mean prompt 48 tokens)
+   goose_off 0.99x [0.99, 0.99]   tau 1.00   drafts 1.25   plain 0%   identical 100%
+   goose_off_keep 0.97x [0.97, 0.97]   tau 1.00   drafts 13.44   plain 0%   identical 100%
+   goose     0.91x [0.91, 0.91]   tau 1.00   drafts 24.00   plain 62%   identical 100%
+   ours_g    1.29x [1.29, 1.29]   tau 1.45   drafts 43.27   plain 0%   identical 100%
+   ours_g_nc 0.93x [0.93, 0.93]   tau 1.00   drafts 23.88   plain 62%   identical 100%
+   ratio ours_g_nc/goose_off: 0.940 [0.940, 0.940]
+   ratio ours_g_nc/goose_off_keep: 0.951 [0.951, 0.951]
+   ratio ours_g/goose_off: 1.308 [1.308, 1.308]
+   ratio goose/goose_off: 0.925 [0.925, 0.925]
+
+OURS_G >= OFFICIAL GOOSE (news, ours_g_nc >= 0.98 x best_off): ['Russian'] (1 of 1, need 0) -> PASS
+OURS_G >= OFFICIAL GOOSE (chat, ours_g >= best_off): ['Russian'] (1 of 1, need 0) -> PASS
+OFFICIAL EXACT: 0/0 goose_off differing outputs first differ at a near-tie -> PASS
+REIMPL GAP (news, diagnostic): geomean goose / goose_off 1.303 -> NOT FAITHFUL
+REIMPL GAP (chat, diagnostic): geomean goose / goose_off 0.925 -> FAITHFUL
+FLOOR: below 0.97x in ['chat Russian goose', 'chat Russian ours_g_nc'] -> FAIL
+EXACT (ours): 0/0 differing outputs first differ at a near-tie -> PASS
+GEOMEAN news: goose_off 2.559x, goose_off_keep 2.598x, goose 3.335x, ours_g 3.423x, ours_g_nc 3.849x, best_off 2.598x
+GEOMEAN chat: goose_off 0.986x, goose_off_keep 0.975x, goose 0.912x, ours_g 1.290x, ours_g_nc 0.927x, best_off 0.986x

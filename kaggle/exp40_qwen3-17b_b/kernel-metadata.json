@@ -1,0 +1,14 @@
+{
+  "id": "kaggle-user/specdec-exp40-qwen3-17b-b",
+  "title": "specdec exp40-qwen3-17b-b",
+  "code_file": "exp40_kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

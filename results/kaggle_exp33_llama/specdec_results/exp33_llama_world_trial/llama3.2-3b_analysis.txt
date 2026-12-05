@@ -1,0 +1,22 @@
+Exp33 llama (world): llama3.2-3b fp16 on Tesla T4 x 1; official Goose (c5c8bb3, default GooseConfig) vs ours; greedy, 32 new tokens.
+[world] target llama3.2-3b; corpus answers per language: {}; variants ['goose_off', 'goose_off_keep', 'ours_g_nc']; ours budget 64; official GooseConfig GooseConfig(node_budget=60, max_branch_depth=6, adjacency_top_k=10, min_score=0.01, spine_branch_ratio=0.5, max_chain=20, max_extended_chain=100, long_match=8, ema_alpha=0.3, ngram_lengths=(5, 4, 3), spine_ratio_tiers=(0.15, 0.3, 0.5), use_bigram=True, use_context_match=True, use_adjacency=True, use_prefill_harvest=True, use_confidence=True, topology='spine', branching_factor=3)
+
+PHASE news
+English (1 prompts, news; plain reply in English script: n/a; mean prompt 370 tokens)
+   goose_off 1.60x [1.60, 1.60]   tau 2.07   drafts 43.73   plain 0%   identical 100%
+   goose_off_keep 1.62x [1.62, 1.62]   tau 2.07   drafts 43.73   plain 0%   identical 100%
+   ours_g_nc 1.90x [1.90, 1.90]   tau 3.08   drafts 57.50   plain 8%   identical 100%
+   ratio ours_g_nc/goose_off: 1.191 [1.191, 1.191]
+   ratio ours_g_nc/goose_off_keep: 1.178 [1.178, 1.178]
+Russian (1 prompts, news; plain reply in Russian script: n/a; mean prompt 370 tokens)
+   goose_off 3.14x [3.14, 3.14]   tau 5.17   drafts 44.00   plain 0%   identical 100%
+   goose_off_keep 3.17x [3.17, 3.17]   tau 5.17   drafts 44.83   plain 0%   identical 100%
+   ours_g_nc 3.19x [3.19, 3.19]   tau 6.00   drafts 42.33   plain 33%   identical 100%
+   ratio ours_g_nc/goose_off: 1.014 [1.014, 1.014]
+   ratio ours_g_nc/goose_off_keep: 1.006 [1.006, 1.006]
+
+OURS_G >= OFFICIAL GOOSE (news, ours_g_nc >= 0.98 x best_off): ['Russian'] (1 of 1, need -1) -> PASS
+OFFICIAL EXACT: 0/0 goose_off differing outputs first differ at a near-tie -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT (ours): 0/0 differing outputs first differ at a near-tie -> PASS
+GEOMEAN news: goose_off 3.145x, goose_off_keep 3.169x, ours_g_nc 3.188x, best_off 3.169x

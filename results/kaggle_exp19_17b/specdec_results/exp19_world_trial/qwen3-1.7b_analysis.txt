@@ -1,0 +1,54 @@
+Exp19 (world): qwen3-1.7b fp16 on Tesla T4, mix M=1, max chain 7, greedy, 32 new tokens.
+[world] target Qwen/Qwen3-1.7B, head AngelSlim/Qwen3-1.7B_eagle3, repaired head from /kaggle/input/notebooks/kaggle-user/specdec-exp16/specdec_results/exp16_world
+DEV choice of M (geometric mean speedup over languages, Aya dev prompts):
+   M=1: 1.395x  M=2: 1.362x  M=3: 1.353x  -> 1
+   English    M=1:0.99 M=2:0.97 M=3:0.97
+   Russian    M=1:1.97 M=2:1.91 M=3:1.88
+head settings: {'English': 0.6, 'Russian': 0.6, 'Arabic': 0.8, 'Thai': 0.4, 'Japanese': 0.6, 'Korean': 0.4, 'Vietnamese': 0.6}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (1 prompts, XL-Sum; plain reply in English script: 99%; mean prompt 352 tokens)
+   pld       1.95x [1.95, 1.95]   tau 2.07   drafts 5.13   plain 27%   identical 100%
+   big_pl    1.47x [1.47, 1.47]   tau 1.72   drafts 0.83   plain 61%   identical 100%
+   mix       1.95x [1.95, 1.95]   tau 2.21   drafts 5.29   plain 14%   identical 100%
+   ratio mix/pld: 0.997 [0.997, 0.997]
+   ratio mix/big_pl: 1.329 [1.329, 1.329]
+   ratio big_pl/pld: 0.750 [0.750, 0.750]
+Russian (1 prompts, XL-Sum; plain reply in Russian script: 100%; mean prompt 352 tokens)
+   pld       1.95x [1.95, 1.95]   tau 2.07   drafts 6.07   plain 13%   identical 100%
+   big_pl    1.07x [1.07, 1.07]   tau 1.11   drafts 0.39   plain 75%   identical 100%
+   mix       1.89x [1.89, 1.89]   tau 2.07   drafts 6.13   plain 7%   identical 100%
+   ratio mix/pld: 0.966 [0.966, 0.966]
+   ratio mix/big_pl: 1.765 [1.765, 1.765]
+   ratio big_pl/pld: 0.547 [0.547, 0.547]
+
+PHASE B: in domain (Aya test prompts)
+English (1 prompts, Aya; plain reply in English script: n/a; mean prompt 45 tokens)
+   pld       1.16x [1.16, 1.16]   tau 1.19   drafts 1.62   plain 77%   identical 100%
+   big_pl    1.22x [1.22, 1.22]   tau 1.41   drafts 0.64   plain 68%   identical 100%
+   mix       1.15x [1.15, 1.15]   tau 1.29   drafts 1.75   plain 62%   identical 100%
+   ratio mix/pld: 0.986 [0.986, 0.986]
+   ratio mix/big_pl: 0.938 [0.938, 0.938]
+   ratio big_pl/pld: 1.052 [1.052, 1.052]
+Russian (1 prompts, Aya; plain reply in Russian script: n/a; mean prompt 48 tokens)
+   pld       0.97x [0.97, 0.97]   tau 1.00   drafts 1.22   plain 83%   identical 100%
+   big_pl    1.09x [1.09, 1.09]   tau 1.15   drafts 0.35   plain 65%   identical 100%
+   mix       1.04x [1.04, 1.04]   tau 1.15   drafts 1.00   plain 60%   identical 100%
+   ratio mix/pld: 1.068 [1.068, 1.068]
+   ratio mix/big_pl: 0.954 [0.954, 0.954]
+   ratio big_pl/pld: 1.120 [1.120, 1.120]
+
+BEST OF BOTH (IN) (mix >= 0.97 x max(pld, big_pl)): none (0 of 1, need 0) -> PASS
+BEST OF BOTH (OOD) (mix >= 0.97 x max(pld, big_pl)): none (0 of 1, need 0) -> PASS
+VS PLD (IN) (mix > pld): ['Russian'] (1 of 1, need 0) -> PASS
+VS HEAD (OOD) (mix >= 1.10 x big_pl): ['Russian'] (1 of 1, need 0) -> PASS
+HEAD OOD ABOVE 1 (big_pl lower bound > 1.0x): ['Russian'] (1 of 1, need 0) -> PASS
+HEAD OOD RETAIN (big_pl OOD >= 0.80 x in-domain): ['Russian'] (1 of 1, need 0) -> PASS
+FLOOR: mix < 0.97x in none -> PASS
+EXACT: every output identical to plain greedy -> PASS
+STRICT GAIN A (descriptive, mix / better of pld and big_pl): English 1.00 [1.00, 1.00] vs pld; Russian 0.97 [0.97, 0.97] vs pld
+PLD vs HEAD A (descriptive, pld / big_pl): English 1.33, Russian 1.83
+STRICT GAIN B (descriptive, mix / better of pld and big_pl): English 0.94 [0.94, 0.94] vs big_pl; Russian 0.95 [0.95, 0.95] vs big_pl
+PLD vs HEAD B (descriptive, pld / big_pl): English 0.95, Russian 0.89

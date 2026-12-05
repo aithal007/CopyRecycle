@@ -1,0 +1,65 @@
+== qwen3-4b: router (L4cap / L4) geomean over 7 groups 1.044 [95% CI 1.034, 1.054]
+   NEWS-XX   1.013 [1.006, 1.021]
+   NEWS-EN   1.059 [1.021, 1.100]
+   CHAT-XX   1.036 [1.022, 1.048]
+   CHAT-EN   1.037 [0.989, 1.103]
+   TRANS-XX  1.050 [1.041, 1.059]
+   CM        1.044 [1.029, 1.059]
+   SB        1.068 [1.056, 1.080]
+   near-tie pld       n= 39 t=0.01 0.08 t=0.05 0.92 t=0.1 1.00
+   near-tie goose_off n= 43 t=0.01 0.02 t=0.05 0.95 t=0.1 1.00
+   near-tie tr        n= 41 t=0.01 0.10 t=0.05 0.95 t=0.1 1.00
+   near-tie L4        n= 36 t=0.01 0.06 t=0.05 0.94 t=0.1 1.00
+   near-tie L4cap     n= 40 t=0.01 0.00 t=0.05 0.95 t=0.1 1.00
+== qwen3-1.7b: router (L4cap / L4) geomean over 7 groups 1.044 [95% CI 1.035, 1.053]
+   NEWS-XX   1.003 [0.994, 1.012]
+   NEWS-EN   1.103 [1.062, 1.141]
+   CHAT-XX   1.019 [1.006, 1.031]
+   CHAT-EN   1.065 [1.021, 1.106]
+   TRANS-XX  1.030 [1.017, 1.043]
+   CM        1.032 [1.019, 1.044]
+   SB        1.061 [1.046, 1.075]
+   near-tie pld       n= 50 t=0.01 0.20 t=0.05 0.98 t=0.1 0.98
+   near-tie goose_off n= 58 t=0.01 0.17 t=0.05 0.91 t=0.1 0.97
+   near-tie tr        n= 51 t=0.01 0.16 t=0.05 0.98 t=0.1 1.00
+   near-tie L4        n= 55 t=0.01 0.24 t=0.05 0.95 t=0.1 0.98
+   near-tie L4cap     n= 41 t=0.01 0.24 t=0.05 0.93 t=0.1 0.98
+== llama3.2-3b: router (L4cap / L4) geomean over 7 groups 1.053 [95% CI 1.045, 1.059]
+   NEWS-XX   1.020 [1.012, 1.028]
+   NEWS-EN   1.090 [1.061, 1.118]
+   CHAT-XX   1.039 [1.028, 1.050]
+   CHAT-EN   1.073 [1.038, 1.110]
+   TRANS-XX  1.046 [1.038, 1.053]
+   CM        1.040 [1.029, 1.051]
+   SB        1.062 [1.049, 1.074]
+   near-tie pld       n= 49 t=0.01 0.49 t=0.05 1.00 t=0.1 1.00
+   near-tie goose_off n= 43 t=0.01 0.51 t=0.05 1.00 t=0.1 1.00
+   near-tie tr        n= 52 t=0.01 0.40 t=0.05 1.00 t=0.1 1.00
+   near-tie L4        n= 44 t=0.01 0.52 t=0.05 1.00 t=0.1 1.00
+   near-tie L4cap     n= 46 t=0.01 0.50 t=0.05 1.00 t=0.1 1.00
+== qwen3-8b: router (L4cap / L4) geomean over 7 groups 1.052 [95% CI 1.044, 1.058]
+   NEWS-XX   1.013 [1.005, 1.022]
+   NEWS-EN   1.051 [1.022, 1.080]
+   CHAT-XX   1.052 [1.041, 1.061]
+   CHAT-EN   1.080 [1.043, 1.113]
+   TRANS-XX  1.048 [1.040, 1.056]
+   CM        1.048 [1.039, 1.058]
+   SB        1.072 [1.061, 1.084]
+   near-tie pld       n= 33 t=0.01 0.21 t=0.05 0.91 t=0.1 0.97
+   near-tie goose_off n= 40 t=0.01 0.23 t=0.05 0.95 t=0.1 1.00
+   near-tie tr        n= 33 t=0.01 0.24 t=0.05 0.91 t=0.1 1.00
+   near-tie L4        n= 32 t=0.01 0.28 t=0.05 0.94 t=0.1 1.00
+   near-tie L4cap     n= 36 t=0.01 0.17 t=0.05 0.89 t=0.1 0.97
+== mistral-nemo-12b: router (L4cap / L4) geomean over 7 groups 1.047 [95% CI 1.038, 1.054]
+   NEWS-XX   1.034 [1.022, 1.046]
+   NEWS-EN   1.044 [1.012, 1.080]
+   CHAT-XX   1.037 [1.024, 1.049]
+   CHAT-EN   1.051 [1.012, 1.091]
+   TRANS-XX  1.037 [1.030, 1.044]
+   CM        1.058 [1.043, 1.073]
+   SB        1.065 [1.046, 1.079]
+   near-tie pld       n= 42 t=0.01 0.21 t=0.05 1.00 t=0.1 1.00
+   near-tie goose_off n= 43 t=0.01 0.35 t=0.05 1.00 t=0.1 1.00
+   near-tie tr        n= 39 t=0.01 0.28 t=0.05 1.00 t=0.1 1.00
+   near-tie L4        n= 45 t=0.01 0.36 t=0.05 1.00 t=0.1 1.00
+   near-tie L4cap     n= 48 t=0.01 0.33 t=0.05 0.96 t=0.1 0.98

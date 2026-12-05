@@ -1,0 +1,18 @@
+Qwen3-1.7B tokenizer, AngelSlim EAGLE-3 head (32k draft vocabulary). Held-out Wikipedia text, ~200k characters each.
+
+[indic] extension adds 735 tokens; training documents per language {'English': 343, 'Hindi': 361, 'Bengali': 356, 'Tamil': 264, 'Telugu': 317, 'Marathi': 230, 'Hinglish': 400}
+[world] extension adds 11411 tokens; training documents per language {'English': 343, 'Russian': 226, 'Arabic': 252, 'Thai': 253, 'Japanese': 89, 'Korean': 160, 'Vietnamese': 390}
+
+language    outside 32k  after ext.    new tokens needed for <=10% / <=5% outside
+English            8.1%        7.8%                       0 /                 194
+Hindi             23.8%        0.2%                      11 /                  18
+Bengali           62.4%        0.0%                      15 /                  22
+Tamil             64.1%        0.1%                      14 /                  17
+Telugu      text unavailable (HfHubHTTPError)
+Marathi           23.0%        0.2%                      11 /                  18
+Russian           86.4%        4.4%                    1010 /                1476
+Arabic            92.2%        3.4%                     893 /                1300
+Thai              87.3%        1.0%                     236 /                 361
+Japanese          80.0%       16.9%                    1316 /                1989
+Korean            54.4%        3.5%                     579 /                 860
+Vietnamese        61.9%        1.1%                     584 /                 867

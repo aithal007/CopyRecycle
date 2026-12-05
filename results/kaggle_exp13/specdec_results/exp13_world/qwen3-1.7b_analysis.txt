@@ -1,0 +1,64 @@
+Exp13 (world): qwen3-1.7b fp16 on Tesla T4, max chain 7, greedy, 128 new tokens.
+DEV threshold choice (mean over languages of log pooled speedup):
+   base_ad   thr 0.0: 1.035x  thr 0.2: 1.058x  thr 0.4: 1.102x  thr 0.6: 1.100x  -> 0.4
+   lora_ad   thr 0.0: 1.159x  thr 0.2: 1.209x  thr 0.4: 1.263x  thr 0.6: 1.285x  -> 0.6
+   ngram_ad  thr 0.0: 1.098x  thr 0.2: 1.097x  thr 0.4: 1.124x  thr 0.6: 1.115x  -> 0.4
+   q06_ad    thr 0.0: 0.503x  thr 0.2: 0.551x  thr 0.4: 0.624x  thr 0.6: 0.680x  -> 0.6
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+English (39 prompts)
+   base      1.26x [1.16, 1.38]   tau 1.89   drafts 7.00   plain 0%   identical 92%
+   lora      1.34x [1.21, 1.48]   tau 2.06   drafts 7.00   plain 0%   identical 92%
+   base_ad   1.32x [1.24, 1.43]   tau 1.48   drafts 0.97   plain 59%   identical 100%
+   lora_ad   1.37x [1.28, 1.48]   tau 1.54   drafts 0.79   plain 60%   identical 92%
+   ngram_ad  1.12x [1.09, 1.17]   tau 1.12   drafts 0.44   plain 78%   identical 97%
+   q06_ad    0.64x [0.61, 0.68]   tau 2.35   drafts 2.00   plain 41%   identical 97%
+Russian (38 prompts)
+   base      0.77x [0.74, 0.79]   tau 1.13   drafts 7.00   plain 0%   identical 89%
+   lora      1.07x [0.98, 1.18]   tau 1.62   drafts 7.00   plain 0%   identical 89%
+   base_ad   1.00x [0.98, 1.02]   tau 1.05   drafts 0.27   plain 86%   identical 97%
+   lora_ad   1.20x [1.13, 1.28]   tau 1.31   drafts 0.70   plain 70%   identical 92%
+   ngram_ad  1.13x [1.10, 1.18]   tau 1.13   drafts 0.32   plain 79%   identical 89%
+   q06_ad    0.70x [0.67, 0.74]   tau 2.88   drafts 2.45   plain 35%   identical 89%
+Arabic (39 prompts)
+   base      0.72x [0.70, 0.75]   tau 1.07   drafts 7.00   plain 0%   identical 92%
+   lora      0.92x [0.88, 0.98]   tau 1.40   drafts 7.00   plain 0%   identical 92%
+   base_ad   0.97x [0.96, 0.98]   tau 1.02   drafts 0.34   plain 88%   identical 95%
+   lora_ad   1.11x [1.06, 1.17]   tau 1.19   drafts 0.47   plain 74%   identical 92%
+   ngram_ad  1.10x [1.07, 1.13]   tau 1.10   drafts 0.34   plain 80%   identical 92%
+   q06_ad    0.63x [0.61, 0.66]   tau 1.94   drafts 1.33   plain 54%   identical 90%
+Thai (38 prompts)
+   base      0.72x [0.70, 0.73]   tau 1.06   drafts 7.00   plain 0%   identical 97%
+   lora      1.19x [1.12, 1.27]   tau 1.81   drafts 7.00   plain 0%   identical 97%
+   base_ad   0.96x [0.95, 0.98]   tau 1.02   drafts 0.23   plain 91%   identical 92%
+   lora_ad   1.30x [1.24, 1.38]   tau 1.45   drafts 0.81   plain 63%   identical 89%
+   ngram_ad  1.17x [1.15, 1.20]   tau 1.17   drafts 0.30   plain 78%   identical 92%
+   q06_ad    0.68x [0.66, 0.69]   tau 2.75   drafts 2.36   plain 32%   identical 87%
+Japanese (39 prompts)
+   base      0.80x [0.77, 0.84]   tau 1.19   drafts 7.00   plain 0%   identical 92%
+   lora      0.90x [0.85, 0.95]   tau 1.37   drafts 7.00   plain 0%   identical 92%
+   base_ad   0.99x [0.97, 1.01]   tau 1.05   drafts 0.50   plain 83%   identical 92%
+   lora_ad   1.06x [1.03, 1.10]   tau 1.16   drafts 0.43   plain 77%   identical 95%
+   ngram_ad  1.23x [1.17, 1.30]   tau 1.24   drafts 0.58   plain 71%   identical 92%
+   q06_ad    0.62x [0.60, 0.65]   tau 2.24   drafts 1.86   plain 45%   identical 87%
+Korean (39 prompts)
+   base      0.90x [0.87, 0.94]   tau 1.35   drafts 7.00   plain 0%   identical 97%
+   lora      1.08x [1.02, 1.14]   tau 1.66   drafts 7.00   plain 0%   identical 97%
+   base_ad   1.07x [1.04, 1.10]   tau 1.16   drafts 0.46   plain 75%   identical 90%
+   lora_ad   1.23x [1.18, 1.28]   tau 1.37   drafts 0.63   plain 66%   identical 92%
+   ngram_ad  1.12x [1.09, 1.16]   tau 1.13   drafts 0.28   plain 79%   identical 90%
+   q06_ad    0.63x [0.62, 0.66]   tau 2.08   drafts 1.52   plain 47%   identical 92%
+Vietnamese (40 prompts)
+   base      0.79x [0.77, 0.82]   tau 1.18   drafts 7.00   plain 0%   identical 95%
+   lora      0.95x [0.92, 0.98]   tau 1.45   drafts 7.00   plain 0%   identical 95%
+   base_ad   1.02x [1.00, 1.04]   tau 1.09   drafts 0.26   plain 84%   identical 98%
+   lora_ad   1.11x [1.08, 1.15]   tau 1.22   drafts 0.48   plain 72%   identical 100%
+   ngram_ad  1.10x [1.07, 1.13]   tau 1.11   drafts 0.23   plain 82%   identical 98%
+   q06_ad    0.64x [0.62, 0.66]   tau 2.17   drafts 1.58   plain 42%   identical 98%
+
+FLOOR: lora_ad < 0.97x in none -> PASS
+WORLD: lora_ad lower bound > 1.0x in ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (need 4 of 6) -> PASS
+EXACT: 72/72 differing outputs first differ at a near-tie (gap < 0.1, our token = target's 2nd choice); median gap 0.016 -> PASS
+   plain reference reproducible in the untimed pass: 62%
+REPLICATE: fixed-chain lora differs from exp12 by > 0.10x in none

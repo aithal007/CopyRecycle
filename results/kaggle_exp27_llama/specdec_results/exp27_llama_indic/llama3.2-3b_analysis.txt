@@ -1,0 +1,138 @@
+Exp27 llama (indic): llama3.2-3b fp16 on Tesla T4; variants ['pld', 'sssd64', 'ours']; greedy, 128 new tokens.
+[indic] target unsloth/Llama-3.2-3B-Instruct; corpus answers: 0; word starts 57909
+
+PHASE news
+English (30 prompts, news; plain reply in English script: n/a; mean prompt 363 tokens)
+   pld       1.32x [1.28, 1.37]   tau 1.44   drafts 5.07   plain 28%   identical 93%
+   sssd64    1.47x [1.42, 1.52]   tau 1.84   drafts 40.53   plain 22%   identical 87%
+   ours      1.54x [1.49, 1.61]   tau 1.82   drafts 25.32   plain 21%   identical 93%
+   ratio ours/sssd64: 1.052 [1.044, 1.061]
+   ratio ours/pld: 1.167 [1.153, 1.181]
+Hindi (30 prompts, news; plain reply in Hindi script: n/a; mean prompt 370 tokens)
+   pld       2.27x [2.10, 2.47]   tau 2.52   drafts 5.78   plain 17%   identical 97%
+   sssd64    2.60x [2.37, 2.87]   tau 3.48   drafts 47.55   plain 8%   identical 97%
+   ours      2.79x [2.56, 3.08]   tau 3.58   drafts 33.29   plain 7%   identical 90%
+   ratio ours/sssd64: 1.075 [1.051, 1.103]
+   ratio ours/pld: 1.233 [1.187, 1.280]
+Marathi (30 prompts, news; plain reply in Marathi script: n/a; mean prompt 371 tokens)
+   pld       2.51x [2.28, 2.76]   tau 2.88   drafts 6.24   plain 11%   identical 93%
+   sssd64    3.00x [2.65, 3.41]   tau 4.33   drafts 50.07   plain 3%   identical 90%
+   ours      3.27x [2.89, 3.68]   tau 4.40   drafts 35.56   plain 3%   identical 90%
+   ratio ours/sssd64: 1.091 [1.069, 1.113]
+   ratio ours/pld: 1.299 [1.246, 1.368]
+Bengali (30 prompts, news; plain reply in Bengali script: n/a; mean prompt 371 tokens)
+   pld       3.14x [2.84, 3.45]   tau 3.68   drafts 6.86   plain 2%   identical 90%
+   sssd64    4.19x [3.72, 4.74]   tau 6.42   drafts 50.46   plain 1%   identical 87%
+   ours      4.55x [4.06, 5.12]   tau 6.64   drafts 37.59   plain 1%   identical 97%
+   ratio ours/sssd64: 1.087 [1.044, 1.131]
+   ratio ours/pld: 1.448 [1.352, 1.559]
+Tamil (30 prompts, news; plain reply in Tamil script: n/a; mean prompt 370 tokens)
+   pld       3.08x [2.79, 3.46]   tau 3.53   drafts 6.92   plain 1%   identical 97%
+   sssd64    4.25x [3.69, 5.01]   tau 6.40   drafts 47.58   plain 1%   identical 100%
+   ours      4.60x [4.01, 5.38]   tau 6.68   drafts 37.06   plain 1%   identical 100%
+   ratio ours/sssd64: 1.082 [1.052, 1.109]
+   ratio ours/pld: 1.493 [1.395, 1.598]
+Telugu (30 prompts, news; plain reply in Telugu script: n/a; mean prompt 371 tokens)
+   pld       3.01x [2.70, 3.40]   tau 3.53   drafts 6.85   plain 2%   identical 97%
+   sssd64    4.48x [3.96, 5.17]   tau 7.23   drafts 51.02   plain 1%   identical 100%
+   ours      4.70x [4.18, 5.43]   tau 7.02   drafts 35.89   plain 0%   identical 100%
+   ratio ours/sssd64: 1.050 [1.027, 1.071]
+   ratio ours/pld: 1.563 [1.487, 1.651]
+Gujarati (30 prompts, news; plain reply in Gujarati script: n/a; mean prompt 371 tokens)
+   pld       3.04x [2.66, 3.44]   tau 3.54   drafts 6.83   plain 2%   identical 97%
+   sssd64    4.48x [3.91, 5.22]   tau 6.98   drafts 52.13   plain 0%   identical 100%
+   ours      4.75x [4.19, 5.47]   tau 6.87   drafts 37.27   plain 0%   identical 97%
+   ratio ours/sssd64: 1.060 [1.030, 1.084]
+   ratio ours/pld: 1.560 [1.475, 1.654]
+Punjabi (30 prompts, news; plain reply in Punjabi script: n/a; mean prompt 371 tokens)
+   pld       3.24x [2.90, 3.63]   tau 3.78   drafts 6.87   plain 2%   identical 87%
+   sssd64    4.63x [4.01, 5.37]   tau 7.13   drafts 48.56   plain 1%   identical 87%
+   ours      4.90x [4.29, 5.66]   tau 7.24   drafts 37.56   plain 1%   identical 90%
+   ratio ours/sssd64: 1.058 [1.019, 1.094]
+   ratio ours/pld: 1.512 [1.431, 1.606]
+Nepali (30 prompts, news; plain reply in Nepali script: n/a; mean prompt 371 tokens)
+   pld       2.65x [2.25, 3.13]   tau 3.04   drafts 5.98   plain 15%   identical 100%
+   sssd64    3.45x [2.87, 4.18]   tau 5.10   drafts 48.12   plain 7%   identical 100%
+   ours      3.74x [3.11, 4.48]   tau 5.17   drafts 34.38   plain 7%   identical 97%
+   ratio ours/sssd64: 1.086 [1.059, 1.115]
+   ratio ours/pld: 1.414 [1.293, 1.538]
+Urdu (30 prompts, news; plain reply in Urdu script: n/a; mean prompt 370 tokens)
+   pld       2.70x [2.47, 2.96]   tau 3.06   drafts 6.08   plain 13%   identical 100%
+   sssd64    3.28x [2.95, 3.64]   tau 4.83   drafts 48.22   plain 6%   identical 100%
+   ours      3.45x [3.12, 3.82]   tau 4.77   drafts 32.96   plain 6%   identical 97%
+   ratio ours/sssd64: 1.053 [1.038, 1.067]
+   ratio ours/pld: 1.278 [1.220, 1.347]
+Sinhala (30 prompts, news; plain reply in Sinhala script: n/a; mean prompt 371 tokens)
+   pld       3.53x [2.97, 4.02]   tau 4.18   drafts 6.77   plain 3%   identical 93%
+   sssd64    5.11x [3.96, 6.40]   tau 8.27   drafts 47.85   plain 3%   identical 90%
+   ours      5.45x [4.22, 6.76]   tau 8.68   drafts 37.63   plain 4%   identical 93%
+   ratio ours/sssd64: 1.067 [1.033, 1.102]
+   ratio ours/pld: 1.546 [1.398, 1.731]
+
+PHASE translation
+Hindi|tr (20 prompts, translation; plain reply in Hindi|tr script: n/a; mean prompt 179 tokens)
+   pld       1.01x [0.98, 1.04]   tau 1.10   drafts 2.46   plain 64%   identical 95%
+   sssd64    1.15x [1.10, 1.21]   tau 1.41   drafts 40.93   plain 24%   identical 95%
+   ours      1.24x [1.18, 1.30]   tau 1.40   drafts 24.59   plain 24%   identical 95%
+   ratio ours/sssd64: 1.071 [1.056, 1.085]
+   ratio ours/pld: 1.225 [1.180, 1.266]
+Marathi|tr (20 prompts, translation; plain reply in Marathi|tr script: n/a; mean prompt 180 tokens)
+   pld       1.06x [1.01, 1.13]   tau 1.16   drafts 2.59   plain 62%   identical 85%
+   sssd64    1.19x [1.12, 1.28]   tau 1.46   drafts 41.20   plain 24%   identical 90%
+   ours      1.26x [1.20, 1.32]   tau 1.44   drafts 25.05   plain 24%   identical 85%
+   ratio ours/sssd64: 1.061 [0.989, 1.120]
+   ratio ours/pld: 1.189 [1.107, 1.262]
+Bengali|tr (20 prompts, translation; plain reply in Bengali|tr script: n/a; mean prompt 180 tokens)
+   pld       1.08x [1.05, 1.11]   tau 1.16   drafts 4.65   plain 32%   identical 90%
+   sssd64    1.54x [1.44, 1.68]   tau 1.96   drafts 50.17   plain 5%   identical 80%
+   ours      1.66x [1.55, 1.82]   tau 1.96   drafts 31.50   plain 5%   identical 85%
+   ratio ours/sssd64: 1.080 [1.058, 1.098]
+   ratio ours/pld: 1.545 [1.443, 1.688]
+Tamil|tr (20 prompts, translation; plain reply in Tamil|tr script: n/a; mean prompt 179 tokens)
+   pld       1.18x [1.14, 1.23]   tau 1.26   drafts 4.86   plain 29%   identical 100%
+   sssd64    1.72x [1.60, 1.82]   tau 2.17   drafts 48.74   plain 4%   identical 95%
+   ours      1.85x [1.71, 1.97]   tau 2.17   drafts 31.49   plain 4%   identical 100%
+   ratio ours/sssd64: 1.080 [1.055, 1.104]
+   ratio ours/pld: 1.565 [1.460, 1.664]
+Telugu|tr (20 prompts, translation; plain reply in Telugu|tr script: n/a; mean prompt 180 tokens)
+   pld       1.24x [1.21, 1.28]   tau 1.34   drafts 4.87   plain 29%   identical 95%
+   sssd64    1.83x [1.74, 1.93]   tau 2.38   drafts 49.83   plain 5%   identical 95%
+   ours      1.98x [1.88, 2.09]   tau 2.36   drafts 31.57   plain 5%   identical 100%
+   ratio ours/sssd64: 1.081 [1.066, 1.099]
+   ratio ours/pld: 1.591 [1.505, 1.678]
+Gujarati|tr (20 prompts, translation; plain reply in Gujarati|tr script: n/a; mean prompt 180 tokens)
+   pld       1.20x [1.17, 1.24]   tau 1.30   drafts 4.82   plain 30%   identical 95%
+   sssd64    1.97x [1.80, 2.18]   tau 2.55   drafts 49.41   plain 6%   identical 95%
+   ours      2.11x [1.91, 2.35]   tau 2.53   drafts 31.26   plain 5%   identical 95%
+   ratio ours/sssd64: 1.071 [1.053, 1.087]
+   ratio ours/pld: 1.755 [1.576, 1.975]
+Punjabi|tr (20 prompts, translation; plain reply in Punjabi|tr script: n/a; mean prompt 180 tokens)
+   pld       1.16x [1.13, 1.20]   tau 1.25   drafts 4.86   plain 29%   identical 85%
+   sssd64    1.74x [1.62, 1.87]   tau 2.27   drafts 51.10   plain 5%   identical 95%
+   ours      1.93x [1.77, 2.08]   tau 2.31   drafts 32.12   plain 5%   identical 80%
+   ratio ours/sssd64: 1.104 [1.083, 1.129]
+   ratio ours/pld: 1.655 [1.534, 1.785]
+Nepali|tr (20 prompts, translation; plain reply in Nepali|tr script: n/a; mean prompt 180 tokens)
+   pld       1.03x [1.00, 1.06]   tau 1.10   drafts 2.51   plain 63%   identical 95%
+   sssd64    1.14x [1.09, 1.20]   tau 1.40   drafts 40.92   plain 24%   identical 90%
+   ours      1.22x [1.16, 1.29]   tau 1.41   drafts 24.63   plain 24%   identical 85%
+   ratio ours/sssd64: 1.070 [1.054, 1.086]
+   ratio ours/pld: 1.192 [1.142, 1.242]
+Urdu|tr (20 prompts, translation; plain reply in Urdu|tr script: n/a; mean prompt 179 tokens)
+   pld       1.15x [1.09, 1.25]   tau 1.26   drafts 3.01   plain 56%   identical 90%
+   sssd64    1.42x [1.33, 1.56]   tau 1.81   drafts 41.95   plain 23%   identical 95%
+   ours      1.52x [1.42, 1.67]   tau 1.79   drafts 25.18   plain 23%   identical 85%
+   ratio ours/sssd64: 1.073 [1.050, 1.092]
+   ratio ours/pld: 1.322 [1.265, 1.379]
+Sinhala|tr (20 prompts, translation; plain reply in Sinhala|tr script: n/a; mean prompt 180 tokens)
+   pld       1.35x [1.22, 1.53]   tau 1.46   drafts 4.83   plain 29%   identical 95%
+   sssd64    1.94x [1.70, 2.27]   tau 2.60   drafts 47.39   plain 6%   identical 90%
+   ours      2.07x [1.80, 2.43]   tau 2.52   drafts 30.01   plain 6%   identical 95%
+   ratio ours/sssd64: 1.067 [1.041, 1.091]
+   ratio ours/pld: 1.530 [1.365, 1.753]
+
+FLOOR: below 0.97x in none -> PASS
+OURS >= EQUAL BUDGET (news): ['Hindi', 'Marathi', 'Bengali', 'Tamil', 'Telugu', 'Gujarati', 'Punjabi', 'Nepali', 'Urdu', 'Sinhala'] (10 of 10, need 8) -> PASS
+EXACT: 68/68 differing outputs first differ at a near-tie -> PASS
+GEOMEAN news over NE languages: pld 2.894x, sssd64 3.865x, ours 4.138x
+GEOMEAN translation over NE languages: pld 1.143x, sssd64 1.534x, ours 1.650x

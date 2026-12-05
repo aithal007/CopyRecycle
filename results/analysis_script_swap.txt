@@ -1,0 +1,23 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Hindi    native n=40 fert 4.60 cap 8.2 tau pld7 1.54 pldL 1.55 LW 2.41
+Hindi    latin  n=40 fert 2.55 cap 7.0 tau pld7 1.36 pldL 1.36 LW 1.82
+Marathi  native n=40 fert 6.68 cap 10.9 tau pld7 1.59 pldL 1.62 LW 2.49
+Marathi  latin  n=40 fert 3.83 cap 7.0 tau pld7 1.34 pldL 1.34 LW 1.75
+Bengali  native n=40 fert 6.98 cap 11.4 tau pld7 1.80 pldL 1.91 LW 3.01
+Bengali  latin  n=40 fert 3.05 cap 7.0 tau pld7 1.48 pldL 1.48 LW 1.94
+Tamil    native n=40 fert 9.69 cap 14.5 tau pld7 1.76 pldL 1.81 LW 3.04
+Tamil    latin  n=40 fert 4.33 cap 7.2 tau pld7 1.33 pldL 1.33 LW 1.88
+Telugu   native n=40 fert 11.68 cap 16.5 tau pld7 1.71 pldL 1.77 LW 3.13
+Telugu   latin  n=40 fert 3.96 cap 7.0 tau pld7 1.23 pldL 1.23 LW 1.63
+
+native / latin tau ratio [95% bootstrap CI], paired by prompt
+  Hindi    fert 4.60 -> 2.55  pld7 1.13 [1.11, 1.16]  pldL 1.14 [1.12, 1.17]  cap gain native 1.007 latin 1.000  LW 1.32 [1.29, 1.36]
+  Marathi  fert 6.68 -> 3.83  pld7 1.18 [1.16, 1.21]  pldL 1.21 [1.18, 1.24]  cap gain native 1.019 latin 1.000  LW 1.42 [1.39, 1.46]
+  Bengali  fert 6.98 -> 3.05  pld7 1.22 [1.14, 1.29]  pldL 1.29 [1.26, 1.32]  cap gain native 1.062 latin 1.000  LW 1.55 [1.49, 1.62]
+  Tamil    fert 9.69 -> 4.33  pld7 1.32 [1.29, 1.35]  pldL 1.36 [1.33, 1.40]  cap gain native 1.030 latin 1.000  LW 1.62 [1.58, 1.66]
+  Telugu   fert 11.68 -> 3.96  pld7 1.39 [1.37, 1.42]  pldL 1.44 [1.41, 1.48]  cap gain native 1.035 latin 1.000  LW 1.92 [1.87, 1.97]
+
+FERT DROP (Latin < 0.75 x native tokens/word): 5 of 5 languages (need 5) -> PASS
+NATIVE > LATIN (pld7): 5 of 5 (need 4) -> PASS
+CAP MATTERS (cap gain larger for native): 5 of 5 (need 4) -> PASS
+LW NATIVE > LATIN: 5 of 5 (need 4) -> PASS

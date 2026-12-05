@@ -1,0 +1,95 @@
+Exp14 (world): qwen3-1.7b fp16 on Tesla T4, max chain 7, greedy, 128 new tokens.
+[world] training prompts per language (source counts): {'English': {'aya': 600, 'wiki': 0}, 'Russian': {'aya': 312, 'wiki': 288}, 'Arabic': {'aya': 600, 'wiki': 0}, 'Thai': {'aya': 498, 'wiki': 102}, 'Japanese': {'aya': 600, 'wiki': 0}, 'Korean': {'aya': 235, 'wiki': 365}, 'Vietnamese': {'aya': 600, 'wiki': 0}}
+[world] test [('English', 40), ('Russian', 40), ('Arabic', 40), ('Thai', 40), ('Japanese', 40), ('Korean', 40), ('Vietnamese', 40)], dev [('English', 16), ('Russian', 16), ('Arabic', 16), ('Thai', 16), ('Japanese', 16), ('Korean', 16), ('Vietnamese', 16)]
+[world] new head: 38330 rows (6330 new), chosen from target answers
+DEV choice (pooled speedup over plain on dev prompts):
+   big_ad global: thr 0.0: 1.149x  thr 0.2: 1.224x  thr 0.4: 1.289x  thr 0.6: 1.299x  thr 0.8: 1.271x  -> 0.6
+   English    big: fx:1.39 0.0:1.25 0.2:1.38 0.4:1.40 0.6:1.42 0.8:1.32 -> 0.6   hy: 0.2:1.36 0.4:1.38 0.6:1.37 0.8:1.31 -> 0.4
+   Russian    big: fx:1.18 0.0:1.21 0.2:1.24 0.4:1.31 0.6:1.32 0.8:1.30 -> 0.6   hy: 0.2:1.25 0.4:1.30 0.6:1.31 0.8:1.33 -> 0.8
+   Arabic     big: fx:1.19 0.0:1.17 0.2:1.24 0.4:1.28 0.6:1.32 0.8:1.33 -> 0.8   hy: 0.2:1.25 0.4:1.35 0.6:1.32 0.8:1.33 -> 0.4
+   Thai       big: fx:1.40 0.0:1.30 0.2:1.40 0.4:1.51 0.6:1.50 0.8:1.47 -> 0.4   hy: 0.2:1.40 0.4:1.51 0.6:1.58 0.8:1.54 -> 0.6
+   Japanese   big: fx:1.02 0.0:1.03 0.2:1.07 0.4:1.12 0.6:1.16 0.8:1.15 -> 0.6   hy: 0.2:1.08 0.4:1.13 0.6:1.17 0.8:1.19 -> 0.8
+   Korean     big: fx:1.16 0.0:1.09 0.2:1.20 0.4:1.31 0.6:1.27 0.8:1.22 -> 0.4   hy: 0.2:1.18 0.4:1.28 0.6:1.29 0.8:1.25 -> 0.6
+   Vietnamese big: fx:1.02 0.0:1.03 0.2:1.08 0.4:1.15 0.6:1.15 0.8:1.13 -> 0.6   hy: 0.2:1.08 0.4:1.15 0.6:1.16 0.8:1.18 -> 0.8
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+English (39 prompts)  per-language choice: big_pl 0.6, hy_pl 0.4
+   old_ad    1.37x [1.28, 1.49]   tau 1.54   drafts 0.79   plain 60%   identical 92%
+   ngram_ad  1.12x [1.09, 1.16]   tau 1.12   drafts 0.41   plain 78%   identical 95%
+   big_fx    1.34x [1.22, 1.47]   tau 2.03   drafts 7.00   plain 0%   identical 92%
+   big_ad    1.37x [1.28, 1.47]   tau 1.54   drafts 0.78   plain 60%   identical 95%
+   big_pl    1.37x [1.29, 1.48]   tau 1.54   drafts 0.78   plain 60%   identical 95%
+   hy_pl     1.38x [1.29, 1.50]   tau 1.54   drafts 1.14   plain 54%   identical 97%
+   ratio big_ad/old_ad: 0.998 [0.970, 1.028]
+   ratio big_pl/big_fx: 1.026 [0.982, 1.073]
+   ratio hy_pl/big_pl: 1.006 [0.968, 1.049]
+Russian (38 prompts)  per-language choice: big_pl 0.6, hy_pl 0.8
+   old_ad    1.20x [1.13, 1.29]   tau 1.31   drafts 0.70   plain 70%   identical 92%
+   ngram_ad  1.09x [1.06, 1.13]   tau 1.09   drafts 0.26   plain 82%   identical 89%
+   big_fx    1.13x [1.03, 1.27]   tau 1.71   drafts 7.00   plain 0%   identical 89%
+   big_ad    1.27x [1.19, 1.38]   tau 1.41   drafts 0.87   plain 65%   identical 92%
+   big_pl    1.27x [1.19, 1.38]   tau 1.41   drafts 0.87   plain 65%   identical 92%
+   hy_pl     1.29x [1.20, 1.41]   tau 1.41   drafts 0.73   plain 63%   identical 89%
+   ratio big_ad/old_ad: 1.063 [1.031, 1.098]
+   ratio big_pl/big_fx: 1.123 [1.079, 1.166]
+   ratio hy_pl/big_pl: 1.014 [0.985, 1.040]
+Arabic (39 prompts)  per-language choice: big_pl 0.8, hy_pl 0.4
+   old_ad    1.10x [1.06, 1.16]   tau 1.19   drafts 0.47   plain 74%   identical 92%
+   ngram_ad  1.10x [1.08, 1.12]   tau 1.10   drafts 0.27   plain 81%   identical 92%
+   big_fx    1.02x [0.97, 1.09]   tau 1.56   drafts 7.00   plain 0%   identical 92%
+   big_ad    1.14x [1.10, 1.21]   tau 1.25   drafts 0.56   plain 72%   identical 95%
+   big_pl    1.16x [1.11, 1.23]   tau 1.28   drafts 0.45   plain 73%   identical 90%
+   hy_pl     1.14x [1.09, 1.19]   tau 1.24   drafts 0.80   plain 69%   identical 95%
+   ratio big_ad/old_ad: 1.036 [1.000, 1.081]
+   ratio big_pl/big_fx: 1.136 [1.110, 1.161]
+   ratio hy_pl/big_pl: 0.977 [0.946, 1.005]
+Thai (38 prompts)  per-language choice: big_pl 0.4, hy_pl 0.6
+   old_ad    1.30x [1.23, 1.37]   tau 1.45   drafts 0.81   plain 63%   identical 89%
+   ngram_ad  1.17x [1.14, 1.19]   tau 1.17   drafts 0.27   plain 78%   identical 89%
+   big_fx    1.33x [1.25, 1.42]   tau 2.03   drafts 7.00   plain 0%   identical 97%
+   big_ad    1.43x [1.36, 1.50]   tau 1.61   drafts 1.01   plain 57%   identical 84%
+   big_pl    1.39x [1.32, 1.48]   tau 1.60   drafts 1.43   plain 56%   identical 92%
+   hy_pl     1.44x [1.36, 1.52]   tau 1.62   drafts 1.02   plain 54%   identical 89%
+   ratio big_ad/old_ad: 1.102 [1.061, 1.144]
+   ratio big_pl/big_fx: 1.050 [1.015, 1.084]
+   ratio hy_pl/big_pl: 1.030 [1.003, 1.063]
+Japanese (39 prompts)  per-language choice: big_pl 0.6, hy_pl 0.8
+   old_ad    1.08x [1.05, 1.11]   tau 1.16   drafts 0.43   plain 77%   identical 95%
+   ngram_ad  1.19x [1.14, 1.24]   tau 1.18   drafts 0.45   plain 75%   identical 92%
+   big_fx    1.06x [1.00, 1.14]   tau 1.61   drafts 7.00   plain 0%   identical 92%
+   big_ad    1.21x [1.16, 1.27]   tau 1.32   drafts 0.66   plain 67%   identical 95%
+   big_pl    1.21x [1.16, 1.27]   tau 1.32   drafts 0.66   plain 67%   identical 95%
+   hy_pl     1.24x [1.18, 1.30]   tau 1.34   drafts 0.61   plain 64%   identical 87%
+   ratio big_ad/old_ad: 1.116 [1.082, 1.157]
+   ratio big_pl/big_fx: 1.139 [1.102, 1.173]
+   ratio hy_pl/big_pl: 1.024 [1.001, 1.046]
+Korean (39 prompts)  per-language choice: big_pl 0.4, hy_pl 0.6
+   old_ad    1.24x [1.19, 1.29]   tau 1.37   drafts 0.63   plain 66%   identical 92%
+   ngram_ad  1.10x [1.08, 1.12]   tau 1.10   drafts 0.20   plain 84%   identical 92%
+   big_fx    1.16x [1.09, 1.23]   tau 1.75   drafts 7.00   plain 0%   identical 97%
+   big_ad    1.24x [1.19, 1.31]   tau 1.37   drafts 0.59   plain 68%   identical 90%
+   big_pl    1.27x [1.21, 1.33]   tau 1.41   drafts 0.81   plain 64%   identical 90%
+   hy_pl     1.27x [1.21, 1.34]   tau 1.39   drafts 0.63   plain 64%   identical 95%
+   ratio big_ad/old_ad: 1.002 [0.965, 1.040]
+   ratio big_pl/big_fx: 1.095 [1.066, 1.126]
+   ratio hy_pl/big_pl: 1.003 [0.979, 1.025]
+Vietnamese (40 prompts)  per-language choice: big_pl 0.6, hy_pl 0.8
+   old_ad    1.12x [1.10, 1.16]   tau 1.22   drafts 0.48   plain 72%   identical 100%
+   ngram_ad  1.13x [1.10, 1.15]   tau 1.12   drafts 0.22   plain 83%   identical 100%
+   big_fx    0.99x [0.95, 1.03]   tau 1.49   drafts 7.00   plain 0%   identical 95%
+   big_ad    1.17x [1.13, 1.21]   tau 1.27   drafts 0.53   plain 70%   identical 98%
+   big_pl    1.16x [1.13, 1.20]   tau 1.27   drafts 0.53   plain 70%   identical 98%
+   hy_pl     1.17x [1.14, 1.21]   tau 1.26   drafts 0.44   plain 69%   identical 92%
+   ratio big_ad/old_ad: 1.041 [1.016, 1.070]
+   ratio big_pl/big_fx: 1.179 [1.161, 1.200]
+   ratio hy_pl/big_pl: 1.005 [0.985, 1.026]
+
+DATA: big_ad >= 1.05 x old_ad in ['Russian', 'Thai', 'Japanese'] (need 4 of 6) -> FAIL
+ENGLISH: big_ad / old_ad = 0.998 (need >= 0.97) -> PASS
+KEEP: big_pl < 0.97 x big_fx in none -> PASS
+FLOOR: big_pl < 0.97x in none -> PASS
+HYBRID: hy_pl > big_pl in Japanese: True; hy_pl < 0.97 x big_pl in none -> PASS
+VS NGRAM: final = hy_pl; faster than ngram_ad in ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (need 5 of 6) -> PASS
+EXACT: 70/73 differing outputs first differ at a near-tie; median gap 0.016 -> PASS
+REPLICATE (descriptive): old_ad differs from exp13 lora_ad by > 0.10x in none

@@ -1,0 +1,7 @@
+Exp38 bench: folders ['/kaggle/working/specdec_results/exp38_bench_qwen3-1.7b_s0of2']
+GEOMEAN all keys: tr 2.398x, ours_g_nc 2.464x, ours_cal_nc 2.587x, ours_h_nc 2.544x
+GEOMEAN Spec-Bench: tr 2.071x, ours_g_nc 1.806x, ours_cal_nc 1.943x, ours_h_nc 1.866x
+H BEST -> PASS
+H SPEC-BENCH -> FAIL
+FLOOR: below 0.97x in none -> PASS
+EXACT (ours): 61/61 differing outputs first differ at a near-tie -> PASS

@@ -1,0 +1,28 @@
+Exp15 (indic): target qwen3-1.7b fp16 on Tesla T4, draft Qwen/Qwen3-0.6B, max chain 7, greedy, 32 new tokens.
+[indic] training prompts per language (source counts): {'English': {'aya': 4, 'wiki': 0}, 'Hindi': {'aya': 4, 'wiki': 2}, 'Bengali': {'aya': 4, 'wiki': 0}, 'Tamil': {'aya': 4, 'wiki': 0}, 'Telugu': {'aya': 4, 'wiki': 0}, 'Marathi': {'aya': 4, 'wiki': 0}, 'Hinglish': {'aya': 4, 'wiki': 0}}
+DEV choice (fine-tuned 0.6B, pooled speedup over plain):
+   global: thr 0.0: 0.554x  thr 0.4: 0.615x  -> 0.4
+   English    0.0:0.41 0.4:0.53 -> 0.4
+   Hindi      0.0:0.74 0.4:0.72 -> 0.0
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+English (1 prompts)  ft_pl thr 0.4   exp13 lora_ad 1.45x
+   ngram_ad  1.15x [1.15, 1.15]   tau 1.15   drafts 1.04   plain 78%   identical 100%
+   q06_fx    0.37x [0.37, 0.37]   tau 3.27   drafts 7.00   plain 0%   identical 100%
+   q06_ad    0.62x [0.62, 0.62]   tau 2.57   drafts 1.79   plain 36%   identical 100%
+   ft_fx     0.38x [0.38, 0.38]   tau 3.36   drafts 7.00   plain 0%   identical 100%
+   ft_ad     0.59x [0.59, 0.59]   tau 2.77   drafts 2.38   plain 23%   identical 100%
+   ft_pl     0.60x [0.60, 0.60]   tau 2.77   drafts 2.38   plain 23%   identical 100%
+Hindi (1 prompts)  ft_pl thr 0.0   exp13 lora_ad 1.30x
+   ngram_ad  1.20x [1.20, 1.20]   tau 1.19   drafts 0.77   plain 65%   identical 100%
+   q06_fx    0.80x [0.80, 0.80]   tau 6.40   drafts 7.00   plain 0%   identical 100%
+   q06_ad    0.73x [0.73, 0.73]   tau 5.33   drafts 6.00   plain 0%   identical 100%
+   ft_fx     0.80x [0.80, 0.80]   tau 7.00   drafts 7.00   plain 0%   identical 100%
+   ft_ad     0.87x [0.87, 0.87]   tau 6.40   drafts 6.20   plain 0%   identical 100%
+   ft_pl     0.80x [0.80, 0.80]   tau 7.00   drafts 7.00   plain 0%   identical 100%
+
+FT TAU: ft_fx tau >= q06_fx tau + 0.3 in ['Hindi'] (need 4 of 1) -> FAIL
+FT SPEED: best fine-tuned >= 1.10 x q06_ad in ['Hindi'] (need 4 of 1) -> FAIL
+VS OURS: exp13 lora_ad faster than the best fine-tuned 0.6B in ['Hindi'] (need 5 of 1; ties < 0.05x: none) -> FAIL
+(descriptive) fine-tuned 0.6B lower bound > 1.0x in none

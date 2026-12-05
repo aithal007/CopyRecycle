@@ -1,0 +1,26 @@
+tau per group (geomean over keys); ratio vs cr
+CHAT-EN   cr 1.504 | rebound x1.000 ccr x0.998 hebb x0.982 cdcl x1.000 deadbeat x1.000 skolem x1.000 splice x1.000 longspine x1.000
+CHAT-XX   cr 2.383 | rebound x1.001 ccr x1.026 hebb x1.001 cdcl x0.988 deadbeat x0.997 skolem x1.001 splice x0.999 longspine x0.982
+CODE      cr 2.086 | rebound x1.011 ccr x1.050 hebb x1.050 cdcl x0.991 deadbeat x0.999 skolem x1.001 splice x1.000 longspine x0.997
+MATH      cr 3.007 | rebound x1.000 ccr x1.010 hebb x0.986 cdcl x0.992 deadbeat x0.997 skolem x1.014 splice x0.998 longspine x0.967
+NEWS-EN   cr 1.707 | rebound x1.001 ccr x1.005 hebb x0.997 cdcl x0.998 deadbeat x0.998 skolem x1.000 splice x1.000 longspine x0.965
+NEWS-XX   cr 4.584 | rebound x1.001 ccr x1.037 hebb x1.003 cdcl x0.992 deadbeat x1.002 skolem x1.000 splice x0.998 longspine x0.975
+SB        cr 1.497 | rebound x1.000 ccr x1.003 hebb x0.992 cdcl x0.998 deadbeat x0.997 skolem x1.009 splice x0.999 longspine x0.976
+TRANS-XX  cr 1.642 | rebound x1.002 ccr x1.029 hebb x1.016 cdcl x0.985 deadbeat x0.999 skolem x1.000 splice x0.999 longspine x0.987
+RULE rebound: max x1.011, min x1.000 -> FAIL
+RULE ccr: max x1.050, min x0.998 -> PASS
+RULE hebb: max x1.050, min x0.982 -> FAIL
+RULE cdcl: max x1.000, min x0.985 -> FAIL
+RULE deadbeat: max x1.002, min x0.997 -> FAIL
+RULE skolem: max x1.014, min x1.000 -> FAIL
+RULE splice: max x1.000, min x0.998 -> FAIL
+RULE longspine: max x1.000, min x0.965 -> FAIL
+FINAL CANDIDATE ['ccr']
+  CHAT-EN   cr 1.504 final 1.502 x0.998
+  CHAT-XX   cr 2.383 final 2.445 x1.026
+  CODE      cr 2.086 final 2.190 x1.050
+  MATH      cr 3.007 final 3.038 x1.010
+  NEWS-EN   cr 1.707 final 1.716 x1.005
+  NEWS-XX   cr 4.584 final 4.755 x1.037
+  SB        cr 1.497 final 1.502 x1.003
+  TRANS-XX  cr 1.642 final 1.690 x1.029

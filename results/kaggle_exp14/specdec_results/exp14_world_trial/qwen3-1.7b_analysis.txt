@@ -1,0 +1,40 @@
+Exp14 (world): qwen3-1.7b fp16 on Tesla T4, max chain 7, greedy, 32 new tokens.
+[world] training prompts per language (source counts): {'English': {'aya': 4, 'wiki': 0}, 'Russian': {'aya': 4, 'wiki': 2}, 'Arabic': {'aya': 4, 'wiki': 0}, 'Thai': {'aya': 4, 'wiki': 0}, 'Japanese': {'aya': 4, 'wiki': 0}, 'Korean': {'aya': 4, 'wiki': 0}, 'Vietnamese': {'aya': 4, 'wiki': 0}}
+[world] test [('English', 1), ('Russian', 1), ('Arabic', 1), ('Thai', 1), ('Japanese', 1), ('Korean', 1), ('Vietnamese', 1)], dev [('English', 1), ('Russian', 1), ('Arabic', 1), ('Thai', 1), ('Japanese', 1), ('Korean', 1), ('Vietnamese', 1)]
+[world] new head: 32666 rows (666 new), chosen from target answers
+DEV choice (pooled speedup over plain on dev prompts):
+   big_ad global: thr 0.0: 0.951x  thr 0.4: 1.021x  -> 0.4
+   English    big: fx:0.88 0.0:0.93 0.4:1.04 -> 0.4   hy: 0.4:0.99 -> 0.4
+   Russian    big: fx:0.80 0.0:0.97 0.4:1.00 -> 0.4   hy: 0.4:1.18 -> 0.4
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+English (1 prompts)  per-language choice: big_pl 0.4, hy_pl 0.4
+   old_ad    1.23x [1.23, 1.23]   tau 1.41   drafts 0.64   plain 64%   identical 100%
+   ngram_ad  1.15x [1.15, 1.15]   tau 1.15   drafts 1.04   plain 81%   identical 100%
+   big_fx    1.14x [1.14, 1.14]   tau 1.63   drafts 7.00   plain 0%   identical 100%
+   big_ad    1.25x [1.25, 1.25]   tau 1.48   drafts 1.14   plain 52%   identical 100%
+   big_pl    1.37x [1.37, 1.37]   tau 1.48   drafts 1.14   plain 52%   identical 100%
+   hy_pl     1.37x [1.37, 1.37]   tau 1.48   drafts 1.43   plain 48%   identical 100%
+   ratio big_ad/old_ad: 1.010 [1.010, 1.010]
+   ratio big_pl/big_fx: 1.201 [1.201, 1.201]
+   ratio hy_pl/big_pl: 0.998 [0.998, 0.998]
+Russian (1 prompts)  per-language choice: big_pl 0.4, hy_pl 0.4
+   old_ad    1.07x [1.07, 1.07]   tau 1.15   drafts 0.50   plain 70%   identical 100%
+   ngram_ad  1.01x [1.01, 1.01]   tau 1.00   drafts 0.39   plain 87%   identical 100%
+   big_fx    0.72x [0.72, 0.72]   tau 1.05   drafts 7.00   plain 0%   identical 0%
+   big_ad    0.95x [0.95, 0.95]   tau 1.00   drafts 0.09   plain 91%   identical 100%
+   big_pl    0.92x [0.92, 0.92]   tau 1.00   drafts 0.09   plain 91%   identical 100%
+   hy_pl     0.99x [0.99, 0.99]   tau 1.05   drafts 0.27   plain 82%   identical 100%
+   ratio big_ad/old_ad: 0.884 [0.884, 0.884]
+   ratio big_pl/big_fx: 1.283 [1.283, 1.283]
+   ratio hy_pl/big_pl: 1.078 [1.078, 1.078]
+
+DATA: big_ad >= 1.05 x old_ad in none (need 4 of 1) -> FAIL
+ENGLISH: big_ad / old_ad = 1.010 (need >= 0.97) -> PASS
+KEEP: big_pl < 0.97 x big_fx in none -> PASS
+FLOOR: big_pl < 0.97x in ['Russian'] -> FAIL
+HYBRID: hy_pl > big_pl in Japanese: False; hy_pl < 0.97 x big_pl in none -> FAIL
+VS NGRAM: final = big_pl; faster than ngram_ad in none (need 5 of 1) -> FAIL
+EXACT: 1/1 differing outputs first differ at a near-tie; median gap 0.016 -> PASS
+REPLICATE (descriptive): old_ad differs from exp13 lora_ad by > 0.10x in ['English 1.23 vs 1.37', 'Russian 1.07 vs 1.20']

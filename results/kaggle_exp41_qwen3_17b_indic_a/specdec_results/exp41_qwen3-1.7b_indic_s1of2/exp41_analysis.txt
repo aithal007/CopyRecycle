@@ -1,0 +1,12 @@
+Exp41: morphology-aware near-copy sources on CopyRecycle (no store)
+
+GEOMEAN 1.7B indic chat (2 langs): cr 3.768x, cr_stem 3.700x, cr_lex 3.794x, cr_all 3.691x | stem x0.982 lex x1.007 all x0.980
+GEOMEAN 1.7B indic news (3 langs): cr 6.979x, cr_stem 6.914x, cr_lex 7.096x, cr_all 7.157x | stem x0.991 lex x1.017 all x1.025
+ALL HELPS INDIC (cr_all >= 1.05 x cr, news and chat): [('1.7B', 'news', 1.025), ('1.7B', 'chat', 0.98)] -> FAIL
+STRONG (Indic chat >= 1.10): [('1.7B', 0.98)] -> FAIL
+MORPH-SPECIFIC (Indic gain > World gain): [] -> n/a
+PART HELPS (cr_stem >= 1.02 x cr in >= 1 Indic phase): [0.991, 0.982] -> FAIL
+PART HELPS (cr_lex >= 1.02 x cr in >= 1 Indic phase): [1.017, 1.007] -> FAIL
+NO HARM (cr_all >= 0.98 x cr everywhere) -> FAIL
+FLOOR: below 0.97x in none -> PASS
+EXACT: 9/9 differing outputs first differ at a near-tie -> PASS

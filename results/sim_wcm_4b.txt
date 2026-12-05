@@ -1,0 +1,12 @@
+tau per group (geomean over keys); ratio vs cap1r
+CHAT-EN   cr 1.311 cap1r 1.362 | wcm x1.000 wcm2 x1.000 wcmtr x1.000
+CHAT-XX   cr 2.071 cap1r 2.169 | wcm x1.011 wcm2 x1.011 wcmtr x1.003
+CODE      cr 2.564 cap1r 2.679 | wcm x1.006 wcm2 x1.008 wcmtr x1.000
+MATH      cr 2.697 cap1r 2.816 | wcm x1.006 wcm2 x1.008 wcmtr x1.001
+NEWS-EN   cr 1.796 cap1r 1.900 | wcm x0.998 wcm2 x0.998 wcmtr x0.999
+NEWS-XX   cr 4.089 cap1r 4.177 | wcm x1.018 wcm2 x1.020 wcmtr x1.003
+SB        cr 1.466 cap1r 1.529 | wcm x1.000 wcm2 x1.000 wcmtr x1.000
+TRANS-XX  cr 1.509 cap1r 1.578 | wcm x1.003 wcm2 x1.003 wcmtr x1.002
+wcm: min x0.998 geomean x1.005 -> no
+wcm2: min x0.998 geomean x1.006 -> no
+wcmtr: min x0.999 geomean x1.001 -> no

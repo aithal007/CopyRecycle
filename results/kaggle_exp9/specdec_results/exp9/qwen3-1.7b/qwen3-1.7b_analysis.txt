@@ -1,0 +1,33 @@
+exp9: real speculative decoding, qwen3-1.7b on Tesla T4, chain depth 7, greedy, 128 new tokens. Mean [95% bootstrap interval] over prompts.
+tau = tokens per target call; speedup = plain decoding time / speculative time (same prompts).
+
+English (93 prompts; output identical to plain greedy: base 95%, frozen 95%, routed 95%)
+   base     tau 2.07 [1.93, 2.24]   speedup 1.24x [1.16, 1.32]
+   frozen   tau 2.02 [1.89, 2.17]   speedup 1.19x [1.13, 1.26]
+   routed   tau 2.02 [1.88, 2.17]   speedup 1.19x [1.13, 1.26]   routed to retrained head in 2% of rounds
+Russian (95 prompts; output identical to plain greedy: base 95%, frozen 95%, routed 95%)
+   base     tau 1.13 [1.11, 1.15]   speedup 0.77x [0.76, 0.79]
+   frozen   tau 1.52 [1.47, 1.57]   speedup 0.97x [0.94, 1.00]
+   routed   tau 1.51 [1.46, 1.57]   speedup 0.96x [0.93, 1.00]   routed to retrained head in 100% of rounds
+Arabic (96 prompts; output identical to plain greedy: base 94%, frozen 94%, routed 94%)
+   base     tau 1.10 [1.07, 1.14]   speedup 0.74x [0.73, 0.76]
+   frozen   tau 1.42 [1.38, 1.47]   speedup 0.92x [0.89, 0.95]
+   routed   tau 1.44 [1.40, 1.50]   speedup 0.93x [0.90, 0.96]   routed to retrained head in 100% of rounds
+Thai (98 prompts; output identical to plain greedy: base 95%, frozen 95%, routed 95%)
+   base     tau 1.10 [1.07, 1.13]   speedup 0.74x [0.72, 0.76]
+   frozen   tau 1.67 [1.62, 1.72]   speedup 1.10x [1.06, 1.13]
+   routed   tau 1.67 [1.62, 1.72]   speedup 1.09x [1.06, 1.12]   routed to retrained head in 98% of rounds
+Japanese (98 prompts; output identical to plain greedy: base 94%, frozen 94%, routed 94%)
+   base     tau 1.16 [1.13, 1.19]   speedup 0.80x [0.78, 0.83]
+   frozen   tau 1.44 [1.39, 1.49]   speedup 0.93x [0.90, 0.97]
+   routed   tau 1.40 [1.36, 1.45]   speedup 0.92x [0.90, 0.95]   routed to retrained head in 97% of rounds
+Korean (97 prompts; output identical to plain greedy: base 93%, frozen 93%, routed 93%)
+   base     tau 1.38 [1.35, 1.42]   speedup 0.92x [0.90, 0.95]
+   frozen   tau 1.54 [1.49, 1.60]   speedup 0.98x [0.96, 1.01]
+   routed   tau 1.54 [1.48, 1.59]   speedup 0.98x [0.96, 1.01]   routed to retrained head in 98% of rounds
+Vietnamese (99 prompts; output identical to plain greedy: base 94%, frozen 94%, routed 94%)
+   base     tau 1.27 [1.23, 1.31]   speedup 0.82x [0.80, 0.84]
+   frozen   tau 1.60 [1.54, 1.66]   speedup 0.99x [0.96, 1.02]
+   routed   tau 1.60 [1.54, 1.66]   speedup 0.99x [0.96, 1.02]   routed to retrained head in 0% of rounds
+
+routed: tau +0.25 in ['Russian', 'Arabic', 'Thai', 'Vietnamese'] (need all 6); English change -2.3% (need within 2%); speedup >= 1.1x in none (need 5 of 6) -> FAIL

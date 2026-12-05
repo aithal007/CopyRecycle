@@ -1,0 +1,50 @@
+Exp45 TR-heavier rounds / budget 128 / timing: folders ['/kaggle/working/specdec_results/exp45_qwen3-4b_s0of1_trial']
+
+SB|writing (1 prompts, exp45; plain reply in SB|writing script: n/a; mean prompt 55 tokens)
+   tr        1.37x [1.37, 1.37]   tau 1.57   drafts 42.67   plain 33%   identical 100%
+   L4cap     1.49x [1.49, 1.49]   tau 1.72   drafts 49.44   plain 22%   identical 100%
+   L4cap2    1.55x [1.55, 1.55]   tau 1.72   drafts 49.44   plain 22%   identical 100%
+   ratio L4cap2/L4cap: 1.035 [1.035, 1.035]
+   ratio L4cap/tr: 1.090 [1.090, 1.090]
+HumanEval (1 prompts, exp45; plain reply in HumanEval script: n/a; mean prompt 167 tokens)
+   tr        2.04x [2.04, 2.04]   tau 2.38   drafts 54.15   plain 15%   identical 100%
+   L4cap     2.57x [2.57, 2.57]   tau 3.10   drafts 44.60   plain 30%   identical 100%
+   L4cap2    2.56x [2.56, 2.56]   tau 3.10   drafts 44.60   plain 30%   identical 100%
+   ratio L4cap2/L4cap: 0.998 [0.998, 0.998]
+   ratio L4cap/tr: 1.261 [1.261, 1.261]
+MGSM|te (1 prompts, exp45; plain reply in MGSM|te script: n/a; mean prompt 495 tokens)
+   tr        2.10x [2.10, 2.10]   tau 3.20   drafts 64.00   plain 0%   identical 100%
+   L4cap     4.19x [4.19, 4.19]   tau 11.67   drafts 62.33   plain 0%   identical 100%
+   L4cap2    4.22x [4.22, 4.22]   tau 11.67   drafts 62.00   plain 0%   identical 100%
+   ratio L4cap2/L4cap: 1.006 [1.006, 1.006]
+   ratio L4cap/tr: 1.993 [1.993, 1.993]
+NEWS|Telugu (1 prompts, exp45; plain reply in NEWS|Telugu script: n/a; mean prompt 353 tokens)
+   tr        2.11x [2.11, 2.11]   tau 2.82   drafts 64.00   plain 0%   identical 100%
+   L4cap     5.07x [5.07, 5.07]   tau 11.00   drafts 61.33   plain 0%   identical 100%
+   L4cap2    5.10x [5.10, 5.10]   tau 11.00   drafts 61.33   plain 0%   identical 100%
+   ratio L4cap2/L4cap: 1.006 [1.006, 1.006]
+   ratio L4cap/tr: 2.404 [2.404, 2.404]
+CHAT|Telugu (1 prompts, exp45; plain reply in CHAT|Telugu script: n/a; mean prompt 122 tokens)
+   tr        2.17x [2.17, 2.17]   tau 2.67   drafts 64.00   plain 0%   identical 100%
+   L4cap     3.24x [3.24, 3.24]   tau 4.00   drafts 62.00   plain 0%   identical 100%
+   L4cap2    3.20x [3.20, 3.20]   tau 4.00   drafts 62.12   plain 0%   identical 100%
+   ratio L4cap2/L4cap: 0.989 [0.989, 0.989]
+   ratio L4cap/tr: 1.488 [1.488, 1.488]
+TRANS|Telugu (1 prompts, exp45; plain reply in TRANS|Telugu script: n/a; mean prompt 145 tokens)
+   tr        1.89x [1.89, 1.89]   tau 2.29   drafts 59.43   plain 7%   identical 100%
+   L4cap     1.87x [1.87, 1.87]   tau 2.21   drafts 59.43   plain 7%   identical 100%
+   L4cap2    2.16x [2.16, 2.16]   tau 2.67   drafts 58.50   plain 8%   identical 100%
+   ratio L4cap2/L4cap: 1.158 [1.158, 1.158]
+   ratio L4cap/tr: 0.987 [0.987, 0.987]
+
+GROUP SB: speed tr 1.370x, L4cap 1.494x, L4cap2 1.545x | tau tr 1.52, L4cap 1.78, L4cap2 1.78
+GROUP CM: speed tr 2.071x, L4cap 3.283x, L4cap2 3.289x | tau tr 2.78, L4cap 4.92, L4cap2 4.92
+GROUP NEWS-XX: speed tr 2.110x, L4cap 5.072x, L4cap2 5.101x | tau tr 2.91, L4cap 10.67, L4cap2 10.67
+GROUP CHAT-XX: speed tr 2.174x, L4cap 3.236x, L4cap2 3.201x | tau tr 2.67, L4cap 4.00, L4cap2 4.00
+GROUP TRANS-XX: speed tr 1.893x, L4cap 1.868x, L4cap2 2.163x | tau tr 2.29, L4cap 2.29, L4cap2 2.67
+CAP2 ADOPT: L4cap2/L4cap [('SB', 1.035), ('CM', 1.002), ('NEWS-XX', 1.006), ('CHAT-XX', 0.989), ('TRANS-XX', 1.158)], geomean 1.036 -> FAIL
+L4cap vs TR: TRANS-XX 0.987, SB 1.090
+TIMING exp45_qwen3-4b_s0of1_trial: tr draft 0.40 + commit 0.00 ms/round, L4cap draft 0.83 + commit 0.01 ms/round, L4cap2 draft 0.81 + commit 0.01 ms/round
+FLOOR (ours): below 0.97x in none -> PASS
+EXACT (ours): 0/0 differing outputs first differ at a near-tie -> PASS
+keys 6, rows 6

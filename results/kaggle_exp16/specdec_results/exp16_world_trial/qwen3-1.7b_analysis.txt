@@ -1,0 +1,37 @@
+Exp16 (world): qwen3-1.7b fp16 on Tesla T4, max chain 7, greedy, 32 new tokens.
+[world] training prompts per language (source counts): {'English': {'aya': 4, 'wiki': 0}, 'Russian': {'aya': 4, 'wiki': 2}, 'Arabic': {'aya': 4, 'wiki': 0}, 'Thai': {'aya': 4, 'wiki': 0}, 'Japanese': {'aya': 4, 'wiki': 0}, 'Korean': {'aya': 4, 'wiki': 0}, 'Vietnamese': {'aya': 4, 'wiki': 0}}
+[world] reused 30 of 30 target answers from exp14
+[world] draft rows: 32705 (705 new), same for every arm
+DEV choice for full / scratch (pooled speedup over plain on dev prompts):
+   English    full: fx:0.80 0.0:0.90 0.4:0.98 -> 0.4   scratch: fx:0.71 0.0:0.93 0.4:0.90 -> 0.0
+   Russian    full: fx:0.77 0.0:0.92 0.4:0.95 -> 0.4   scratch: fx:0.68 0.0:0.93 0.4:0.91 -> 0.0
+   ours: exp14's dev choice {'English': 'fx', 'Russian': 'fx', 'Arabic': 'fx', 'Thai': 'fx', 'Japanese': 'fx', 'Korean': 'fx', 'Vietnamese': 'fx'}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+English (1 prompts)  settings: ours fx, full 0.4, scratch 0.0
+   ours_fx    1.17x [1.17, 1.17]   tau 1.72   drafts 7.00   plain 0%   identical 100%
+   ours_pl    1.19x [1.19, 1.19]   tau 1.72   drafts 7.00   plain 0%   identical 100%
+   full_fx    1.07x [1.07, 1.07]   tau 1.55   drafts 7.00   plain 0%   identical 100%
+   full_pl    1.14x [1.14, 1.14]   tau 1.19   drafts 0.50   plain 73%   identical 100%
+   scratch_fx 0.71x [0.71, 0.71]   tau 1.03   drafts 7.00   plain 0%   identical 100%
+   scratch_pl 0.91x [0.91, 0.91]   tau 1.00   drafts 1.35   plain 81%   identical 100%
+   ratio ours_pl/scratch_pl: 1.312 [1.312, 1.312]
+   ratio ours_pl/full_pl: 1.047 [1.047, 1.047]
+Russian (1 prompts)  settings: ours fx, full 0.4, scratch 0.0
+   ours_fx    0.74x [0.74, 0.74]   tau 1.05   drafts 7.00   plain 0%   identical 0%
+   ours_pl    0.71x [0.71, 0.71]   tau 1.05   drafts 7.00   plain 0%   identical 0%
+   full_fx    0.69x [0.69, 0.69]   tau 1.05   drafts 7.00   plain 0%   identical 0%
+   full_pl    1.04x [1.04, 1.04]   tau 1.05   drafts 0.18   plain 82%   identical 0%
+   scratch_fx 0.74x [0.74, 0.74]   tau 1.05   drafts 7.00   plain 0%   identical 0%
+   scratch_pl 0.97x [0.97, 0.97]   tau 1.00   drafts 1.22   plain 83%   identical 100%
+   ratio ours_pl/scratch_pl: 0.736 [0.736, 0.736]
+   ratio ours_pl/full_pl: 0.690 [0.690, 0.690]
+
+VS SCRATCH: ours_pl >= 1.10 x scratch_pl in none (need 1 of 1) -> FAIL
+VS FULL: ours_pl >= 0.97 x full_pl in none (need 1 of 1) -> FAIL
+ENGLISH: ours_pl / full_pl = 1.047, ours_pl / scratch_pl = 1.312 (need both >= 0.97) -> PASS
+EXACT: 5/5 differing outputs first differ at a near-tie; median gap 0.016 -> PASS
+FULL BETTER (descriptive): full_pl > 1.03 x ours_pl in ['Russian 1.04 vs 0.71']
+SCRATCH SLOW (descriptive): scratch_pl < 1.0x in ['English 0.91', 'Russian 0.97']
+REPLICATE (descriptive): ours_pl differs from exp14 big_pl by > 0.10x in ['English 1.19 vs 1.37', 'Russian 0.71 vs 1.27']

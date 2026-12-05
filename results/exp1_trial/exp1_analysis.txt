@@ -1,0 +1,9 @@
+Chain drafting (top-1, depth 7), greedy verification. tau = mean tokens per target call (accepted + 1).
+outside = share of response tokens outside the draft vocabulary; ends-outside = share of rejections caused by such tokens.
+
+[qwen3-1.7b]  lang       prompts    tau  tokens  outside  ends-outside  ends-wrong
+          English          2   1.78      93     3.2%          5.9%       94.1%
+          Hindi            2   1.27      96    18.8%         21.6%       78.4%
+          Hinglish         2   2.27      27    14.8%         27.3%       72.7%
+
+qwen3-1.7b: Indic languages meeting both conditions: none -> NOT SUPPORTED

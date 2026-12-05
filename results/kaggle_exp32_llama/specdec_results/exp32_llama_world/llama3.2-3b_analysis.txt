@@ -1,0 +1,64 @@
+Exp32 llama (world): llama3.2-3b fp16 on Tesla T4 x 1; separate TR matrix per variant; greedy.
+[world] target llama3.2-3b; corpus answers per language: {}; variants ['sssd64', 'goose', 'ours_g_nc']; budget 64
+
+PHASE news
+English (30 prompts, news; plain reply in English script: n/a; mean prompt 363 tokens)
+   sssd64    1.55x [1.49, 1.61]   tau 1.85   drafts 40.45   plain 22%   identical 93%
+   goose     1.85x [1.79, 1.92]   tau 2.40   drafts 59.21   plain 6%   identical 90%
+   ours_g_nc 1.94x [1.88, 2.02]   tau 2.51   drafts 56.51   plain 9%   identical 90%
+   ratio ours_g_nc/goose: 1.049 [1.024, 1.076]
+Russian (30 prompts, news; plain reply in Russian script: n/a; mean prompt 364 tokens)
+   sssd64    1.98x [1.82, 2.14]   tau 2.42   drafts 40.61   plain 23%   identical 97%
+   goose     2.34x [2.18, 2.51]   tau 3.12   drafts 59.78   plain 5%   identical 93%
+   ours_g_nc 2.31x [2.16, 2.48]   tau 3.05   drafts 57.67   plain 6%   identical 93%
+   ratio ours_g_nc/goose: 0.989 [0.966, 1.013]
+Arabic (30 prompts, news; plain reply in Arabic script: n/a; mean prompt 370 tokens)
+   sssd64    2.05x [1.89, 2.25]   tau 2.62   drafts 47.40   plain 12%   identical 80%
+   goose     2.07x [1.93, 2.22]   tau 2.79   drafts 62.44   plain 2%   identical 87%
+   ours_g_nc 2.35x [2.16, 2.57]   tau 3.16   drafts 59.57   plain 3%   identical 80%
+   ratio ours_g_nc/goose: 1.136 [1.090, 1.189]
+Korean (30 prompts, news; plain reply in Korean script: n/a; mean prompt 370 tokens)
+   sssd64    2.51x [2.26, 2.79]   tau 3.26   drafts 46.35   plain 12%   identical 97%
+   goose     2.93x [2.66, 3.21]   tau 4.10   drafts 61.49   plain 3%   identical 100%
+   ours_g_nc 2.93x [2.66, 3.21]   tau 4.06   drafts 59.74   plain 3%   identical 93%
+   ratio ours_g_nc/goose: 0.998 [0.979, 1.019]
+Vietnamese (30 prompts, news; plain reply in Vietnamese script: n/a; mean prompt 370 tokens)
+   sssd64    1.95x [1.76, 2.15]   tau 2.40   drafts 42.84   plain 19%   identical 97%
+   goose     2.19x [2.07, 2.30]   tau 2.92   drafts 62.08   plain 2%   identical 93%
+   ours_g_nc 2.52x [2.34, 2.69]   tau 3.38   drafts 59.44   plain 3%   identical 93%
+   ratio ours_g_nc/goose: 1.151 [1.111, 1.192]
+Turkish (30 prompts, news; plain reply in Turkish script: n/a; mean prompt 366 tokens)
+   sssd64    2.27x [2.00, 2.59]   tau 2.83   drafts 41.89   plain 19%   identical 97%
+   goose     2.56x [2.28, 2.88]   tau 3.45   drafts 60.67   plain 4%   identical 100%
+   ours_g_nc 2.65x [2.36, 2.96]   tau 3.56   drafts 59.29   plain 4%   identical 97%
+   ratio ours_g_nc/goose: 1.036 [1.011, 1.060]
+Swahili (30 prompts, news; plain reply in Swahili script: n/a; mean prompt 372 tokens)
+   sssd64    2.44x [2.23, 2.70]   tau 3.16   drafts 46.79   plain 10%   identical 87%
+   goose     2.56x [2.37, 2.77]   tau 3.47   drafts 62.92   plain 0%   identical 90%
+   ours_g_nc 2.83x [2.62, 3.06]   tau 3.89   drafts 61.37   plain 1%   identical 87%
+   ratio ours_g_nc/goose: 1.105 [1.055, 1.162]
+Ukrainian (30 prompts, news; plain reply in Ukrainian script: n/a; mean prompt 365 tokens)
+   sssd64    2.07x [1.90, 2.24]   tau 2.58   drafts 42.04   plain 19%   identical 97%
+   goose     2.33x [2.14, 2.53]   tau 3.14   drafts 62.02   plain 2%   identical 97%
+   ours_g_nc 2.39x [2.20, 2.59]   tau 3.21   drafts 60.31   plain 2%   identical 93%
+   ratio ours_g_nc/goose: 1.027 [0.997, 1.059]
+Amharic (30 prompts, news; plain reply in Amharic script: n/a; mean prompt 372 tokens)
+   sssd64    6.99x [6.28, 7.81]   tau 11.51   drafts 48.69   plain 0%   identical 97%
+   goose     6.10x [5.49, 6.82]   tau 9.57   drafts 62.94   plain 0%   identical 90%
+   ours_g_nc 7.33x [6.70, 8.01]   tau 12.37   drafts 62.14   plain 0%   identical 93%
+   ratio ours_g_nc/goose: 1.201 [1.145, 1.261]
+Thai (30 prompts, news; plain reply in Thai script: n/a; mean prompt 370 tokens)
+   sssd64    2.69x [2.43, 2.98]   tau 3.53   drafts 47.23   plain 11%   identical 93%
+   goose     2.92x [2.67, 3.20]   tau 4.05   drafts 62.35   plain 1%   identical 90%
+   ours_g_nc 3.11x [2.84, 3.41]   tau 4.33   drafts 61.19   plain 1%   identical 93%
+   ratio ours_g_nc/goose: 1.065 [1.023, 1.121]
+Japanese (30 prompts, news; plain reply in Japanese script: n/a; mean prompt 370 tokens)
+   sssd64    2.27x [2.10, 2.49]   tau 2.88   drafts 45.08   plain 13%   identical 100%
+   goose     2.74x [2.52, 3.00]   tau 3.75   drafts 61.97   plain 2%   identical 97%
+   ours_g_nc 2.76x [2.57, 3.01]   tau 3.75   drafts 60.57   plain 2%   identical 97%
+   ratio ours_g_nc/goose: 1.009 [0.981, 1.034]
+
+OURS_G >= GOOSE (news, ours_g_nc >= 0.98 x goose): ['Russian', 'Arabic', 'Korean', 'Vietnamese', 'Turkish', 'Swahili', 'Ukrainian', 'Amharic', 'Thai', 'Japanese'] (10 of 10, need 8) -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT: 36/36 differing outputs first differ at a near-tie -> PASS
+GEOMEAN news: sssd64 2.504x, goose 2.730x, ours_g_nc 2.920x

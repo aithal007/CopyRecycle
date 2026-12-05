@@ -1,0 +1,51 @@
+Exp18 (world): qwen3-4b fp16 on Tesla T4, exp17 heads and gate settings, max chain 7, greedy, 32 new tokens.
+[world] target Qwen/Qwen3-4B, head AngelSlim/Qwen3-4B_eagle3, repaired head from /kaggle/input/notebooks/kaggle-user/specdec-exp17/specdec_results/exp17_world
+gate settings (exp17 choices.json): {'base': 0.6, 'perlang': {'English': 0.6, 'Russian': 0.6, 'Arabic': 0.4, 'Thai': 0.4, 'Japanese': 0.6, 'Korean': 0.4, 'Vietnamese': 0.4}}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (1 prompts, XL-Sum; plain reply in English script: 99%; mean prompt 352 tokens)
+   base_ad   1.69x [1.69, 1.69]   tau 2.29   drafts 1.57   plain 29%   identical 100%
+   ngram_ad  1.15x [1.15, 1.15]   tau 1.23   drafts 0.54   plain 65%   identical 100%
+   pld       1.92x [1.92, 1.92]   tau 2.21   drafts 6.00   plain 14%   identical 100%
+   big_pl    1.54x [1.54, 1.54]   tau 1.94   drafts 1.25   plain 50%   identical 100%
+   big_pld   1.58x [1.58, 1.58]   tau 1.82   drafts 2.71   plain 53%   identical 100%
+   ratio big_pl/base_ad: 0.910 [0.910, 0.910]
+   ratio big_pl/ngram_ad: 1.341 [1.341, 1.341]
+   ratio big_pl/pld: 0.802 [0.802, 0.802]
+   ratio big_pld/big_pl: 1.027 [1.027, 1.027]
+Russian (1 prompts, XL-Sum; plain reply in Russian script: 100%; mean prompt 352 tokens)
+   base_ad   0.91x [0.91, 0.91]   tau 1.00   drafts 0.13   plain 87%   identical 100%
+   ngram_ad  1.10x [1.10, 1.10]   tau 1.11   drafts 0.32   plain 75%   identical 100%
+   pld       2.62x [2.62, 2.62]   tau 3.44   drafts 5.44   plain 22%   identical 100%
+   big_pl    1.10x [1.10, 1.10]   tau 1.24   drafts 0.32   plain 76%   identical 100%
+   big_pld   2.54x [2.54, 2.54]   tau 3.44   drafts 4.67   plain 33%   identical 100%
+   ratio big_pl/base_ad: 1.205 [1.205, 1.205]
+   ratio big_pl/ngram_ad: 1.002 [1.002, 1.002]
+   ratio big_pl/pld: 0.421 [0.421, 0.421]
+   ratio big_pld/big_pl: 2.307 [2.307, 2.307]
+
+PHASE B: in domain (Aya test prompts)
+English (1 prompts, Aya; plain reply in English script: n/a; mean prompt 45 tokens)
+   pld       1.13x [1.13, 1.13]   tau 1.27   drafts 1.85   plain 73%   identical 100%
+   big_pl    1.37x [1.37, 1.37]   tau 1.55   drafts 0.75   plain 65%   identical 100%
+   big_pld   1.31x [1.31, 1.31]   tau 1.50   drafts 1.91   plain 64%   identical 100%
+   ratio big_pl/pld: 1.213 [1.213, 1.213]
+   ratio big_pld/big_pl: 0.959 [0.959, 0.959]
+Russian (1 prompts, Aya; plain reply in Russian script: n/a; mean prompt 48 tokens)
+   pld       0.95x [0.95, 0.95]   tau 1.00   drafts 0.88   plain 88%   identical 100%
+   big_pl    0.97x [0.97, 0.97]   tau 1.07   drafts 0.93   plain 73%   identical 100%
+   big_pld   1.02x [1.02, 1.02]   tau 1.07   drafts 1.07   plain 73%   identical 100%
+   ratio big_pl/pld: 1.026 [1.026, 1.026]
+   ratio big_pld/big_pl: 1.046 [1.046, 1.046]
+
+OOD ABOVE 1 (big_pl lower bound > 1.0x): ['Russian'] (1 of 1, need 0) -> PASS
+OOD REPAIR (big_pl >= 1.10 x base_ad): ['Russian'] (1 of 1, need 0) -> PASS
+OOD RETAIN (big_pl OOD >= 0.80 x in-domain): ['Russian'] (1 of 1, need 0) -> PASS
+OOD VS NGRAM (big_pl > ngram_ad): ['Russian'] (1 of 1, need 0) -> PASS
+VS PLD (IN) (big_pl > pld): ['Russian'] (1 of 1, need 0) -> PASS
+VS PLD (OOD) (big_pl > pld): none (0 of 1, need 0) -> PASS
+FLOOR: big_pl < 0.97x in none -> PASS
+EXACT: every output identical to plain greedy -> PASS
+HYBRID (descriptive, big_pld / big_pl): English A 1.03, Russian A 2.31, English B 0.96, Russian B 1.05

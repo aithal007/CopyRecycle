@@ -1,0 +1,75 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\user\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\huggingface_hub\file_download.py:141: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\user\.cache\huggingface\hub\models--bigscience--bloom-560m. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+C:\Users\user\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\huggingface_hub\file_download.py:141: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\user\.cache\huggingface\hub\models--google--mt5-base. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+[transformers] Could not extract SentencePiece model from C:\Users\user\.cache\huggingface\hub\models--google--mt5-base\snapshots\2eb15465c5dd7f72a8f7984306ad05ebc3dd1e1f\spiece.model using sentencepiece library due to 
+SentencePieceExtractor requires the SentencePiece library but it was not found in your environment. Check out the instructions on the
+installation page of its repo: https://github.com/google/sentencepiece#installation and follow the ones
+that match your environment. Please note that you may need to restart your runtime after installation.
+. Falling back to TikToken extractor.
+C:\Users\user\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\huggingface_hub\file_download.py:141: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\user\.cache\huggingface\hub\models--mistralai--Mistral-7B-v0.1. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+C:\Users\user\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\huggingface_hub\file_download.py:141: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\user\.cache\huggingface\hub\models--unsloth--Llama-3.2-1B-Instruct. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+C:\Users\user\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\huggingface_hub\file_download.py:141: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\user\.cache\huggingface\hub\models--unsloth--gemma-3-1b-it. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+C:\Users\user\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\huggingface_hub\file_download.py:141: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\user\.cache\huggingface\hub\models--sarvamai--sarvam-1. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+tokenizers loaded: ['Qwen3', 'BLOOM', 'Mistral-v0.1', 'Llama-3.2', 'Gemma-3', 'Sarvam-1'] | failed: {'mT5': "ValueError: Error parsing line b'\\x0e' in C:\\Users\\user\\.cache\\huggingface\\hub\\models--google--mt5-base\\snapshots\\2eb15465c5dd"}
+Qwen3        English  n=40 tok/word  1.27  tau pld7 1.16  pldL 1.16  LW 1.26
+Qwen3        Hindi    n=40 tok/word  4.60  tau pld7 1.54  pldL 1.55  LW 2.41
+Qwen3        Marathi  n=40 tok/word  6.68  tau pld7 1.59  pldL 1.62  LW 2.49
+Qwen3        Bengali  n=40 tok/word  6.98  tau pld7 1.80  pldL 1.91  LW 3.01
+Qwen3        Tamil    n=40 tok/word  9.69  tau pld7 1.76  pldL 1.81  LW 3.04
+Qwen3        Telugu   n=40 tok/word 11.68  tau pld7 1.71  pldL 1.77  LW 3.13
+BLOOM        English  n=40 tok/word  1.26  tau pld7 1.16  pldL 1.16  LW 1.24
+BLOOM        Hindi    n=40 tok/word  1.28  tau pld7 1.16  pldL 1.16  LW 1.26
+BLOOM        Marathi  n=40 tok/word  1.77  tau pld7 1.20  pldL 1.20  LW 1.25
+BLOOM        Bengali  n=40 tok/word  1.57  tau pld7 1.26  pldL 1.26  LW 1.31
+BLOOM        Tamil    n=40 tok/word  1.98  tau pld7 1.15  pldL 1.15  LW 1.18
+BLOOM        Telugu   n=40 tok/word  2.18  tau pld7 1.15  pldL 1.15  LW 1.20
+Mistral-v0.1 English  n=40 tok/word  1.39  tau pld7 1.21  pldL 1.21  LW 1.30
+Mistral-v0.1 Hindi    n=40 tok/word  5.12  tau pld7 1.63  pldL 1.65  LW 2.66
+Mistral-v0.1 Marathi  n=40 tok/word  7.29  tau pld7 1.67  pldL 1.71  LW 2.72
+Mistral-v0.1 Bengali  n=40 tok/word  7.27  tau pld7 1.83  pldL 1.90  LW 3.05
+Mistral-v0.1 Tamil    n=40 tok/word 10.02  tau pld7 1.79  pldL 1.85  LW 3.09
+Mistral-v0.1 Telugu   n=40 tok/word 13.09  tau pld7 1.91  pldL 2.00  LW 3.31
+Llama-3.2    English  n=40 tok/word  1.25  tau pld7 1.15  pldL 1.15  LW 1.24
+Llama-3.2    Hindi    n=40 tok/word  2.62  tau pld7 1.33  pldL 1.33  LW 1.78
+Llama-3.2    Marathi  n=40 tok/word  4.01  tau pld7 1.41  pldL 1.41  LW 1.81
+Llama-3.2    Bengali  n=40 tok/word  7.94  tau pld7 1.87  pldL 2.04  LW 3.24
+Llama-3.2    Tamil    n=40 tok/word 11.83  tau pld7 1.94  pldL 2.04  LW 3.35
+Llama-3.2    Telugu   n=40 tok/word 13.59  tau pld7 1.94  pldL 2.02  LW 3.50
+Gemma-3      English  n=40 tok/word  1.26  tau pld7 1.16  pldL 1.16  LW 1.25
+Gemma-3      Hindi    n=40 tok/word  1.33  tau pld7 1.17  pldL 1.17  LW 1.26
+Gemma-3      Marathi  n=40 tok/word  2.00  tau pld7 1.23  pldL 1.23  LW 1.28
+Gemma-3      Bengali  n=40 tok/word  1.59  tau pld7 1.28  pldL 1.28  LW 1.33
+Gemma-3      Tamil    n=40 tok/word  2.25  tau pld7 1.16  pldL 1.16  LW 1.23
+Gemma-3      Telugu   n=40 tok/word  2.91  tau pld7 1.19  pldL 1.19  LW 1.32
+Sarvam-1     English  n=40 tok/word  1.49  tau pld7 1.23  pldL 1.23  LW 1.32
+Sarvam-1     Hindi    n=40 tok/word  1.38  tau pld7 1.21  pldL 1.21  LW 1.31
+Sarvam-1     Marathi  n=40 tok/word  1.94  tau pld7 1.24  pldL 1.24  LW 1.30
+Sarvam-1     Bengali  n=40 tok/word  1.92  tau pld7 1.33  pldL 1.33  LW 1.48
+Sarvam-1     Tamil    n=40 tok/word  2.28  tau pld7 1.19  pldL 1.19  LW 1.26
+Sarvam-1     Telugu   n=40 tok/word  2.51  tau pld7 1.24  pldL 1.24  LW 1.34
+
+within-language Spearman over tokenizers (tokens/word vs tau)
+  Hindi    pld7 +1.00  pldL +1.00  LW +1.00
+  Marathi  pld7 +0.94  pldL +0.94  LW +0.94
+  Bengali  pld7 +1.00  pldL +0.94  LW +1.00
+  Tamil    pld7 +1.00  pldL +1.00  LW +1.00
+  Telugu   pld7 +0.94  pldL +0.94  LW +0.94
+POOLED pld7: rho +0.85 (p 0.0000, n 36)
+POOLED pldL: rho +0.85 (p 0.0000, n 36)
+POOLED LW: rho +0.83 (p 0.0000, n 36)
+
+WITHIN-LANGUAGE (rho >= 0.6 in >= 4 of 5 Indic languages, >= 4 tokenizers): 5 of 5, 6 tokenizers -> PASS
+POOLED (pld7 rho >= 0.6): +0.85 -> PASS
+LW POOLED (rho >= 0.6): +0.83 -> PASS

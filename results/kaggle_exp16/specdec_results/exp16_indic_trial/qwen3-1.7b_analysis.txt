@@ -1,0 +1,37 @@
+Exp16 (indic): qwen3-1.7b fp16 on Tesla T4, max chain 7, greedy, 32 new tokens.
+[indic] training prompts per language (source counts): {'English': {'aya': 4, 'wiki': 0}, 'Hindi': {'aya': 4, 'wiki': 2}, 'Bengali': {'aya': 4, 'wiki': 0}, 'Tamil': {'aya': 4, 'wiki': 0}, 'Telugu': {'aya': 4, 'wiki': 0}, 'Marathi': {'aya': 4, 'wiki': 0}, 'Hinglish': {'aya': 4, 'wiki': 0}}
+[indic] reused 28 of 30 target answers from exp14
+[indic] draft rows: 32114 (114 new), same for every arm
+DEV choice for full / scratch (pooled speedup over plain on dev prompts):
+   English    full: fx:0.84 0.0:0.98 0.4:1.07 -> 0.4   scratch: fx:0.74 0.0:0.94 0.4:0.97 -> 0.4
+   Hindi      full: fx:0.70 0.0:0.92 0.4:0.92 -> 0.4   scratch: fx:0.75 0.0:0.99 0.4:0.98 -> 0.0
+   ours: exp14's dev choice {'English': 'fx', 'Hindi': 'fx', 'Bengali': 'fx', 'Tamil': 'fx', 'Telugu': 'fx', 'Marathi': 'fx', 'Hinglish': 'fx'}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+English (1 prompts)  settings: ours fx, full 0.4, scratch 0.4
+   ours_fx    1.12x [1.12, 1.12]   tau 1.63   drafts 7.00   plain 0%   identical 100%
+   ours_pl    1.07x [1.07, 1.07]   tau 1.63   drafts 7.00   plain 0%   identical 100%
+   full_fx    1.06x [1.06, 1.06]   tau 1.55   drafts 7.00   plain 0%   identical 100%
+   full_pl    1.08x [1.08, 1.08]   tau 1.15   drafts 0.56   plain 67%   identical 100%
+   scratch_fx 0.70x [0.70, 0.70]   tau 1.00   drafts 7.00   plain 0%   identical 100%
+   scratch_pl 0.97x [0.97, 0.97]   tau 1.00   drafts 0.06   plain 94%   identical 100%
+   ratio ours_pl/scratch_pl: 1.105 [1.105, 1.105]
+   ratio ours_pl/full_pl: 0.990 [0.990, 0.990]
+Hindi (1 prompts)  settings: ours fx, full 0.4, scratch 0.0
+   ours_fx    0.88x [0.88, 0.88]   tau 1.29   drafts 7.00   plain 0%   identical 100%
+   ours_pl    0.89x [0.89, 0.89]   tau 1.29   drafts 7.00   plain 0%   identical 100%
+   full_fx    0.84x [0.84, 0.84]   tau 1.24   drafts 7.00   plain 0%   identical 100%
+   full_pl    1.02x [1.02, 1.02]   tau 1.07   drafts 0.17   plain 86%   identical 100%
+   scratch_fx 0.72x [0.72, 0.72]   tau 1.03   drafts 7.00   plain 0%   identical 100%
+   scratch_pl 0.92x [0.92, 0.92]   tau 1.00   drafts 1.35   plain 81%   identical 100%
+   ratio ours_pl/scratch_pl: 0.966 [0.966, 0.966]
+   ratio ours_pl/full_pl: 0.873 [0.873, 0.873]
+
+VS SCRATCH: ours_pl >= 1.10 x scratch_pl in none (need 1 of 1) -> FAIL
+VS FULL: ours_pl >= 0.97 x full_pl in none (need 1 of 1) -> FAIL
+ENGLISH: ours_pl / full_pl = 0.990, ours_pl / scratch_pl = 1.105 (need both >= 0.97) -> PASS
+EXACT: every output identical to plain greedy -> PASS
+FULL BETTER (descriptive): full_pl > 1.03 x ours_pl in ['Hindi 1.02 vs 0.89']
+SCRATCH SLOW (descriptive): scratch_pl < 1.0x in ['English 0.97', 'Hindi 0.92']
+REPLICATE (descriptive): ours_pl differs from exp14 big_pl by > 0.10x in ['English 1.07 vs 1.43', 'Hindi 0.89 vs 1.34']

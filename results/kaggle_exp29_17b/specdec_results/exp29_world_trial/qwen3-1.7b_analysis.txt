@@ -1,0 +1,60 @@
+Exp29 (world): qwen3-1.7b fp16 on Tesla T4; training-free multi-source baselines (TR, Goose-style) vs ours; greedy.
+[world] target Qwen/Qwen3-1.7B; no neural head; corpus answers per language: {'English': 600, 'Russian': 600, 'Arabic': 600, 'Thai': 600, 'Japanese': 600, 'Korean': 600, 'Vietnamese': 600} (used by sssd64, ours, ours_tr only); one TR matrix shared by tr, goose and ours_tr, kept across requests; budget 64
+rounds in which ours_tr used the TR tree: 9
+
+PHASE news
+English (1 prompts, news; plain reply in English script: n/a; mean prompt 352 tokens)
+   pld       1.94x [1.94, 1.94]   tau 2.07   drafts 5.13   plain 27%   identical 100%
+   sssd64    1.87x [1.87, 1.87]   tau 2.07   drafts 43.87   plain 27%   identical 100%
+   tr        2.06x [2.06, 2.06]   tau 2.38   drafts 54.77   plain 8%   identical 100%
+   goose     2.73x [2.73, 2.73]   tau 3.44   drafts 63.22   plain 0%   identical 100%
+   ours      1.32x [1.32, 1.32]   tau 2.07   drafts 24.80   plain 27%   identical 100%
+   ours_tr   2.13x [2.13, 2.13]   tau 2.58   drafts 44.33   plain 0%   identical 100%
+   ratio ours/goose: 0.482 [0.482, 0.482]
+   ratio ours/sssd64: 0.703 [0.703, 0.703]
+   ratio ours_tr/ours: 1.618 [1.618, 1.618]
+   ratio goose/tr: 1.324 [1.324, 1.324]
+Russian (1 prompts, news; plain reply in Russian script: n/a; mean prompt 352 tokens)
+   pld       1.86x [1.86, 1.86]   tau 2.07   drafts 6.07   plain 13%   identical 100%
+   sssd64    1.94x [1.94, 1.94]   tau 2.21   drafts 53.29   plain 0%   identical 100%
+   tr        1.85x [1.85, 1.85]   tau 2.20   drafts 59.73   plain 7%   identical 100%
+   goose     2.48x [2.48, 2.48]   tau 3.20   drafts 63.40   plain 0%   identical 100%
+   ours      1.85x [1.85, 1.85]   tau 2.21   drafts 32.43   plain 0%   identical 100%
+   ours_tr   1.90x [1.90, 1.90]   tau 2.21   drafts 32.43   plain 0%   identical 100%
+   ratio ours/goose: 0.745 [0.745, 0.745]
+   ratio ours/sssd64: 0.952 [0.952, 0.952]
+   ratio ours_tr/ours: 1.030 [1.030, 1.030]
+   ratio goose/tr: 1.338 [1.338, 1.338]
+
+PHASE chat
+English (1 prompts, chat; plain reply in English script: n/a; mean prompt 45 tokens)
+   pld       1.11x [1.11, 1.11]   tau 1.19   drafts 1.62   plain 77%   identical 100%
+   sssd64    1.49x [1.49, 1.49]   tau 1.55   drafts 44.40   plain 15%   identical 100%
+   tr        1.86x [1.86, 1.86]   tau 1.94   drafts 52.00   plain 19%   identical 100%
+   goose     2.72x [2.72, 2.72]   tau 3.30   drafts 63.70   plain 0%   identical 100%
+   ours      1.32x [1.32, 1.32]   tau 1.45   drafts 26.27   plain 14%   identical 100%
+   ours_tr   1.89x [1.89, 1.89]   tau 2.13   drafts 37.20   plain 0%   identical 100%
+   ratio ours/goose: 0.487 [0.487, 0.487]
+   ratio ours/sssd64: 0.886 [0.886, 0.886]
+   ratio ours_tr/ours: 1.426 [1.426, 1.426]
+   ratio goose/tr: 1.457 [1.457, 1.457]
+Russian (1 prompts, chat; plain reply in Russian script: n/a; mean prompt 48 tokens)
+   pld       0.95x [0.95, 0.95]   tau 1.00   drafts 1.22   plain 83%   identical 100%
+   sssd64    1.41x [1.41, 1.41]   tau 1.53   drafts 56.53   plain 7%   identical 0%
+   tr        1.37x [1.37, 1.37]   tau 1.44   drafts 44.00   plain 31%   identical 100%
+   goose     2.21x [2.21, 2.21]   tau 2.56   drafts 63.89   plain 0%   identical 100%
+   ours      1.25x [1.25, 1.25]   tau 1.35   drafts 34.76   plain 6%   identical 100%
+   ours_tr   1.24x [1.24, 1.24]   tau 1.44   drafts 38.94   plain 0%   identical 100%
+   ratio ours/goose: 0.564 [0.564, 0.564]
+   ratio ours/sssd64: 0.884 [0.884, 0.884]
+   ratio ours_tr/ours: 0.996 [0.996, 0.996]
+   ratio goose/tr: 1.612 [1.612, 1.612]
+
+OURS >= GOOSE (chat): none (0 of 1, need 0) -> PASS
+TR FALLBACK HELPS ENGLISH (ours_tr 1.89x >= 1.02 x ours 1.32x) -> PASS
+TR FALLBACK NO HARM (chat, ours_tr >= 0.98 x ours): ['Russian'] (1 of 1, need 0) -> PASS
+OURS >= GOOSE (news, ours >= 0.98 x goose): none (0 of 1, need 0) -> PASS
+FLOOR: below 0.97x in ['chat Russian pld'] -> FAIL
+EXACT: 1/1 differing outputs first differ at a near-tie -> PASS
+GEOMEAN news over NE languages: pld 1.859x, sssd64 1.937x, tr 1.852x, goose 2.477x, ours 1.845x, ours_tr 1.900x
+GEOMEAN chat over NE languages: pld 0.954x, sssd64 1.410x, tr 1.369x, goose 2.207x, ours 1.246x, ours_tr 1.240x

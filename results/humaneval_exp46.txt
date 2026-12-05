@@ -1,0 +1,10 @@
+== qwen3-4b: 60 HumanEval problems, pass@1 plain 48, pld 48, goose_off 48, tr 48, L4 48, L4cap 48
+   discordant vs plain (plain-only pass, method-only pass): pld 0/0, goose_off 0/0, tr 0/0, L4 0/0, L4cap 0/0
+== qwen3-1.7b: 60 HumanEval problems, pass@1 plain 45, pld 45, goose_off 45, tr 45, L4 45, L4cap 45
+   discordant vs plain (plain-only pass, method-only pass): pld 0/0, goose_off 0/0, tr 0/0, L4 0/0, L4cap 0/0
+== llama3.2-3b: 60 HumanEval problems, pass@1 plain 47, pld 47, goose_off 47, tr 47, L4 47, L4cap 47
+   discordant vs plain (plain-only pass, method-only pass): pld 0/0, goose_off 0/0, tr 0/0, L4 0/0, L4cap 0/0
+== qwen3-8b: 60 HumanEval problems, pass@1 plain 56, pld 56, goose_off 56, tr 56, L4 56, L4cap 56
+   discordant vs plain (plain-only pass, method-only pass): pld 0/0, goose_off 0/0, tr 0/0, L4 0/0, L4cap 0/0
+== mistral-nemo-12b: 60 HumanEval problems, pass@1 plain 45, pld 45, goose_off 45, tr 45, L4 45, L4cap 45
+   discordant vs plain (plain-only pass, method-only pass): pld 0/0, goose_off 0/0, tr 0/0, L4 0/0, L4cap 0/0

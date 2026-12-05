@@ -1,0 +1,169 @@
+Exp46 final benchmark: folders ['/kaggle/working/specdec_results/exp46_mistral-nemo-12b_s3of4']
+
+SB|writing (10 prompts, exp46; plain reply in SB|writing script: n/a; mean prompt 62 tokens)
+   pld       1.07x [1.02, 1.14]   tau 1.10   drafts 2.84   plain 59%   identical 80%
+   goose_off 1.21x [1.14, 1.31]   tau 1.82   drafts 54.54   plain 0%   identical 90%
+   tr        1.33x [1.26, 1.42]   tau 2.04   drafts 58.81   plain 8%   identical 90%
+   L4        1.26x [1.17, 1.37]   tau 1.83   drafts 54.84   plain 13%   identical 80%
+   L4cap     1.36x [1.28, 1.48]   tau 2.00   drafts 55.60   plain 12%   identical 70%
+   ratio L4cap/pld: 1.275 [1.246, 1.314]
+   ratio L4cap/goose_off: 1.123 [1.098, 1.153]
+   ratio L4cap/tr: 1.025 [0.989, 1.061]
+   ratio L4cap/L4: 1.087 [1.068, 1.106]
+SB|math (10 prompts, exp46; plain reply in SB|math script: n/a; mean prompt 61 tokens)
+   pld       1.42x [1.29, 1.58]   tau 1.51   drafts 4.75   plain 31%   identical 100%
+   goose_off 1.66x [1.37, 1.80]   tau 2.57   drafts 57.86   plain 0%   identical 100%
+   tr        1.78x [1.50, 1.89]   tau 2.81   drafts 62.32   plain 3%   identical 100%
+   L4        1.82x [1.55, 1.97]   tau 2.67   drafts 58.66   plain 3%   identical 100%
+   L4cap     1.94x [1.59, 2.12]   tau 2.88   drafts 60.54   plain 1%   identical 100%
+   ratio L4cap/pld: 1.364 [1.147, 1.501]
+   ratio L4cap/goose_off: 1.169 [1.120, 1.218]
+   ratio L4cap/tr: 1.090 [1.009, 1.163]
+   ratio L4cap/L4: 1.067 [1.020, 1.124]
+SB|qa (16 prompts, exp46; plain reply in SB|qa script: n/a; mean prompt 31 tokens)
+   pld       1.14x [1.04, 1.26]   tau 1.18   drafts 2.41   plain 64%   identical 100%
+   goose_off 1.25x [1.08, 1.41]   tau 1.90   drafts 55.15   plain 0%   identical 100%
+   tr        1.39x [1.25, 1.55]   tau 2.16   drafts 60.06   plain 6%   identical 100%
+   L4        1.36x [1.20, 1.54]   tau 2.01   drafts 55.97   plain 8%   identical 100%
+   L4cap     1.41x [1.25, 1.57]   tau 2.09   drafts 56.57   plain 8%   identical 100%
+   ratio L4cap/pld: 1.239 [1.168, 1.281]
+   ratio L4cap/goose_off: 1.128 [1.073, 1.201]
+   ratio L4cap/tr: 1.012 [0.978, 1.045]
+   ratio L4cap/L4: 1.034 [0.987, 1.085]
+MGSM|bn (15 prompts, exp46; plain reply in MGSM|bn script: n/a; mean prompt 134 tokens)
+   pld       1.42x [1.25, 1.72]   tau 1.48   drafts 4.05   plain 42%   identical 93%
+   goose_off 1.74x [1.50, 2.05]   tau 2.67   drafts 57.71   plain 0%   identical 100%
+   tr        1.85x [1.76, 1.90]   tau 2.92   drafts 63.08   plain 1%   identical 100%
+   L4        1.87x [1.62, 2.21]   tau 2.77   drafts 59.87   plain 3%   identical 100%
+   L4cap     2.04x [1.79, 2.39]   tau 3.04   drafts 60.38   plain 2%   identical 100%
+   ratio L4cap/pld: 1.436 [1.349, 1.510]
+   ratio L4cap/goose_off: 1.176 [1.140, 1.235]
+   ratio L4cap/tr: 1.105 [0.990, 1.273]
+   ratio L4cap/L4: 1.094 [1.061, 1.133]
+MGSM|te (15 prompts, exp46; plain reply in MGSM|te script: n/a; mean prompt 149 tokens)
+   pld       1.35x [1.26, 1.48]   tau 1.42   drafts 4.08   plain 41%   identical 100%
+   goose_off 1.61x [1.49, 1.72]   tau 2.52   drafts 59.83   plain 0%   identical 100%
+   tr        1.81x [1.73, 1.90]   tau 2.87   drafts 63.44   plain 1%   identical 93%
+   L4        1.79x [1.67, 1.92]   tau 2.65   drafts 60.62   plain 2%   identical 100%
+   L4cap     1.89x [1.77, 2.03]   tau 2.82   drafts 60.84   plain 1%   identical 100%
+   ratio L4cap/pld: 1.395 [1.326, 1.448]
+   ratio L4cap/goose_off: 1.171 [1.096, 1.243]
+   ratio L4cap/tr: 1.043 [0.987, 1.113]
+   ratio L4cap/L4: 1.057 [1.023, 1.099]
+NEWS|Tamil (24 prompts, exp46; plain reply in NEWS|Tamil script: n/a; mean prompt 338 tokens)
+   pld       2.37x [2.16, 2.59]   tau 2.67   drafts 5.65   plain 19%   identical 83%
+   goose_off 2.22x [2.04, 2.41]   tau 3.56   drafts 57.22   plain 0%   identical 83%
+   tr        1.63x [1.59, 1.66]   tau 2.59   drafts 63.39   plain 1%   identical 96%
+   L4        2.67x [2.42, 2.92]   tau 4.16   drafts 59.71   plain 3%   identical 88%
+   L4cap     2.75x [2.54, 3.00]   tau 4.28   drafts 59.41   plain 3%   identical 92%
+   ratio L4cap/pld: 1.162 [1.134, 1.195]
+   ratio L4cap/goose_off: 1.240 [1.194, 1.291]
+   ratio L4cap/tr: 1.690 [1.573, 1.829]
+   ratio L4cap/L4: 1.031 [1.002, 1.068]
+NEWS|Arabic (24 prompts, exp46; plain reply in NEWS|Arabic script: n/a; mean prompt 336 tokens)
+   pld       1.48x [1.37, 1.60]   tau 1.59   drafts 4.23   plain 39%   identical 75%
+   goose_off 1.60x [1.47, 1.78]   tau 2.47   drafts 54.28   plain 0%   identical 83%
+   tr        1.49x [1.43, 1.55]   tau 2.31   drafts 58.88   plain 8%   identical 79%
+   L4        1.64x [1.53, 1.76]   tau 2.39   drafts 53.53   plain 13%   identical 83%
+   L4cap     1.76x [1.61, 1.95]   tau 2.61   drafts 54.32   plain 12%   identical 75%
+   ratio L4cap/pld: 1.185 [1.120, 1.251]
+   ratio L4cap/goose_off: 1.103 [1.057, 1.152]
+   ratio L4cap/tr: 1.182 [1.101, 1.281]
+   ratio L4cap/L4: 1.070 [1.014, 1.140]
+NEWS|Japanese (24 prompts, exp46; plain reply in NEWS|Japanese script: n/a; mean prompt 338 tokens)
+   pld       1.78x [1.60, 1.99]   tau 1.95   drafts 5.10   plain 27%   identical 100%
+   goose_off 1.84x [1.67, 2.02]   tau 2.87   drafts 53.72   plain 0%   identical 100%
+   tr        1.78x [1.69, 1.86]   tau 2.84   drafts 60.55   plain 5%   identical 100%
+   L4        2.07x [1.87, 2.29]   tau 3.12   drafts 57.37   plain 8%   identical 96%
+   L4cap     2.12x [1.91, 2.36]   tau 3.21   drafts 56.59   plain 8%   identical 100%
+   ratio L4cap/pld: 1.191 [1.160, 1.225]
+   ratio L4cap/goose_off: 1.153 [1.108, 1.207]
+   ratio L4cap/tr: 1.192 [1.115, 1.289]
+   ratio L4cap/L4: 1.025 [0.991, 1.065]
+CHAT|Hindi (21 prompts, exp46; plain reply in CHAT|Hindi script: n/a; mean prompt 50 tokens)
+   pld       1.16x [1.09, 1.24]   tau 1.20   drafts 2.31   plain 66%   identical 100%
+   goose_off 1.28x [1.21, 1.37]   tau 1.89   drafts 50.49   plain 0%   identical 95%
+   tr        1.39x [1.30, 1.47]   tau 2.10   drafts 56.16   plain 12%   identical 100%
+   L4        1.32x [1.24, 1.43]   tau 1.87   drafts 49.03   plain 19%   identical 100%
+   L4cap     1.40x [1.31, 1.48]   tau 2.04   drafts 53.16   plain 14%   identical 100%
+   ratio L4cap/pld: 1.211 [1.154, 1.257]
+   ratio L4cap/goose_off: 1.090 [1.053, 1.132]
+   ratio L4cap/tr: 1.010 [0.974, 1.054]
+   ratio L4cap/L4: 1.057 [1.017, 1.095]
+CHAT|Bengali (22 prompts, exp46; plain reply in CHAT|Bengali script: n/a; mean prompt 66 tokens)
+   pld       1.42x [1.21, 1.76]   tau 1.48   drafts 2.64   plain 62%   identical 95%
+   goose_off 1.61x [1.40, 1.92]   tau 2.44   drafts 53.51   plain 0%   identical 100%
+   tr        1.47x [1.39, 1.56]   tau 2.27   drafts 58.56   plain 8%   identical 100%
+   L4        1.70x [1.44, 2.11]   tau 2.48   drafts 52.86   plain 14%   identical 91%
+   L4cap     1.75x [1.50, 2.13]   tau 2.59   drafts 54.99   plain 11%   identical 95%
+   ratio L4cap/pld: 1.228 [1.181, 1.284]
+   ratio L4cap/goose_off: 1.087 [1.049, 1.133]
+   ratio L4cap/tr: 1.189 [1.063, 1.388]
+   ratio L4cap/L4: 1.026 [0.979, 1.075]
+CHAT|Tamil (23 prompts, exp46; plain reply in CHAT|Tamil script: n/a; mean prompt 58 tokens)
+   pld       1.21x [1.09, 1.40]   tau 1.24   drafts 1.88   plain 73%   identical 96%
+   goose_off 1.27x [1.11, 1.50]   tau 1.96   drafts 56.80   plain 0%   identical 100%
+   tr        1.32x [1.19, 1.42]   tau 2.05   drafts 58.55   plain 9%   identical 96%
+   L4        1.36x [1.16, 1.64]   tau 2.00   drafts 54.18   plain 12%   identical 100%
+   L4cap     1.44x [1.24, 1.68]   tau 2.15   drafts 56.19   plain 9%   identical 100%
+   ratio L4cap/pld: 1.191 [1.108, 1.258]
+   ratio L4cap/goose_off: 1.129 [1.068, 1.204]
+   ratio L4cap/tr: 1.090 [0.997, 1.257]
+   ratio L4cap/L4: 1.054 [1.013, 1.099]
+CHAT|Japanese (20 prompts, exp46; plain reply in CHAT|Japanese script: n/a; mean prompt 79 tokens)
+   pld       1.21x [1.09, 1.42]   tau 1.26   drafts 2.13   plain 69%   identical 100%
+   goose_off 1.32x [1.18, 1.51]   tau 2.02   drafts 54.73   plain 0%   identical 95%
+   tr        1.42x [1.31, 1.53]   tau 2.19   drafts 58.45   plain 9%   identical 90%
+   L4        1.44x [1.28, 1.67]   tau 2.13   drafts 54.84   plain 9%   identical 100%
+   L4cap     1.44x [1.29, 1.62]   tau 2.12   drafts 53.95   plain 12%   identical 100%
+   ratio L4cap/pld: 1.184 [1.103, 1.238]
+   ratio L4cap/goose_off: 1.088 [1.026, 1.141]
+   ratio L4cap/tr: 1.014 [0.933, 1.105]
+   ratio L4cap/L4: 0.995 [0.942, 1.044]
+TRANS|Telugu (24 prompts, exp46; plain reply in TRANS|Telugu script: n/a; mean prompt 124 tokens)
+   pld       1.17x [1.09, 1.27]   tau 1.20   drafts 1.94   plain 72%   identical 96%
+   goose_off 1.36x [1.28, 1.48]   tau 2.10   drafts 60.20   plain 0%   identical 88%
+   tr        1.48x [1.42, 1.55]   tau 2.30   drafts 62.59   plain 2%   identical 83%
+   L4        1.45x [1.36, 1.58]   tau 2.09   drafts 56.21   plain 4%   identical 88%
+   L4cap     1.51x [1.42, 1.64]   tau 2.21   drafts 56.70   plain 3%   identical 79%
+   ratio L4cap/pld: 1.295 [1.258, 1.331]
+   ratio L4cap/goose_off: 1.111 [1.074, 1.150]
+   ratio L4cap/tr: 1.025 [0.979, 1.074]
+   ratio L4cap/L4: 1.041 [1.020, 1.060]
+TRANS|Arabic (24 prompts, exp46; plain reply in TRANS|Arabic script: n/a; mean prompt 123 tokens)
+   pld       1.08x [1.05, 1.12]   tau 1.10   drafts 1.48   plain 78%   identical 83%
+   goose_off 1.17x [1.13, 1.20]   tau 1.80   drafts 58.66   plain 0%   identical 79%
+   tr        1.36x [1.32, 1.40]   tau 2.09   drafts 61.28   plain 4%   identical 88%
+   L4        1.27x [1.22, 1.31]   tau 1.85   drafts 56.48   plain 6%   identical 79%
+   L4cap     1.34x [1.28, 1.39]   tau 1.97   drafts 56.75   plain 7%   identical 88%
+   ratio L4cap/pld: 1.238 [1.205, 1.266]
+   ratio L4cap/goose_off: 1.142 [1.115, 1.167]
+   ratio L4cap/tr: 0.983 [0.957, 1.009]
+   ratio L4cap/L4: 1.055 [1.034, 1.080]
+TRANS|Korean (24 prompts, exp46; plain reply in TRANS|Korean script: n/a; mean prompt 123 tokens)
+   pld       1.09x [1.06, 1.12]   tau 1.11   drafts 1.47   plain 79%   identical 88%
+   goose_off 1.27x [1.23, 1.30]   tau 1.91   drafts 53.75   plain 0%   identical 88%
+   tr        1.42x [1.37, 1.47]   tau 2.16   drafts 57.76   plain 9%   identical 88%
+   L4        1.35x [1.30, 1.41]   tau 1.93   drafts 52.29   plain 13%   identical 92%
+   L4cap     1.39x [1.34, 1.44]   tau 1.99   drafts 52.49   plain 13%   identical 88%
+   ratio L4cap/pld: 1.273 [1.238, 1.304]
+   ratio L4cap/goose_off: 1.099 [1.065, 1.135]
+   ratio L4cap/tr: 0.976 [0.952, 1.004]
+   ratio L4cap/L4: 1.027 [1.003, 1.048]
+
+GROUP SB: speed pld 1.201x, goose_off 1.361x, tr 1.489x, L4 1.460x, L4cap 1.552x | tau pld 1.19, goose_off 1.97, tr 2.21, L4 2.01, L4cap 2.17
+GROUP CM: speed pld 1.388x, goose_off 1.673x, tr 1.830x, L4 1.827x, L4cap 1.964x | tau pld 1.46, goose_off 2.61, tr 2.92, L4 2.73, L4cap 2.95
+GROUP NEWS-XX: speed pld 1.842x, goose_off 1.866x, tr 1.627x, L4 2.085x, L4cap 2.172x | tau pld 2.06, goose_off 3.00, tr 2.60, L4 3.19, L4cap 3.35
+GROUP CHAT-XX: speed pld 1.247x, goose_off 1.365x, tr 1.398x, L4 1.452x, L4cap 1.500x | tau pld 1.32, goose_off 2.12, tr 2.18, L4 2.13, L4cap 2.25
+GROUP TRANS-XX: speed pld 1.112x, goose_off 1.263x, tr 1.418x, L4 1.356x, L4cap 1.411x | tau pld 1.15, goose_off 1.96, tr 2.20, L4 1.97, L4cap 2.06
+
+VS BEST SB: best baseline tr 1.489x, L4cap 1.552x, ratio 1.042 [95% CI 1.009, 1.073]
+VS BEST CM: best baseline tr 1.830x, L4cap 1.964x, ratio 1.073 [95% CI 1.004, 1.167]
+VS BEST NEWS-XX: best baseline goose_off 1.866x, L4cap 2.172x, ratio 1.164 [95% CI 1.137, 1.192]
+VS BEST CHAT-XX: best baseline tr 1.398x, L4cap 1.500x, ratio 1.073 [95% CI 1.025, 1.131]
+VS BEST TRANS-XX: best baseline tr 1.418x, L4cap 1.411x, ratio 0.995 [95% CI 0.976, 1.014]
+MAIN (L4cap >= pld, goose_off, tr in NEWS-XX, CHAT-XX, CM): losses none -> PASS
+CAP: L4cap/L4 geomean over groups 1.050, min 1.033
+FLOOR (L4, L4cap): below 0.97x in none -> PASS
+EXACT (ours): 32/32 differing outputs first differ at a near-tie -> PASS
+keys 15, rows 296

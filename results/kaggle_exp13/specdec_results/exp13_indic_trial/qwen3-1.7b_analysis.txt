@@ -1,0 +1,31 @@
+Exp13 (indic): qwen3-1.7b fp16 on Tesla T4, max chain 7, greedy, 32 new tokens.
+DEV threshold choice (mean over languages of log pooled speedup):
+   base_ad   thr 0.0: 0.948x  thr 0.4: 0.960x  -> 0.4
+   lora_ad   thr 0.0: 1.032x  thr 0.4: 1.034x  -> 0.4
+   ngram_ad  thr 0.0: 1.302x  thr 0.4: 1.192x  -> 0.0
+   q06_ad    thr 0.0: 0.379x  thr 0.4: 0.480x  -> 0.4
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+English (1 prompts)
+   base      1.09x [1.09, 1.09]   tau 1.63   drafts 7.00   plain 0%   identical 100%
+   lora      1.15x [1.15, 1.15]   tau 1.78   drafts 7.00   plain 0%   identical 100%
+   base_ad   1.16x [1.16, 1.16]   tau 1.35   drafts 1.13   plain 61%   identical 100%
+   lora_ad   1.30x [1.30, 1.30]   tau 1.60   drafts 1.50   plain 50%   identical 100%
+   ngram_ad  1.06x [1.06, 1.06]   tau 1.03   drafts 1.40   plain 80%   identical 100%
+   q06_ad    0.61x [0.61, 0.61]   tau 1.89   drafts 1.50   plain 50%   identical 0%
+Hindi (1 prompts)
+   base      0.89x [0.89, 0.89]   tau 1.29   drafts 7.00   plain 0%   identical 100%
+   lora      1.50x [1.50, 1.50]   tau 2.29   drafts 7.00   plain 0%   identical 100%
+   base_ad   0.95x [0.95, 0.95]   tau 1.07   drafts 0.17   plain 83%   identical 100%
+   lora_ad   1.35x [1.35, 1.35]   tau 1.78   drafts 1.11   plain 33%   identical 100%
+   ngram_ad  1.03x [1.03, 1.03]   tau 1.07   drafts 1.93   plain 72%   identical 100%
+   q06_ad    0.79x [0.79, 0.79]   tau 6.40   drafts 7.00   plain 0%   identical 100%
+
+FLOOR: lora_ad < 0.97x in none -> PASS
+KEEP: lora_ad < 0.97 x lora in ['Hindi'] -> FAIL
+VS NGRAM: lora_ad faster in ['Hindi'] (need 4 of 5) -> FAIL
+VS 0.6B: lora_ad faster in ['Hindi'] (need 4 of 5) -> FAIL
+EXACT: 1/1 differing outputs first differ at a near-tie (gap < 0.1, our token = target's 2nd choice); median gap 0.062 -> PASS
+   plain reference reproducible in the untimed pass: 100%
+REPLICATE: fixed-chain lora differs from exp12 by > 0.10x in ['English 1.15 vs 1.44', 'Hindi 1.50 vs 1.23']

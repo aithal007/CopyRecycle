@@ -1,0 +1,44 @@
+Exp26 (indic): qwen3-4b fp16 on Tesla T4; drafters ['eagle3', 'pld', 'sssd64', 'ours']; greedy, 32 new tokens.
+[indic] target Qwen/Qwen3-4B, stock head AngelSlim/Qwen3-4B_eagle3 (published, untouched); retrieval drafters use no corpus (prompt, reply and previous replies of the language only)
+
+PHASE news
+English (1 prompts, news; plain reply in English script: n/a; mean prompt 352 tokens)
+   eagle3    1.53x [1.53, 1.53]   tau 2.75   drafts 7.00   plain 0%   identical 100%
+   pld       1.93x [1.93, 1.93]   tau 2.21   drafts 6.00   plain 14%   identical 100%
+   sssd64    2.08x [2.08, 2.08]   tau 2.82   drafts 46.55   plain 18%   identical 100%
+   ours      2.22x [2.22, 2.22]   tau 2.82   drafts 26.18   plain 18%   identical 100%
+   ratio ours/sssd64: 1.066 [1.066, 1.066]
+   ratio pld/eagle3: 1.256 [1.256, 1.256]
+Hindi (1 prompts, news; plain reply in Hindi script: n/a; mean prompt 352 tokens)
+   eagle3    1.12x [1.12, 1.12]   tau 1.78   drafts 7.00   plain 0%   identical 100%
+   pld       3.80x [3.80, 3.80]   tau 7.40   drafts 7.00   plain 0%   identical 100%
+   sssd64    5.41x [5.41, 5.41]   tau 24.00   drafts 48.00   plain 0%   identical 100%
+   ours      4.72x [4.72, 4.72]   tau 16.00   drafts 32.00   plain 0%   identical 100%
+   ratio ours/sssd64: 0.873 [0.873, 0.873]
+   ratio pld/eagle3: 3.384 [3.384, 3.384]
+
+  PER WORD news English: tokens/word 1.14, target calls/word plain 1.14 eagle3 0.43 pld 0.50 sssd64 0.39 ours 0.39 | speedup eagle3 1.53 pld 1.93 sssd64 2.08 ours 2.22
+  PER WORD news Hindi: tokens/word 4.57, target calls/word plain 4.57 eagle3 2.57 pld 0.71 sssd64 0.29 ours 0.43 | speedup eagle3 1.12 pld 3.80 sssd64 5.41 ours 4.72
+
+PHASE translation
+Hindi|tr (1 prompts, translation; plain reply in Hindi|tr script: n/a; mean prompt 161 tokens)
+   eagle3    0.77x [0.77, 0.77]   tau 1.11   drafts 7.00   plain 0%   identical 100%
+   pld       0.99x [0.99, 0.99]   tau 1.00   drafts 1.10   plain 84%   identical 100%
+   sssd64    1.03x [1.03, 1.03]   tau 1.00   drafts 1.84   plain 84%   identical 100%
+   ours      0.98x [0.98, 0.98]   tau 1.00   drafts 1.84   plain 84%   identical 100%
+   ratio ours/sssd64: 0.955 [0.955, 0.955]
+   ratio pld/eagle3: 1.286 [1.286, 1.286]
+
+  PER WORD translation Hindi|tr: tokens/word 5.33, target calls/word plain 5.33 eagle3 4.67 pld 5.17 sssd64 5.17 ours 5.17 | speedup eagle3 0.77 pld 0.99 sssd64 1.03 ours 0.98
+
+PHASE romanized
+Hindi|rom (1 prompts, romanized; plain reply in Hindi|rom script: n/a; mean prompt 227 tokens)
+   eagle3    1.13x [1.13, 1.13]   tau 1.78   drafts 7.00   plain 0%   identical 100%
+   pld       1.94x [1.94, 1.94]   tau 2.36   drafts 5.00   plain 29%   identical 100%
+   sssd64    2.15x [2.15, 2.15]   tau 3.17   drafts 26.67   plain 33%   identical 100%
+   ours      2.20x [2.20, 2.20]   tau 3.17   drafts 21.33   plain 33%   identical 100%
+   ratio ours/sssd64: 1.022 [1.022, 1.022]
+   ratio pld/eagle3: 1.721 [1.721, 1.721]
+
+  PER WORD romanized Hindi|rom: tokens/word 2.46, target calls/word plain 2.46 eagle3 1.38 pld 1.08 sssd64 0.92 ours 0.92 | speedup eagle3 1.13 pld 1.94 sssd64 2.15 ours 2.20
+

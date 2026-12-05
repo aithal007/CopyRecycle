@@ -1,0 +1,75 @@
+Exp30 (8b): qwen3-8b fp16 on Tesla T4 x 2; greedy; no corpus.
+
+PHASE news
+English (20 prompts, XL-Sum; plain reply in English script: n/a; mean prompt 344 tokens)
+   pld       1.30x [1.23, 1.37]   tau 1.41   drafts 4.62   plain 34%   identical 95%
+   sssd64    1.30x [1.23, 1.37]   tau 1.55   drafts 36.59   plain 30%   identical 90%
+   tr        1.82x [1.76, 1.88]   tau 2.39   drafts 58.03   plain 9%   identical 95%
+   goose     2.02x [1.92, 2.13]   tau 2.69   drafts 63.37   plain 0%   identical 100%
+   ours      1.34x [1.26, 1.42]   tau 1.55   drafts 22.65   plain 29%   identical 100%
+Hindi (20 prompts, XL-Sum; plain reply in Hindi script: n/a; mean prompt 352 tokens)
+   pld       3.04x [2.68, 3.44]   tau 3.51   drafts 6.65   plain 5%   identical 100%
+   sssd64    3.87x [3.35, 4.52]   tau 5.64   drafts 49.60   plain 2%   identical 90%
+   tr        2.11x [2.06, 2.18]   tau 2.86   drafts 64.00   plain 0%   identical 90%
+   goose     4.15x [3.63, 4.84]   tau 6.07   drafts 62.98   plain 0%   identical 100%
+   ours      4.13x [3.61, 4.78]   tau 5.86   drafts 36.50   plain 2%   identical 95%
+Bengali (20 prompts, XL-Sum; plain reply in Bengali script: n/a; mean prompt 353 tokens)
+   pld       2.85x [2.60, 3.14]   tau 3.33   drafts 6.65   plain 5%   identical 95%
+   sssd64    4.00x [3.56, 4.49]   tau 5.61   drafts 50.24   plain 2%   identical 100%
+   tr        2.16x [2.10, 2.21]   tau 2.92   drafts 64.00   plain 0%   identical 95%
+   goose     3.80x [3.43, 4.23]   tau 5.43   drafts 63.03   plain 0%   identical 95%
+   ours      4.15x [3.70, 4.63]   tau 5.66   drafts 35.95   plain 2%   identical 100%
+Tamil (20 prompts, XL-Sum; plain reply in Tamil script: n/a; mean prompt 352 tokens)
+   pld       3.44x [3.14, 3.73]   tau 4.03   drafts 6.86   plain 2%   identical 90%
+   sssd64    4.96x [4.42, 5.59]   tau 7.31   drafts 47.24   plain 2%   identical 100%
+   tr        2.21x [2.15, 2.26]   tau 2.98   drafts 63.93   plain 0%   identical 85%
+   goose     4.88x [4.33, 5.51]   tau 7.19   drafts 63.04   plain 0%   identical 90%
+   ours      5.13x [4.63, 5.72]   tau 7.46   drafts 36.82   plain 2%   identical 100%
+Telugu (20 prompts, XL-Sum; plain reply in Telugu script: n/a; mean prompt 353 tokens)
+   pld       3.40x [3.03, 3.79]   tau 4.00   drafts 6.87   plain 2%   identical 95%
+   sssd64    5.19x [4.39, 6.09]   tau 7.77   drafts 49.23   plain 1%   identical 100%
+   tr        2.32x [2.25, 2.38]   tau 3.15   drafts 64.00   plain 0%   identical 95%
+   goose     5.00x [4.24, 5.81]   tau 7.56   drafts 62.98   plain 0%   identical 90%
+   ours      5.30x [4.44, 6.24]   tau 7.62   drafts 36.48   plain 1%   identical 100%
+Marathi (20 prompts, XL-Sum; plain reply in Marathi script: n/a; mean prompt 353 tokens)
+   pld       3.25x [2.90, 3.68]   tau 3.82   drafts 6.78   plain 3%   identical 95%
+   sssd64    4.27x [3.68, 5.07]   tau 6.49   drafts 49.56   plain 1%   identical 95%
+   tr        1.95x [1.90, 1.99]   tau 2.63   drafts 63.93   plain 0%   identical 100%
+   goose     4.25x [3.72, 4.95]   tau 6.31   drafts 63.04   plain 0%   identical 95%
+   ours      4.48x [3.92, 5.21]   tau 6.44   drafts 36.46   plain 1%   identical 95%
+Russian (20 prompts, XL-Sum; plain reply in Russian script: n/a; mean prompt 351 tokens)
+   pld       1.74x [1.63, 1.86]   tau 1.89   drafts 4.69   plain 33%   identical 100%
+   sssd64    1.77x [1.65, 1.91]   tau 2.18   drafts 40.47   plain 22%   identical 100%
+   tr        1.80x [1.75, 1.86]   tau 2.41   drafts 62.84   plain 2%   identical 90%
+   goose     2.42x [2.30, 2.57]   tau 3.26   drafts 63.27   plain 0%   identical 95%
+   ours      1.81x [1.69, 1.94]   tau 2.15   drafts 25.17   plain 22%   identical 100%
+Arabic (20 prompts, XL-Sum; plain reply in Arabic script: n/a; mean prompt 352 tokens)
+   pld       1.58x [1.50, 1.66]   tau 1.72   drafts 4.91   plain 30%   identical 90%
+   sssd64    1.58x [1.48, 1.69]   tau 1.99   drafts 45.57   plain 17%   identical 90%
+   tr        1.72x [1.66, 1.79]   tau 2.31   drafts 62.59   plain 2%   identical 95%
+   goose     2.13x [1.99, 2.27]   tau 2.86   drafts 63.27   plain 0%   identical 90%
+   ours      1.63x [1.53, 1.73]   tau 1.95   drafts 26.92   plain 17%   identical 85%
+Korean (20 prompts, XL-Sum; plain reply in Korean script: n/a; mean prompt 352 tokens)
+   pld       1.88x [1.76, 2.01]   tau 2.07   drafts 5.06   plain 28%   identical 100%
+   sssd64    1.99x [1.84, 2.16]   tau 2.54   drafts 45.36   plain 15%   identical 100%
+   tr        1.93x [1.89, 1.98]   tau 2.62   drafts 63.78   plain 0%   identical 100%
+   goose     2.66x [2.49, 2.83]   tau 3.63   drafts 63.26   plain 0%   identical 100%
+   ours      2.03x [1.89, 2.19]   tau 2.47   drafts 27.83   plain 15%   identical 95%
+Vietnamese (20 prompts, XL-Sum; plain reply in Vietnamese script: n/a; mean prompt 349 tokens)
+   pld       1.66x [1.56, 1.78]   tau 1.82   drafts 5.00   plain 29%   identical 100%
+   sssd64    1.69x [1.57, 1.82]   tau 2.12   drafts 44.20   plain 18%   identical 100%
+   tr        1.99x [1.90, 2.07]   tau 2.71   drafts 63.55   plain 1%   identical 95%
+   goose     2.49x [2.34, 2.64]   tau 3.40   drafts 63.32   plain 0%   identical 90%
+   ours      1.73x [1.61, 1.87]   tau 2.10   drafts 26.44   plain 17%   identical 95%
+Japanese (20 prompts, XL-Sum; plain reply in Japanese script: n/a; mean prompt 352 tokens)
+   pld       1.78x [1.67, 1.89]   tau 1.96   drafts 5.04   plain 28%   identical 95%
+   sssd64    1.86x [1.74, 2.00]   tau 2.32   drafts 40.10   plain 22%   identical 90%
+   tr        2.06x [2.00, 2.12]   tau 2.81   drafts 62.69   plain 2%   identical 95%
+   goose     2.64x [2.48, 2.81]   tau 3.63   drafts 63.33   plain 0%   identical 90%
+   ours      1.91x [1.79, 2.05]   tau 2.30   drafts 24.63   plain 22%   identical 95%
+
+OURS >= EQUAL BUDGET: ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi', 'Russian', 'Arabic', 'Korean', 'Vietnamese', 'Japanese'] (10 of 10, need 8) -> PASS
+OURS >= GOOSE: ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi'] (5 of 10, need 8) -> FAIL
+COPY REFUND: Spearman(F, pld) +0.92 over 9 (Japanese dropped: no spaces) -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT: 23/23 differing outputs first differ at a near-tie -> PASS

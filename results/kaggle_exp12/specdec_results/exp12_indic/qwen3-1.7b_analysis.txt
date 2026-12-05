@@ -1,0 +1,53 @@
+Exp12 (indic): real speculative decoding, qwen3-1.7b fp16 on Tesla T4, chain depth 7, greedy, 128 new tokens, LoRA merged.
+per language: tau (tokens per target call) | per-token speedup over plain [95% CI] | output identical to plain
+
+English (39 prompts)
+   base     tau 2.17   speedup 1.28x [1.18, 1.41]   identical 92%
+   tt       tau 2.18   speedup 1.29x [1.18, 1.42]   identical 92%
+   lora     tau 2.33   speedup 1.44x [1.31, 1.57]   identical 92%
+   lora_nr  tau 2.27   speedup 1.40x [1.28, 1.53]   identical 92%
+   lora_en  tau 2.36   speedup 1.41x [1.29, 1.56]   identical 92%
+Hindi (38 prompts)
+   base     tau 1.24   speedup 0.83x [0.80, 0.88]   identical 95%
+   tt       tau 1.39   speedup 0.92x [0.89, 0.97]   identical 95%
+   lora     tau 1.89   speedup 1.23x [1.18, 1.29]   identical 95%
+   lora_nr  tau 1.55   speedup 1.05x [1.01, 1.10]   identical 95%
+   lora_en  tau 1.24   speedup 0.83x [0.79, 0.88]   identical 95%
+Bengali (40 prompts)
+   base     tau 1.19   speedup 0.78x [0.77, 0.80]   identical 98%
+   tt       tau 1.82   speedup 1.20x [1.16, 1.24]   identical 98%
+   lora     tau 2.89   speedup 1.76x [1.66, 1.91]   identical 98%
+   lora_nr  tau 1.44   speedup 0.90x [0.88, 0.92]   identical 98%
+   lora_en  tau 1.26   speedup 0.77x [0.76, 0.79]   identical 98%
+Tamil (39 prompts)
+   base     tau 1.12   speedup 0.76x [0.75, 0.78]   identical 100%
+   tt       tau 1.85   speedup 1.23x [1.17, 1.28]   identical 100%
+   lora     tau 3.46   speedup 2.06x [1.90, 2.22]   identical 100%
+   lora_nr  tau 1.40   speedup 0.93x [0.91, 0.95]   identical 100%
+   lora_en  tau 1.12   speedup 0.76x [0.75, 0.78]   identical 100%
+Telugu (40 prompts)
+   base     tau 1.22   speedup 0.83x [0.82, 0.84]   identical 88%
+   tt       tau 1.94   speedup 1.30x [1.27, 1.34]   identical 88%
+   lora     tau 3.14   speedup 1.99x [1.89, 2.10]   identical 88%
+   lora_nr  tau 1.45   speedup 0.98x [0.96, 1.00]   identical 88%
+   lora_en  tau 1.21   speedup 0.82x [0.80, 0.83]   identical 88%
+Marathi (40 prompts)
+   base     tau 1.20   speedup 0.78x [0.77, 0.80]   identical 92%
+   tt       tau 1.40   speedup 0.88x [0.85, 0.92]   identical 92%
+   lora     tau 2.19   speedup 1.33x [1.25, 1.41]   identical 92%
+   lora_nr  tau 1.64   speedup 1.06x [1.02, 1.09]   identical 92%
+   lora_en  tau 1.26   speedup 0.78x [0.76, 0.80]   identical 92%
+Hinglish (40 prompts)
+   base     tau 1.71   speedup 0.97x [0.88, 1.09]   identical 95%
+   tt       tau 1.71   speedup 1.01x [0.92, 1.11]   identical 95%
+   lora     tau 1.71   speedup 1.09x [1.03, 1.17]   identical 95%
+   lora_nr  tau 1.65   speedup 1.05x [0.98, 1.13]   identical 95%
+   lora_en  tau 1.62   speedup 0.94x [0.85, 1.07]   identical 95%
+
+INDIC SPEED: lora >= 1.3x in ['Bengali', 'Tamil', 'Telugu', 'Marathi'] (need 4 of 5); English lora 1.44x vs base 1.28x (need >= base - 2%) -> PASS
+ROWS MATTER: lora - lora_nr tau >= 0.25 in ['Bengali', 'Tamil', 'Telugu'] (need 2 of 3) -> PASS
+   Hindi     tau base 1.24  lora_en 1.24  lora_nr 1.55  lora 1.89   generic share 1%
+   Bengali   tau base 1.19  lora_en 1.26  lora_nr 1.44  lora 2.89   generic share 4%
+   Tamil     tau base 1.12  lora_en 1.12  lora_nr 1.40  lora 3.46   generic share -0%
+   Telugu    tau base 1.22  lora_en 1.21  lora_nr 1.45  lora 3.14   generic share -1%
+   Marathi   tau base 1.20  lora_en 1.26  lora_nr 1.64  lora 2.19   generic share 6%

@@ -1,0 +1,49 @@
+Exp31 (world): qwen3-4b fp16 on Tesla T4; ours + TR branches every round (ours_g) vs Goose-style; greedy.
+[world] target Qwen/Qwen3-4B; corpus answers per language: {'English': 400, 'Russian': 400, 'Arabic': 400, 'Thai': 400, 'Japanese': 400, 'Korean': 400, 'Vietnamese': 400} (sssd64, ours, ours_g only); one TR matrix shared by goose, ours_g, ours_g_nc; budget 64
+
+PHASE news
+English (1 prompts, news; plain reply in English script: n/a; mean prompt 352 tokens)
+   sssd64    1.90x [1.90, 1.90]   tau 2.58   drafts 48.00   plain 17%   identical 100%
+   goose     1.95x [1.95, 1.95]   tau 2.82   drafts 57.82   plain 9%   identical 100%
+   ours      1.88x [1.88, 1.88]   tau 2.38   drafts 27.08   plain 15%   identical 100%
+   ours_g    2.42x [2.42, 2.42]   tau 3.88   drafts 63.12   plain 0%   identical 100%
+   ours_g_nc 2.37x [2.37, 2.37]   tau 4.00   drafts 63.50   plain 0%   identical 100%
+   ratio ours_g/goose: 1.240 [1.240, 1.240]
+   ratio ours_g_nc/goose: 1.211 [1.211, 1.211]
+   ratio ours_g/ours: 1.291 [1.291, 1.291]
+Russian (1 prompts, news; plain reply in Russian script: n/a; mean prompt 352 tokens)
+   sssd64    2.13x [2.13, 2.13]   tau 3.10   drafts 51.30   plain 0%   identical 100%
+   goose     2.97x [2.97, 2.97]   tau 5.17   drafts 43.67   plain 17%   identical 100%
+   ours      2.22x [2.22, 2.22]   tau 3.10   drafts 37.30   plain 0%   identical 100%
+   ours_g    3.23x [3.23, 3.23]   tau 6.40   drafts 63.00   plain 0%   identical 100%
+   ours_g_nc 2.94x [2.94, 2.94]   tau 5.17   drafts 62.67   plain 0%   identical 100%
+   ratio ours_g/goose: 1.086 [1.086, 1.086]
+   ratio ours_g_nc/goose: 0.989 [0.989, 0.989]
+   ratio ours_g/ours: 1.451 [1.451, 1.451]
+
+PHASE chat
+English (1 prompts, chat; plain reply in English script: n/a; mean prompt 45 tokens)
+   sssd64    1.22x [1.22, 1.22]   tau 1.33   drafts 34.38   plain 12%   identical 100%
+   goose     1.55x [1.55, 1.55]   tau 1.94   drafts 37.17   plain 33%   identical 100%
+   ours      1.32x [1.32, 1.32]   tau 1.39   drafts 25.13   plain 13%   identical 100%
+   ours_g    2.17x [2.17, 2.17]   tau 2.58   drafts 50.58   plain 0%   identical 100%
+   ours_g_nc 2.22x [2.22, 2.22]   tau 2.82   drafts 62.73   plain 0%   identical 100%
+   ratio ours_g/goose: 1.405 [1.405, 1.405]
+   ratio ours_g_nc/goose: 1.437 [1.437, 1.437]
+   ratio ours_g/ours: 1.642 [1.642, 1.642]
+Russian (1 prompts, chat; plain reply in Russian script: n/a; mean prompt 48 tokens)
+   sssd64    1.34x [1.34, 1.34]   tau 1.60   drafts 55.00   plain 0%   identical 100%
+   goose     1.01x [1.01, 1.01]   tau 1.14   drafts 36.57   plain 43%   identical 100%
+   ours      1.27x [1.27, 1.27]   tau 1.45   drafts 27.18   plain 0%   identical 100%
+   ours_g    1.73x [1.73, 1.73]   tau 2.00   drafts 48.62   plain 0%   identical 100%
+   ours_g_nc 1.77x [1.77, 1.77]   tau 2.29   drafts 64.00   plain 0%   identical 100%
+   ratio ours_g/goose: 1.713 [1.713, 1.713]
+   ratio ours_g_nc/goose: 1.752 [1.752, 1.752]
+   ratio ours_g/ours: 1.354 [1.354, 1.354]
+
+OURS_G >= GOOSE (news, ours_g_nc >= 0.98 x goose): ['Russian'] (1 of 1, need 0) -> PASS
+OURS_G >= GOOSE (chat): ['Russian'] (1 of 1, need 0) -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT: 0/0 differing outputs first differ at a near-tie -> PASS
+GEOMEAN news: sssd64 2.126x, goose 2.969x, ours 2.223x, ours_g 3.225x, ours_g_nc 2.935x
+GEOMEAN chat: sssd64 1.340x, goose 1.007x, ours 1.274x, ours_g 1.725x, ours_g_nc 1.765x

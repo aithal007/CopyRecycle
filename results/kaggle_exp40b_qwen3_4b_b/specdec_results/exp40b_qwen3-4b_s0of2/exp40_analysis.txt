@@ -1,0 +1,210 @@
+Exp40 UniSpec baseline: folders ['/kaggle/working/specdec_results/exp40b_qwen3-4b_s0of2']
+
+SB|reasoning (7 prompts, unispec; plain reply in SB|reasoning script: n/a; mean prompt 105 tokens)
+   tr        1.98x [1.53, 2.09]   tau 2.39   drafts 57.30   plain 10%   identical 100%
+   L4        1.94x [1.47, 2.19]   tau 2.20   drafts 51.64   plain 17%   identical 100%
+   unispec64 1.80x [1.47, 1.87]   tau 2.08   drafts 58.02   plain 0%   identical 100%
+   us_nonn   1.82x [1.42, 1.92]   tau 2.09   drafts 55.15   plain 10%   identical 100%
+   us_r01    1.73x [1.44, 1.79]   tau 2.02   drafts 58.63   plain 0%   identical 100%
+   us_glob   1.74x [1.45, 1.81]   tau 1.81   drafts 35.51   plain 0%   identical 100%
+   us_best   1.82x [1.40, 1.91]   tau 1.93   drafts 37.88   plain 12%   identical 100%
+   ratio L4/unispec64: 1.076 [0.948, 1.252]
+   ratio L4/us_nonn: 1.065 [0.984, 1.217]
+   ratio L4/us_r01: 1.117 [0.979, 1.265]
+   ratio L4/us_glob: 1.115 [0.996, 1.254]
+   ratio L4/us_best: 1.067 [1.006, 1.218]
+SB|math (10 prompts, unispec; plain reply in SB|math script: n/a; mean prompt 75 tokens)
+   tr        2.44x [2.34, 2.53]   tau 2.93   drafts 61.43   plain 4%   identical 100%
+   L4        2.37x [2.23, 2.51]   tau 2.69   drafts 56.82   plain 6%   identical 100%
+   unispec64 2.01x [1.85, 2.19]   tau 2.39   drafts 60.86   plain 0%   identical 100%
+   us_nonn   2.05x [1.95, 2.16]   tau 2.44   drafts 59.25   plain 6%   identical 100%
+   us_r01    1.98x [1.87, 2.07]   tau 2.36   drafts 61.03   plain 0%   identical 100%
+   us_glob   1.90x [1.79, 2.04]   tau 1.98   drafts 37.23   plain 0%   identical 100%
+   us_best   2.09x [1.98, 2.20]   tau 2.25   drafts 42.34   plain 7%   identical 100%
+   ratio L4/unispec64: 1.179 [1.077, 1.278]
+   ratio L4/us_nonn: 1.155 [1.123, 1.185]
+   ratio L4/us_r01: 1.197 [1.131, 1.264]
+   ratio L4/us_glob: 1.243 [1.156, 1.344]
+   ratio L4/us_best: 1.134 [1.074, 1.207]
+SB|extraction (10 prompts, unispec; plain reply in SB|extraction script: n/a; mean prompt 271 tokens)
+   tr        2.09x [1.88, 2.22]   tau 2.65   drafts 55.23   plain 13%   identical 100%
+   L4        2.17x [1.73, 2.72]   tau 2.69   drafts 46.98   plain 21%   identical 100%
+   unispec64 1.76x [1.58, 1.86]   tau 2.18   drafts 56.39   plain 0%   identical 100%
+   us_nonn   1.98x [1.74, 2.18]   tau 2.47   drafts 51.83   plain 15%   identical 100%
+   us_r01    1.82x [1.60, 2.00]   tau 2.28   drafts 56.26   plain 0%   identical 100%
+   us_glob   1.72x [1.53, 1.87]   tau 1.84   drafts 28.10   plain 0%   identical 100%
+   us_best   1.83x [1.60, 2.08]   tau 2.04   drafts 29.85   plain 22%   identical 100%
+   ratio L4/unispec64: 1.236 [1.072, 1.499]
+   ratio L4/us_nonn: 1.098 [0.943, 1.354]
+   ratio L4/us_r01: 1.192 [1.021, 1.510]
+   ratio L4/us_glob: 1.264 [1.082, 1.569]
+   ratio L4/us_best: 1.184 [0.997, 1.515]
+SB|stem (10 prompts, unispec; plain reply in SB|stem script: n/a; mean prompt 70 tokens)
+   tr        1.86x [1.69, 2.03]   tau 2.12   drafts 52.62   plain 17%   identical 100%
+   L4        1.61x [1.48, 1.73]   tau 1.84   drafts 49.14   plain 21%   identical 100%
+   unispec64 1.58x [1.44, 1.73]   tau 1.80   drafts 53.24   plain 0%   identical 100%
+   us_nonn   1.66x [1.52, 1.79]   tau 1.89   drafts 50.83   plain 16%   identical 100%
+   us_r01    1.61x [1.48, 1.75]   tau 1.84   drafts 54.09   plain 0%   identical 100%
+   us_glob   1.58x [1.43, 1.72]   tau 1.59   drafts 26.00   plain 0%   identical 90%
+   us_best   1.67x [1.46, 1.86]   tau 1.75   drafts 33.22   plain 22%   identical 100%
+   ratio L4/unispec64: 1.017 [0.963, 1.083]
+   ratio L4/us_nonn: 0.970 [0.930, 1.007]
+   ratio L4/us_r01: 0.997 [0.968, 1.029]
+   ratio L4/us_glob: 1.021 [0.982, 1.080]
+   ratio L4/us_best: 0.966 [0.917, 1.034]
+SB|translation (10 prompts, unispec; plain reply in SB|translation script: n/a; mean prompt 70 tokens)
+   tr        1.67x [1.53, 1.77]   tau 1.87   drafts 48.21   plain 24%   identical 100%
+   L4        1.58x [1.40, 1.75]   tau 1.81   drafts 48.11   plain 22%   identical 100%
+   unispec64 1.46x [1.34, 1.58]   tau 1.65   drafts 50.90   plain 0%   identical 100%
+   us_nonn   1.56x [1.46, 1.65]   tau 1.72   drafts 40.99   plain 25%   identical 100%
+   us_r01    1.45x [1.26, 1.60]   tau 1.61   drafts 50.56   plain 0%   identical 100%
+   us_glob   1.40x [1.27, 1.53]   tau 1.39   drafts 23.19   plain 0%   identical 100%
+   us_best   1.44x [1.30, 1.57]   tau 1.50   drafts 28.72   plain 33%   identical 100%
+   ratio L4/unispec64: 1.085 [0.980, 1.189]
+   ratio L4/us_nonn: 1.014 [0.939, 1.076]
+   ratio L4/us_r01: 1.095 [1.054, 1.154]
+   ratio L4/us_glob: 1.130 [1.039, 1.233]
+   ratio L4/us_best: 1.097 [0.981, 1.187]
+SB|qa (9 prompts, unispec; plain reply in SB|qa script: n/a; mean prompt 44 tokens)
+   tr        1.51x [1.40, 1.63]   tau 1.72   drafts 47.52   plain 26%   identical 89%
+   L4        1.32x [1.23, 1.43]   tau 1.51   drafts 43.91   plain 30%   identical 100%
+   unispec64 1.28x [1.19, 1.38]   tau 1.43   drafts 50.17   plain 0%   identical 100%
+   us_nonn   1.38x [1.25, 1.48]   tau 1.57   drafts 46.02   plain 23%   identical 89%
+   us_r01    1.33x [1.22, 1.46]   tau 1.52   drafts 54.62   plain 0%   identical 100%
+   us_glob   1.25x [1.13, 1.36]   tau 1.27   drafts 22.72   plain 0%   identical 89%
+   us_best   1.34x [1.28, 1.43]   tau 1.41   drafts 33.15   plain 28%   identical 89%
+   ratio L4/unispec64: 1.034 [0.963, 1.102]
+   ratio L4/us_nonn: 0.963 [0.872, 1.078]
+   ratio L4/us_r01: 0.994 [0.930, 1.079]
+   ratio L4/us_glob: 1.063 [0.965, 1.181]
+   ratio L4/us_best: 0.987 [0.935, 1.043]
+GSM8K (30 prompts, unispec; plain reply in GSM8K script: n/a; mean prompt 106 tokens)
+   tr        2.31x [2.25, 2.37]   tau 2.97   drafts 63.69   plain 0%   identical 100%
+   L4        2.38x [2.28, 2.48]   tau 2.82   drafts 60.70   plain 1%   identical 97%
+   unispec64 1.86x [1.79, 1.95]   tau 2.39   drafts 63.47   plain 0%   identical 93%
+   us_nonn   2.00x [1.95, 2.06]   tau 2.57   drafts 63.30   plain 1%   identical 97%
+   us_r01    1.84x [1.77, 1.92]   tau 2.36   drafts 63.60   plain 0%   identical 90%
+   us_glob   1.94x [1.86, 2.01]   tau 2.16   drafts 44.04   plain 0%   identical 93%
+   us_best   2.06x [1.98, 2.14]   tau 2.33   drafts 45.41   plain 1%   identical 93%
+   ratio L4/unispec64: 1.277 [1.227, 1.327]
+   ratio L4/us_nonn: 1.186 [1.146, 1.230]
+   ratio L4/us_r01: 1.292 [1.254, 1.331]
+   ratio L4/us_glob: 1.228 [1.186, 1.275]
+   ratio L4/us_best: 1.155 [1.118, 1.193]
+MGSM|ru (10 prompts, unispec; plain reply in MGSM|ru script: n/a; mean prompt 122 tokens)
+   tr        2.38x [2.15, 2.58]   tau 3.05   drafts 63.33   plain 1%   identical 100%
+   L4        2.41x [2.15, 2.62]   tau 2.90   drafts 59.63   plain 2%   identical 100%
+   unispec64 1.94x [1.74, 2.14]   tau 2.45   drafts 61.15   plain 0%   identical 100%
+   us_nonn   2.11x [1.86, 2.41]   tau 2.69   drafts 61.31   plain 1%   identical 100%
+   us_r01    1.91x [1.68, 2.11]   tau 2.43   drafts 61.77   plain 0%   identical 100%
+   us_glob   2.08x [1.89, 2.21]   tau 2.27   drafts 38.79   plain 0%   identical 100%
+   us_best   2.23x [1.92, 2.46]   tau 2.49   drafts 41.83   plain 2%   identical 100%
+   ratio L4/unispec64: 1.246 [1.178, 1.309]
+   ratio L4/us_nonn: 1.142 [1.050, 1.222]
+   ratio L4/us_r01: 1.263 [1.225, 1.294]
+   ratio L4/us_glob: 1.161 [1.114, 1.204]
+   ratio L4/us_best: 1.083 [1.047, 1.128]
+MGSM|zh (10 prompts, unispec; plain reply in MGSM|zh script: n/a; mean prompt 99 tokens)
+   tr        2.44x [2.26, 2.62]   tau 3.16   drafts 62.96   plain 2%   identical 100%
+   L4        2.53x [2.32, 2.78]   tau 3.03   drafts 59.29   plain 4%   identical 90%
+   unispec64 2.07x [1.90, 2.27]   tau 2.67   drafts 62.56   plain 0%   identical 90%
+   us_nonn   2.16x [2.03, 2.29]   tau 2.79   drafts 61.74   plain 2%   identical 90%
+   us_r01    2.06x [1.93, 2.20]   tau 2.66   drafts 62.99   plain 0%   identical 90%
+   us_glob   2.12x [1.93, 2.32]   tau 2.31   drafts 37.08   plain 0%   identical 90%
+   us_best   2.21x [2.03, 2.38]   tau 2.45   drafts 38.28   plain 5%   identical 90%
+   ratio L4/unispec64: 1.221 [1.153, 1.284]
+   ratio L4/us_nonn: 1.173 [1.108, 1.252]
+   ratio L4/us_r01: 1.231 [1.150, 1.305]
+   ratio L4/us_glob: 1.195 [1.097, 1.301]
+   ratio L4/us_best: 1.147 [1.050, 1.254]
+NEWS|Hindi (12 prompts, unispec; plain reply in NEWS|Hindi script: n/a; mean prompt 352 tokens)
+   tr        1.94x [1.87, 2.00]   tau 2.70   drafts 64.00   plain 0%   identical 100%
+   L4        4.14x [3.58, 4.86]   tau 6.08   drafts 61.83   plain 0%   identical 100%
+   unispec64 1.55x [1.48, 1.62]   tau 2.18   drafts 63.95   plain 0%   identical 100%
+   us_nonn   1.62x [1.56, 1.70]   tau 2.30   drafts 64.00   plain 0%   identical 100%
+   us_r01    1.48x [1.42, 1.55]   tau 2.07   drafts 63.95   plain 0%   identical 100%
+   us_glob   1.57x [1.50, 1.64]   tau 1.96   drafts 48.97   plain 0%   identical 100%
+   us_best   1.60x [1.55, 1.64]   tau 2.14   drafts 58.68   plain 0%   identical 100%
+   ratio L4/unispec64: 2.679 [2.330, 3.081]
+   ratio L4/us_nonn: 2.556 [2.249, 2.940]
+   ratio L4/us_r01: 2.799 [2.429, 3.261]
+   ratio L4/us_glob: 2.634 [2.309, 3.088]
+   ratio L4/us_best: 2.593 [2.300, 2.984]
+NEWS|Telugu (12 prompts, unispec; plain reply in NEWS|Telugu script: n/a; mean prompt 353 tokens)
+   tr        2.20x [2.14, 2.26]   tau 3.13   drafts 64.00   plain 0%   identical 100%
+   L4        6.55x [5.63, 7.61]   tau 11.20   drafts 62.07   plain 0%   identical 100%
+   unispec64 1.57x [1.52, 1.62]   tau 2.21   drafts 64.00   plain 0%   identical 100%
+   us_nonn   1.75x [1.68, 1.83]   tau 2.50   drafts 64.00   plain 0%   identical 100%
+   us_r01    1.52x [1.45, 1.59]   tau 2.13   drafts 64.00   plain 0%   identical 100%
+   us_glob   1.65x [1.60, 1.71]   tau 2.08   drafts 49.48   plain 0%   identical 100%
+   us_best   1.73x [1.67, 1.80]   tau 2.33   drafts 56.50   plain 0%   identical 100%
+   ratio L4/unispec64: 4.179 [3.657, 4.817]
+   ratio L4/us_nonn: 3.743 [3.209, 4.349]
+   ratio L4/us_r01: 4.310 [3.793, 4.973]
+   ratio L4/us_glob: 3.967 [3.394, 4.677]
+   ratio L4/us_best: 3.782 [3.268, 4.406]
+NEWS|Russian (12 prompts, unispec; plain reply in NEWS|Russian script: n/a; mean prompt 352 tokens)
+   tr        1.73x [1.67, 1.78]   tau 2.40   drafts 62.99   plain 2%   identical 100%
+   L4        2.27x [2.09, 2.45]   tau 3.06   drafts 58.59   plain 6%   identical 100%
+   unispec64 1.64x [1.57, 1.71]   tau 2.31   drafts 63.28   plain 0%   identical 92%
+   us_nonn   1.67x [1.61, 1.75]   tau 2.35   drafts 62.34   plain 2%   identical 92%
+   us_r01    1.69x [1.60, 1.78]   tau 2.38   drafts 63.02   plain 0%   identical 100%
+   us_glob   1.81x [1.73, 1.90]   tau 2.17   drafts 39.08   plain 0%   identical 92%
+   us_best   1.77x [1.67, 1.86]   tau 2.35   drafts 54.26   plain 3%   identical 100%
+   ratio L4/unispec64: 1.383 [1.294, 1.479]
+   ratio L4/us_nonn: 1.353 [1.286, 1.425]
+   ratio L4/us_r01: 1.342 [1.275, 1.410]
+   ratio L4/us_glob: 1.249 [1.183, 1.326]
+   ratio L4/us_best: 1.282 [1.225, 1.345]
+NEWS|Arabic (12 prompts, unispec; plain reply in NEWS|Arabic script: n/a; mean prompt 352 tokens)
+   tr        1.69x [1.63, 1.76]   tau 2.33   drafts 62.54   plain 2%   identical 92%
+   L4        2.08x [1.94, 2.25]   tau 2.78   drafts 58.99   plain 5%   identical 100%
+   unispec64 1.55x [1.51, 1.60]   tau 2.17   drafts 63.17   plain 0%   identical 92%
+   us_nonn   1.57x [1.52, 1.63]   tau 2.18   drafts 61.75   plain 2%   identical 100%
+   us_r01    1.62x [1.56, 1.69]   tau 2.26   drafts 63.39   plain 0%   identical 100%
+   us_glob   1.71x [1.65, 1.76]   tau 1.93   drafts 29.68   plain 0%   identical 92%
+   us_best   1.80x [1.75, 1.86]   tau 2.36   drafts 54.01   plain 2%   identical 100%
+   ratio L4/unispec64: 1.336 [1.250, 1.438]
+   ratio L4/us_nonn: 1.321 [1.223, 1.438]
+   ratio L4/us_r01: 1.284 [1.213, 1.365]
+   ratio L4/us_glob: 1.215 [1.152, 1.292]
+   ratio L4/us_best: 1.152 [1.081, 1.229]
+NEWS|Korean (12 prompts, unispec; plain reply in NEWS|Korean script: n/a; mean prompt 352 tokens)
+   tr        1.89x [1.78, 2.02]   tau 2.63   drafts 63.28   plain 1%   identical 100%
+   L4        2.47x [2.14, 2.86]   tau 3.33   drafts 59.15   plain 4%   identical 100%
+   unispec64 1.79x [1.68, 1.92]   tau 2.54   drafts 63.15   plain 0%   identical 100%
+   us_nonn   1.74x [1.65, 1.85]   tau 2.45   drafts 62.70   plain 1%   identical 100%
+   us_r01    1.86x [1.79, 1.94]   tau 2.65   drafts 63.51   plain 0%   identical 100%
+   us_glob   1.93x [1.81, 2.06]   tau 2.30   drafts 37.92   plain 0%   identical 100%
+   us_best   1.96x [1.86, 2.06]   tau 2.65   drafts 56.26   plain 1%   identical 100%
+   ratio L4/unispec64: 1.376 [1.247, 1.522]
+   ratio L4/us_nonn: 1.418 [1.272, 1.590]
+   ratio L4/us_r01: 1.324 [1.176, 1.504]
+   ratio L4/us_glob: 1.281 [1.161, 1.419]
+   ratio L4/us_best: 1.261 [1.130, 1.429]
+NEWS|Vietnamese (12 prompts, unispec; plain reply in NEWS|Vietnamese script: n/a; mean prompt 348 tokens)
+   tr        1.91x [1.85, 1.97]   tau 2.70   drafts 63.26   plain 1%   identical 83%
+   L4        2.24x [1.98, 2.52]   tau 3.04   drafts 60.01   plain 4%   identical 83%
+   unispec64 1.78x [1.68, 1.87]   tau 2.54   drafts 62.86   plain 0%   identical 83%
+   us_nonn   1.85x [1.76, 1.92]   tau 2.64   drafts 62.07   plain 1%   identical 83%
+   us_r01    1.88x [1.78, 1.99]   tau 2.70   drafts 63.31   plain 0%   identical 92%
+   us_glob   1.92x [1.82, 2.02]   tau 2.34   drafts 39.83   plain 0%   identical 92%
+   us_best   1.97x [1.85, 2.09]   tau 2.64   drafts 53.68   plain 2%   identical 83%
+   ratio L4/unispec64: 1.261 [1.141, 1.400]
+   ratio L4/us_nonn: 1.209 [1.096, 1.335]
+   ratio L4/us_r01: 1.193 [1.068, 1.332]
+   ratio L4/us_glob: 1.166 [1.071, 1.282]
+   ratio L4/us_best: 1.138 [1.026, 1.274]
+
+GEOMEAN SB: tr 1.904x, L4 1.797x, unispec64 1.631x, us_nonn 1.724x, us_r01 1.639x, us_glob 1.582x, us_best 1.679x
+GEOMEAN CM: tr 2.377x, L4 2.441x, unispec64 1.956x, us_nonn 2.092x, us_r01 1.935x, us_glob 2.044x, us_best 2.164x
+GEOMEAN INDIC: tr 2.063x, L4 5.208x, unispec64 1.556x, us_nonn 1.684x, us_r01 1.499x, us_glob 1.611x, us_best 1.663x
+GEOMEAN WORLD: tr 1.804x, L4 2.259x, unispec64 1.688x, us_nonn 1.707x, us_r01 1.759x, us_glob 1.841x, us_best 1.872x
+TOKENS PER ROUND (pooled): tr 2.72, L4 3.10, unispec64 2.30, us_nonn 2.42, us_r01 2.31, us_glob 2.07, us_best 2.29
+OURS > UNISPEC64: L4/unispec64 [('SB', 1.102), ('CM', 1.248), ('INDIC', 3.346), ('WORLD', 1.338)] -> PASS
+BEST UNISPEC per group: SB us_nonn 1.724x, CM us_best 2.164x, INDIC us_nonn 1.684x, WORLD us_best 1.872x
+OURS > BEST UNISPEC: [('SB', 1.042), ('CM', 1.128), ('INDIC', 3.093), ('WORLD', 1.206)] -> PASS
+REIMPL SANITY (best): us_best 1.816x >= tr 1.983x -> FAIL; pooled unispec64 1.696, us_nonn 1.782, us_r01 1.706, us_glob 1.738, us_best 1.816, tr 1.983
+FLOOR: below 0.97x in none -> PASS
+OFFICIAL EXACT: 0/0 differing outputs first differ at a near-tie -> PASS
+EXACT (ours + reimpl): 26/26 differing outputs first differ at a near-tie -> PASS

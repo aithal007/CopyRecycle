@@ -1,0 +1,11 @@
+Exp38 lang: Qwen3-4B, geomean over non-English languages
+
+GEOMEAN indic news: ours_g 4.861x, ours_h 4.795x, ours_h_nc 4.621x, sssd_off 3.528x
+H >= SSSD (indic news): 1 of 1, need 0 -> PASS
+GEOMEAN indic chat: ours_g 6.621x, ours_h 7.091x, ours_h_nc 4.129x, sssd_off 5.887x
+H >= SSSD (indic chat): 1 of 1, need 0 -> PASS
+H KEEPS COPY: ratios ours_h/ours_g [(('indic', 'news'), 0.986), (('indic', 'chat'), 1.071)] -> PASS
+H HELPS -> PASS
+FLOOR: below 0.97x in none -> PASS
+OFFICIAL EXACT: 0/0 differing outputs first differ at a near-tie -> PASS
+EXACT (ours): 0/0 differing outputs first differ at a near-tie -> PASS

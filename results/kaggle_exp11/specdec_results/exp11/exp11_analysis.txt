@@ -1,0 +1,48 @@
+Exp11: LoRA + margin loss at fixed support, qwen3-1.7b; LoRA rank 16, margin 1.0 x 0.3.
+Draft vocabulary sizes: base 32000, oracle 32620, tt 32620, tt_m 32620, lora 32620, lora_m 32620
+
+REPLAY (real chain, depth 7): tau / cond top-1 at draft steps 1-3
+lang                            base                    oracle                        tt                      tt_m                      lora                    lora_m
+English     1.86 0.49 0.52 0.56    5.96 1.00 1.00 1.00    1.88 0.49 0.50 0.56    1.88 0.49 0.51 0.55    2.09 0.55 0.61 0.54    2.09 0.56 0.56 0.58  
+Hindi       1.22 0.20 0.30 0.34    7.57 1.00 1.00 1.00    1.35 0.27 0.24 0.28    1.35 0.26 0.25 0.30    1.81 0.47 0.45 0.43    1.84 0.47 0.48 0.41  
+Bengali     1.14 0.32 0.59 0.40    7.93 1.00 1.00 1.00    1.77 0.47 0.42 0.36    1.70 0.44 0.40 0.34    2.61 0.60 0.64 0.68    2.65 0.59 0.65 0.68  
+Tamil       1.11 0.29 0.41 0.50    7.77 1.00 1.00 1.00    1.81 0.53 0.39 0.30    1.82 0.54 0.40 0.30    3.08 0.66 0.76 0.72    3.06 0.66 0.77 0.72  
+Telugu      1.21 0.40 0.62 0.60    7.85 1.00 1.00 1.00    1.94 0.55 0.46 0.41    1.94 0.55 0.45 0.42    3.00 0.69 0.71 0.68    2.96 0.69 0.70 0.67  
+Marathi     1.14 0.16 0.13 0.19    7.60 1.00 1.00 1.00    1.31 0.24 0.23 0.24    1.29 0.23 0.22 0.26    1.97 0.52 0.48 0.47    2.02 0.52 0.52 0.46  
+Hinglish    1.43 0.30 0.55 0.47    7.03 1.00 1.00 1.00    1.49 0.30 0.42 0.38    1.48 0.30 0.42 0.39    1.61 0.40 0.37 0.43    1.61 0.39 0.38 0.42  
+
+FORCED-CHAIN conditional top-1 at steps 1-3 (what training-time test trains)
+lang                            base                    oracle                        tt                      tt_m                      lora                    lora_m
+English    0.556 0.481 0.411    0.998 0.999 1.000    0.555 0.480 0.408    0.556 0.483 0.408    0.620 0.555 0.509    0.626 0.555 0.508   
+Hindi      0.204 0.257 0.232    1.000 0.998 1.000    0.258 0.247 0.215    0.250 0.251 0.219    0.483 0.480 0.409    0.492 0.492 0.412   
+Bengali    0.354 0.274 0.244    1.000 1.000 0.999    0.523 0.423 0.329    0.492 0.401 0.321    0.694 0.679 0.592    0.695 0.682 0.598   
+Tamil      0.306 0.183 0.137    0.999 1.000 1.000    0.522 0.414 0.319    0.534 0.414 0.312    0.768 0.746 0.719    0.782 0.745 0.703   
+Telugu     0.392 0.353 0.303    0.997 0.997 0.998    0.530 0.496 0.413    0.526 0.488 0.409    0.733 0.701 0.676    0.740 0.699 0.677   
+Marathi    0.157 0.199 0.202    1.000 0.999 1.000    0.252 0.233 0.220    0.246 0.240 0.221    0.534 0.514 0.486    0.558 0.530 0.495   
+Hinglish   0.439 0.438 0.380    0.999 1.000 1.000    0.391 0.381 0.323    0.396 0.376 0.321    0.442 0.391 0.370    0.439 0.381 0.352   
+
+MARGIN: tt_m vs tt, step-2 conditional acceptance (forced chain), pass if >= 0.03
+  Hindi     tt 0.247 -> tt_m 0.251 (+0.004)  95% CI [-0.006, +0.013]
+  Bengali   tt 0.423 -> tt_m 0.401 (-0.022)  95% CI [-0.035, -0.010]
+  Tamil     tt 0.414 -> tt_m 0.414 (+0.000)  95% CI [-0.013, +0.012]
+  Telugu    tt 0.496 -> tt_m 0.488 (-0.008)  95% CI [-0.019, +0.003]
+  Marathi   tt 0.233 -> tt_m 0.240 (+0.007)  95% CI [-0.006, +0.019]
+  gains >= 0.03 in none; Hindi+Marathi both: False; English tau vs tt +0.10% (unaffected under script routing) -> FAIL
+
+LoRA: lora vs tt, step-2 conditional acceptance (forced chain), pass if >= 0.05
+  Hindi     tt 0.247 -> lora 0.480 (+0.232)  95% CI [+0.209, +0.258]
+  Bengali   tt 0.423 -> lora 0.679 (+0.256)  95% CI [+0.218, +0.298]
+  Tamil     tt 0.414 -> lora 0.746 (+0.331)  95% CI [+0.299, +0.362]
+  Telugu    tt 0.496 -> lora 0.701 (+0.205)  95% CI [+0.173, +0.240]
+  Marathi   tt 0.233 -> lora 0.514 (+0.281)  95% CI [+0.250, +0.310]
+  gains >= 0.05 in ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi']; Hindi+Marathi both: True; English tau vs tt +11.54% (unaffected under script routing) -> PASS
+
+LoRA+margin: lora_m vs tt, step-2 conditional acceptance (forced chain), pass if >= 0.05
+  Hindi     tt 0.247 -> lora_m 0.492 (+0.245)  95% CI [+0.216, +0.274]
+  Bengali   tt 0.423 -> lora_m 0.682 (+0.259)  95% CI [+0.223, +0.300]
+  Tamil     tt 0.414 -> lora_m 0.745 (+0.331)  95% CI [+0.298, +0.361]
+  Telugu    tt 0.496 -> lora_m 0.699 (+0.204)  95% CI [+0.170, +0.238]
+  Marathi   tt 0.233 -> lora_m 0.530 (+0.297)  95% CI [+0.262, +0.328]
+  gains >= 0.05 in ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi']; Hindi+Marathi both: True; English tau vs tt +11.67% (unaffected under script routing) -> PASS
+
+TAU gain vs base (real chain): Hindi 1.22->1.35 (tt) ->1.84 (lora_m); Bengali 1.14->1.77 (tt) ->2.65 (lora_m); Tamil 1.11->1.81 (tt) ->3.06 (lora_m); Telugu 1.21->1.94 (tt) ->2.96 (lora_m); Marathi 1.14->1.31 (tt) ->2.02 (lora_m)

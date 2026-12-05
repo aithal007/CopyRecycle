@@ -1,0 +1,9 @@
+tau per group (geomean over keys); ratio vs cr
+CHAT-EN   cr 1.311 | cap1 1.356 (x1.035) cap16 1.352 (x1.031) cap1r 1.362 (x1.040)
+CHAT-XX   cr 2.071 | cap1 2.155 (x1.040) cap16 2.159 (x1.042) cap1r 2.169 (x1.047)
+CODE      cr 2.564 | cap1 2.675 (x1.043) cap16 2.675 (x1.043) cap1r 2.679 (x1.045)
+MATH      cr 2.697 | cap1 2.751 (x1.020) cap16 2.752 (x1.020) cap1r 2.816 (x1.044)
+NEWS-EN   cr 1.796 | cap1 1.853 (x1.032) cap16 1.851 (x1.031) cap1r 1.900 (x1.058)
+NEWS-XX   cr 4.089 | cap1 4.055 (x0.992) cap16 4.080 (x0.998) cap1r 4.177 (x1.021)
+SB        cr 1.466 | cap1 1.520 (x1.037) cap16 1.517 (x1.035) cap1r 1.529 (x1.043)
+TRANS-XX  cr 1.509 | cap1 1.577 (x1.045) cap16 1.575 (x1.044) cap1r 1.578 (x1.046)

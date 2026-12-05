@@ -1,0 +1,16 @@
+{
+  "id": "kaggle-user/specdec-exp32-fair-4b",
+  "title": "specdec exp32-fair-4b",
+  "code_file": "exp32_kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "kaggle-user/specdec-heads"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

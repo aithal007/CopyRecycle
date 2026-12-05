@@ -1,0 +1,58 @@
+Exp20 (indic): qwen3-4b fp16 on Tesla T4, final = per-language drafter choice, max chain 7, greedy, 32 new tokens.
+[indic] target Qwen/Qwen3-4B, head AngelSlim/Qwen3-4B_eagle3, repaired head from /kaggle/input/datasets/kaggle-user/specdec-heads/4b/exp17_indic; exp19 results /kaggle/input/datasets/kaggle-user/specdec-heads/exp19_4b/exp19_indic
+DEV choice per language (default mix@1; switch if >= 1.03 x mix@1; Aya dev prompts):
+   English    head:0.97 mix@1:1.00 mix@2:0.95 mix@3:0.96  -> mix@1
+   Hindi      head:2.66 mix@1:3.91 mix@2:3.86 mix@3:3.92  -> mix@1
+head settings: {'English': 0.4, 'Hindi': 0.4, 'Bengali': 0.4, 'Tamil': 'fx', 'Telugu': 'fx', 'Marathi': 0.4, 'Hinglish': 0.4}
+final choice: {'English': 'mix@1', 'Hindi': 'mix@1'}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (1 prompts, XL-Sum; plain reply in English script: 99%; mean prompt 352 tokens)
+   pld       1.93x [1.93, 1.93]   tau 2.21   drafts 6.00   plain 14%   identical 100%
+   big_pl    1.71x [1.71, 1.71]   tau 2.46   drafts 2.31   plain 8%   identical 100%
+   mix       1.82x [1.82, 1.82]   tau 2.21   drafts 6.64   plain 0%   identical 100%
+   final     1.82x [1.82, 1.82]   tau 2.21   drafts 6.64   plain 0%   identical 100%
+   ratio final/mix: 1.000 [1.000, 1.000]
+   ratio final/pld: 0.942 [0.942, 0.942]
+   ratio final/big_pl: 1.060 [1.060, 1.060]
+Hindi (1 prompts, XL-Sum; plain reply in Hindi script: 100%; mean prompt 352 tokens)
+   pld       4.10x [4.10, 4.10]   tau 7.40   drafts 7.00   plain 0%   identical 100%
+   big_pl    2.01x [2.01, 2.01]   tau 3.40   drafts 3.60   plain 0%   identical 100%
+   mix       3.74x [3.74, 3.74]   tau 7.40   drafts 7.00   plain 0%   identical 100%
+   final     3.74x [3.74, 3.74]   tau 7.40   drafts 7.00   plain 0%   identical 100%
+   ratio final/mix: 1.000 [1.000, 1.000]
+   ratio final/pld: 0.913 [0.913, 0.913]
+   ratio final/big_pl: 1.863 [1.863, 1.863]
+
+PHASE B: in domain (Aya test prompts)
+English (1 prompts, Aya; plain reply in English script: n/a; mean prompt 45 tokens)
+   pld       1.12x [1.12, 1.12]   tau 1.27   drafts 1.85   plain 73%   identical 100%
+   big_pl    1.54x [1.54, 1.54]   tau 1.94   drafts 1.53   plain 47%   identical 100%
+   mix       1.51x [1.51, 1.51]   tau 1.83   drafts 2.22   plain 50%   identical 100%
+   final     1.51x [1.51, 1.51]   tau 1.83   drafts 2.22   plain 50%   identical 100%
+   ratio final/mix: 1.000 [1.000, 1.000]
+   ratio final/pld: 1.352 [1.352, 1.352]
+   ratio final/big_pl: 0.980 [0.980, 0.980]
+Hindi (1 prompts, Aya; plain reply in Hindi script: n/a; mean prompt 63 tokens)
+   pld       2.53x [2.53, 2.53]   tau 2.82   drafts 4.18   plain 36%   identical 100%
+   big_pl    1.86x [1.86, 1.86]   tau 2.38   drafts 2.23   plain 54%   identical 100%
+   mix       2.45x [2.45, 2.45]   tau 2.82   drafts 4.36   plain 27%   identical 100%
+   final     2.45x [2.45, 2.45]   tau 2.82   drafts 4.36   plain 27%   identical 100%
+   ratio final/mix: 1.000 [1.000, 1.000]
+   ratio final/pld: 0.970 [0.970, 0.970]
+   ratio final/big_pl: 1.314 [1.314, 1.314]
+
+ENGLISH FIX (final 1.51x >= 0.98 x big_pl 1.54x) -> PASS
+FINAL BEST (IN) (final >= 0.97 x max(pld, big_pl)): ['English'] (1 of 2, need 1) -> PASS
+FINAL BEST (OOD) (final >= 0.97 x max(pld, big_pl)): none (0 of 2, need 1) -> FAIL
+NO HARM: final < 0.97 x mix in none -> PASS
+REPLICATE A detail (exp20 mix / exp19 mix): English 1.25, Hindi 1.21
+REPLICATE A (mix within +-10% of exp19): none (0 of 2, need 1) -> FAIL
+REPLICATE B detail (exp20 mix / exp19 mix): English 1.11, Hindi 1.58
+REPLICATE B (mix within +-10% of exp19): none (0 of 2, need 1) -> FAIL
+FLOOR: final < 0.97x in none -> PASS
+EXACT: every output identical to plain greedy -> PASS
+FINAL GAIN A (descriptive): English vs pld 0.94 [0.94, 0.94], vs mix 1.00; Hindi vs pld 0.91 [0.91, 0.91], vs mix 1.00
+FINAL GAIN B (descriptive): English vs big_pl 0.98 [0.98, 0.98], vs mix 1.00; Hindi vs pld 0.97 [0.97, 0.97], vs mix 1.00

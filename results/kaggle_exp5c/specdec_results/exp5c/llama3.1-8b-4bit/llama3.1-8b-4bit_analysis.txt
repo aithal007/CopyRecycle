@@ -1,0 +1,33 @@
+exp5c: real speculative decoding, llama3.1-8b-4bit on Tesla T4, chain depth 7, greedy, 128 new tokens. Mean [95% bootstrap interval] over prompts.
+tau = tokens per target call; speedup = plain decoding time / speculative time (same prompts).
+
+English (50 prompts; output identical to plain greedy: base 58%, frozen 58%, routed 58%)
+   base     tau 2.94 [2.71, 3.20]   speedup 1.11x [1.02, 1.22]
+   frozen   tau 2.94 [2.72, 3.19]   speedup 1.11x [1.02, 1.22]
+   routed   tau 2.93 [2.70, 3.18]   speedup 1.09x [1.00, 1.21]   routed to Indic head in 2% of rounds
+Hindi (49 prompts; output identical to plain greedy: base 78%, frozen 71%, routed 69%)
+   base     tau 1.37 [1.21, 1.57]   speedup 0.51x [0.47, 0.55]
+   frozen   tau 1.79 [1.64, 1.96]   speedup 0.67x [0.62, 0.72]
+   routed   tau 1.83 [1.68, 2.01]   speedup 0.68x [0.63, 0.73]   routed to Indic head in 92% of rounds
+Bengali (50 prompts; output identical to plain greedy: base 76%, frozen 76%, routed 76%)
+   base     tau 1.08 [1.07, 1.10]   speedup 0.43x [0.42, 0.44]
+   frozen   tau 1.87 [1.82, 1.93]   speedup 0.72x [0.70, 0.74]
+   routed   tau 1.82 [1.77, 1.88]   speedup 0.70x [0.68, 0.72]   routed to Indic head in 100% of rounds
+Tamil (50 prompts; output identical to plain greedy: base 82%, frozen 76%, routed 86%)
+   base     tau 1.11 [1.10, 1.13]   speedup 0.44x [0.43, 0.45]
+   frozen   tau 2.13 [2.04, 2.22]   speedup 0.80x [0.77, 0.84]
+   routed   tau 2.18 [2.09, 2.27]   speedup 0.83x [0.79, 0.86]   routed to Indic head in 100% of rounds
+Telugu (50 prompts; output identical to plain greedy: base 78%, frozen 80%, routed 82%)
+   base     tau 1.17 [1.12, 1.26]   speedup 0.46x [0.45, 0.48]
+   frozen   tau 1.69 [1.62, 1.78]   speedup 0.64x [0.62, 0.67]
+   routed   tau 2.14 [2.07, 2.21]   speedup 0.80x [0.77, 0.82]   routed to Indic head in 98% of rounds
+Marathi (47 prompts; output identical to plain greedy: base 81%, frozen 81%, routed 79%)
+   base     tau 1.12 [1.10, 1.14]   speedup 0.46x [0.45, 0.47]
+   frozen   tau 1.78 [1.68, 1.90]   speedup 0.65x [0.62, 0.70]
+   routed   tau 1.79 [1.69, 1.91]   speedup 0.65x [0.61, 0.70]   routed to Indic head in 99% of rounds
+Hinglish (50 prompts; output identical to plain greedy: base 48%, frozen 50%, routed 50%)
+   base     tau 1.34 [1.29, 1.39]   speedup 0.55x [0.52, 0.58]
+   frozen   tau 1.33 [1.28, 1.38]   speedup 0.54x [0.51, 0.57]
+   routed   tau 1.33 [1.28, 1.38]   speedup 0.54x [0.51, 0.57]   routed to Indic head in 0% of rounds
+
+routed: tau +0.25 in ['Hindi', 'Bengali', 'Tamil', 'Telugu', 'Marathi'] (need all 5); English change -0.6% (need within 2%); speedup >= 1.1x in none (need 4 of 5) -> FAIL

@@ -1,0 +1,220 @@
+Exp29 (indic): qwen3-4b fp16 on Tesla T4; training-free multi-source baselines (TR, Goose-style) vs ours; greedy.
+[indic] target Qwen/Qwen3-4B; no neural head; corpus answers per language: {'English': 400, 'Hindi': 400, 'Bengali': 400, 'Tamil': 400, 'Telugu': 400, 'Marathi': 400, 'Hinglish': 400} (used by sssd64, ours, ours_tr only); one TR matrix shared by tr, goose and ours_tr, kept across requests; budget 64
+rounds in which ours_tr used the TR tree: 99
+
+PHASE news
+English (1 prompts, news; plain reply in English script: n/a; mean prompt 352 tokens)
+   pld       1.92x [1.92, 1.92]   tau 2.21   drafts 6.00   plain 14%   identical 100%
+   sssd64    2.23x [2.23, 2.23]   tau 2.58   drafts 48.00   plain 17%   identical 100%
+   tr        2.33x [2.33, 2.33]   tau 3.00   drafts 58.18   plain 9%   identical 100%
+   goose     2.43x [2.43, 2.43]   tau 3.20   drafts 63.50   plain 0%   identical 100%
+   ours      2.12x [2.12, 2.12]   tau 2.38   drafts 27.08   plain 15%   identical 100%
+   ours_tr   2.09x [2.09, 2.09]   tau 2.58   drafts 37.33   plain 0%   identical 100%
+   ratio ours/goose: 0.871 [0.871, 0.871]
+   ratio ours/sssd64: 0.949 [0.949, 0.949]
+   ratio ours_tr/ours: 0.987 [0.987, 0.987]
+   ratio goose/tr: 1.042 [1.042, 1.042]
+Hindi (1 prompts, news; plain reply in Hindi script: n/a; mean prompt 352 tokens)
+   pld       4.21x [4.21, 4.21]   tau 7.40   drafts 7.00   plain 0%   identical 100%
+   sssd64    4.39x [4.39, 4.39]   tau 8.00   drafts 64.00   plain 0%   identical 100%
+   tr        1.95x [1.95, 1.95]   tau 2.38   drafts 64.00   plain 0%   identical 100%
+   goose     4.93x [4.93, 4.93]   tau 16.00   drafts 63.00   plain 0%   identical 100%
+   ours      4.45x [4.45, 4.45]   tau 8.00   drafts 44.75   plain 0%   identical 100%
+   ours_tr   4.42x [4.42, 4.42]   tau 8.00   drafts 44.75   plain 0%   identical 100%
+   ratio ours/goose: 0.901 [0.901, 0.901]
+   ratio ours/sssd64: 1.012 [1.012, 1.012]
+   ratio ours_tr/ours: 0.994 [0.994, 0.994]
+   ratio goose/tr: 2.531 [2.531, 2.531]
+
+PHASE chat
+English (1 prompts, chat; plain reply in English script: n/a; mean prompt 45 tokens)
+   pld       1.21x [1.21, 1.21]   tau 1.27   drafts 1.85   plain 73%   identical 100%
+   sssd64    1.27x [1.27, 1.27]   tau 1.33   drafts 34.38   plain 12%   identical 100%
+   tr        1.70x [1.70, 1.70]   tau 2.00   drafts 49.88   plain 18%   identical 100%
+   goose     2.06x [2.06, 2.06]   tau 2.36   drafts 61.07   plain 0%   identical 100%
+   ours      1.30x [1.30, 1.30]   tau 1.39   drafts 25.13   plain 13%   identical 100%
+   ours_tr   1.52x [1.52, 1.52]   tau 1.60   drafts 32.25   plain 0%   identical 100%
+   ratio ours/goose: 0.628 [0.628, 0.628]
+   ratio ours/sssd64: 1.020 [1.020, 1.020]
+   ratio ours_tr/ours: 1.173 [1.173, 1.173]
+   ratio goose/tr: 1.215 [1.215, 1.215]
+Hindi (1 prompts, chat; plain reply in Hindi script: n/a; mean prompt 63 tokens)
+   pld       2.52x [2.52, 2.52]   tau 2.82   drafts 4.18   plain 36%   identical 100%
+   sssd64    5.97x [5.97, 5.97]   tau 10.00   drafts 56.00   plain 0%   identical 100%
+   tr        2.11x [2.11, 2.11]   tau 2.54   drafts 64.00   plain 0%   identical 100%
+   goose     3.22x [3.22, 3.22]   tau 4.50   drafts 59.12   plain 0%   identical 100%
+   ours      6.05x [6.05, 6.05]   tau 10.00   drafts 39.25   plain 0%   identical 100%
+   ours_tr   5.79x [5.79, 5.79]   tau 10.00   drafts 39.25   plain 0%   identical 100%
+   ratio ours/goose: 1.882 [1.882, 1.882]
+   ratio ours/sssd64: 1.014 [1.014, 1.014]
+   ratio ours_tr/ours: 0.957 [0.957, 0.957]
+   ratio goose/tr: 1.528 [1.528, 1.528]
+
+PHASE romanized
+Hindi|rom (1 prompts, romanized; plain reply in Hindi|rom script: n/a; mean prompt 227 tokens)
+   pld       2.00x [2.00, 2.00]   tau 2.36   drafts 5.00   plain 29%   identical 100%
+   sssd64    2.25x [2.25, 2.25]   tau 3.17   drafts 26.67   plain 33%   identical 100%
+   tr        1.93x [1.93, 1.93]   tau 2.62   drafts 64.00   plain 0%   identical 100%
+   goose     2.90x [2.90, 2.90]   tau 4.75   drafts 63.75   plain 0%   identical 100%
+   ours      2.15x [2.15, 2.15]   tau 3.17   drafts 21.33   plain 33%   identical 100%
+   ours_tr   2.99x [2.99, 2.99]   tau 4.75   drafts 44.00   plain 0%   identical 100%
+   ratio ours/goose: 0.743 [0.743, 0.743]
+   ratio ours/sssd64: 0.958 [0.958, 0.958]
+   ratio ours_tr/ours: 1.386 [1.386, 1.386]
+   ratio goose/tr: 1.501 [1.501, 1.501]
+
+PHASE specbench
+SB|writing (1 prompts, specbench; plain reply in SB|writing script: n/a; mean prompt 55 tokens)
+   pld       0.94x [0.94, 0.94]   tau 1.03   drafts 2.33   plain 67%   identical 100%
+   sssd64    0.94x [0.94, 0.94]   tau 1.03   drafts 16.10   plain 67%   identical 100%
+   tr        1.47x [1.47, 1.47]   tau 1.63   drafts 40.42   plain 37%   identical 100%
+   goose     2.31x [2.31, 2.31]   tau 3.10   drafts 63.80   plain 0%   identical 100%
+   ours      0.97x [0.97, 0.97]   tau 1.03   drafts 9.80   plain 67%   identical 100%
+   ours_tr   1.67x [1.67, 1.67]   tau 2.07   drafts 59.33   plain 0%   identical 100%
+   ratio ours/goose: 0.421 [0.421, 0.421]
+   ratio ours/sssd64: 1.036 [1.036, 1.036]
+   ratio ours_tr/ours: 1.718 [1.718, 1.718]
+   ratio goose/tr: 1.567 [1.567, 1.567]
+SB|roleplay (1 prompts, specbench; plain reply in SB|roleplay script: n/a; mean prompt 65 tokens)
+   pld       0.99x [0.99, 0.99]   tau 1.07   drafts 1.86   plain 72%   identical 100%
+   sssd64    0.98x [0.98, 0.98]   tau 1.07   drafts 10.76   plain 72%   identical 100%
+   tr        1.60x [1.60, 1.60]   tau 1.83   drafts 36.00   plain 39%   identical 100%
+   goose     2.48x [2.48, 2.48]   tau 3.20   drafts 64.00   plain 0%   identical 100%
+   ours      1.00x [1.00, 1.00]   tau 1.07   drafts 6.34   plain 72%   identical 100%
+   ours_tr   1.86x [1.86, 1.86]   tau 2.36   drafts 52.50   plain 0%   identical 100%
+   ratio ours/goose: 0.405 [0.405, 0.405]
+   ratio ours/sssd64: 1.024 [1.024, 1.024]
+   ratio ours_tr/ours: 1.857 [1.857, 1.857]
+   ratio goose/tr: 1.546 [1.546, 1.546]
+SB|reasoning (1 prompts, specbench; plain reply in SB|reasoning script: n/a; mean prompt 71 tokens)
+   pld       1.09x [1.09, 1.09]   tau 1.26   drafts 4.57   plain 35%   identical 100%
+   sssd64    1.31x [1.31, 1.31]   tau 1.45   drafts 29.40   plain 40%   identical 100%
+   tr        2.18x [2.18, 2.18]   tau 2.64   drafts 52.36   plain 18%   identical 100%
+   goose     2.40x [2.40, 2.40]   tau 2.90   drafts 63.80   plain 0%   identical 100%
+   ours      1.27x [1.27, 1.27]   tau 1.45   drafts 16.65   plain 40%   identical 100%
+   ours_tr   2.03x [2.03, 2.03]   tau 2.42   drafts 44.25   plain 0%   identical 100%
+   ratio ours/goose: 0.528 [0.528, 0.528]
+   ratio ours/sssd64: 0.970 [0.970, 0.970]
+   ratio ours_tr/ours: 1.604 [1.604, 1.604]
+   ratio goose/tr: 1.104 [1.104, 1.104]
+SB|math (1 prompts, specbench; plain reply in SB|math script: n/a; mean prompt 68 tokens)
+   pld       0.99x [0.99, 0.99]   tau 1.07   drafts 2.14   plain 69%   identical 100%
+   sssd64    1.05x [1.05, 1.05]   tau 1.11   drafts 13.93   plain 71%   identical 100%
+   tr        1.62x [1.62, 1.62]   tau 1.78   drafts 39.11   plain 39%   identical 100%
+   goose     2.45x [2.45, 2.45]   tau 2.82   drafts 61.82   plain 0%   identical 100%
+   ours      1.02x [1.02, 1.02]   tau 1.11   drafts 8.21   plain 71%   identical 100%
+   ours_tr   1.97x [1.97, 1.97]   tau 2.21   drafts 51.50   plain 0%   identical 100%
+   ratio ours/goose: 0.418 [0.418, 0.418]
+   ratio ours/sssd64: 0.972 [0.972, 0.972]
+   ratio ours_tr/ours: 1.922 [1.922, 1.922]
+   ratio goose/tr: 1.518 [1.518, 1.518]
+SB|coding (1 prompts, specbench; plain reply in SB|coding script: n/a; mean prompt 59 tokens)
+   pld       1.00x [1.00, 1.00]   tau 1.07   drafts 2.41   plain 66%   identical 100%
+   sssd64    1.09x [1.09, 1.09]   tau 1.11   drafts 15.36   plain 68%   identical 100%
+   tr        1.58x [1.58, 1.58]   tau 1.82   drafts 45.18   plain 29%   identical 100%
+   goose     2.31x [2.31, 2.31]   tau 2.92   drafts 63.67   plain 0%   identical 100%
+   ours      1.03x [1.03, 1.03]   tau 1.11   drafts 10.36   plain 68%   identical 100%
+   ours_tr   2.51x [2.51, 2.51]   tau 3.09   drafts 55.36   plain 0%   identical 100%
+   ratio ours/goose: 0.447 [0.447, 0.447]
+   ratio ours/sssd64: 0.947 [0.947, 0.947]
+   ratio ours_tr/ours: 2.428 [2.428, 2.428]
+   ratio goose/tr: 1.464 [1.464, 1.464]
+SB|extraction (1 prompts, specbench; plain reply in SB|extraction script: n/a; mean prompt 205 tokens)
+   pld       1.15x [1.15, 1.15]   tau 1.29   drafts 5.00   plain 29%   identical 100%
+   sssd64    1.22x [1.22, 1.22]   tau 1.29   drafts 41.14   plain 29%   identical 100%
+   tr        1.57x [1.57, 1.57]   tau 1.80   drafts 38.40   plain 40%   identical 100%
+   goose     1.71x [1.71, 1.71]   tau 2.25   drafts 63.75   plain 0%   identical 100%
+   ours      1.26x [1.26, 1.26]   tau 1.50   drafts 25.00   plain 33%   identical 100%
+   ours_tr   1.30x [1.30, 1.30]   tau 1.50   drafts 46.33   plain 0%   identical 100%
+   ratio ours/goose: 0.736 [0.736, 0.736]
+   ratio ours/sssd64: 1.030 [1.030, 1.030]
+   ratio ours_tr/ours: 1.035 [1.035, 1.035]
+   ratio goose/tr: 1.090 [1.090, 1.090]
+SB|stem (1 prompts, specbench; plain reply in SB|stem script: n/a; mean prompt 59 tokens)
+   pld       1.02x [1.02, 1.02]   tau 1.07   drafts 2.55   plain 62%   identical 100%
+   sssd64    1.03x [1.03, 1.03]   tau 1.07   drafts 14.14   plain 62%   identical 100%
+   tr        1.57x [1.57, 1.57]   tau 1.94   drafts 52.71   plain 18%   identical 100%
+   goose     2.01x [2.01, 2.01]   tau 2.36   drafts 63.43   plain 0%   identical 100%
+   ours      0.99x [0.99, 0.99]   tau 1.07   drafts 10.62   plain 62%   identical 100%
+   ours_tr   1.77x [1.77, 1.77]   tau 1.94   drafts 53.38   plain 0%   identical 100%
+   ratio ours/goose: 0.493 [0.493, 0.493]
+   ratio ours/sssd64: 0.959 [0.959, 0.959]
+   ratio ours_tr/ours: 1.788 [1.788, 1.788]
+   ratio goose/tr: 1.274 [1.274, 1.274]
+SB|humanities (1 prompts, specbench; plain reply in SB|humanities script: n/a; mean prompt 61 tokens)
+   pld       1.00x [1.00, 1.00]   tau 1.11   drafts 2.00   plain 71%   identical 100%
+   sssd64    1.10x [1.10, 1.10]   tau 1.15   drafts 13.59   plain 74%   identical 100%
+   tr        1.58x [1.58, 1.58]   tau 1.72   drafts 42.67   plain 33%   identical 100%
+   goose     2.46x [2.46, 2.46]   tau 2.91   drafts 63.82   plain 0%   identical 100%
+   ours      1.08x [1.08, 1.08]   tau 1.15   drafts 8.30   plain 74%   identical 100%
+   ours_tr   2.15x [2.15, 2.15]   tau 2.46   drafts 56.31   plain 0%   identical 100%
+   ratio ours/goose: 0.440 [0.440, 0.440]
+   ratio ours/sssd64: 0.982 [0.982, 0.982]
+   ratio ours_tr/ours: 1.988 [1.988, 1.988]
+   ratio goose/tr: 1.561 [1.561, 1.561]
+SB|translation (1 prompts, specbench; plain reply in SB|translation script: n/a; mean prompt 60 tokens)
+   pld       0.88x [0.88, 0.88]   tau 1.07   drafts 1.87   plain 73%   identical 100%
+   sssd64    1.02x [1.02, 1.02]   tau 1.07   drafts 10.67   plain 73%   identical 100%
+   tr        1.35x [1.35, 1.35]   tau 1.45   drafts 34.91   plain 45%   identical 100%
+   goose     2.74x [2.74, 2.74]   tau 4.00   drafts 64.00   plain 0%   identical 100%
+   ours      0.94x [0.94, 0.94]   tau 1.07   drafts 8.53   plain 73%   identical 100%
+   ours_tr   2.40x [2.40, 2.40]   tau 3.20   drafts 57.60   plain 0%   identical 100%
+   ratio ours/goose: 0.344 [0.344, 0.344]
+   ratio ours/sssd64: 0.927 [0.927, 0.927]
+   ratio ours_tr/ours: 2.539 [2.539, 2.539]
+   ratio goose/tr: 2.033 [2.033, 2.033]
+SB|summarization (1 prompts, specbench; plain reply in SB|summarization script: n/a; mean prompt 713 tokens)
+   pld       1.27x [1.27, 1.27]   tau 1.48   drafts 5.62   plain 19%   identical 100%
+   sssd64    1.28x [1.28, 1.28]   tau 1.55   drafts 41.15   plain 20%   identical 100%
+   tr        1.65x [1.65, 1.65]   tau 2.67   drafts 58.67   plain 8%   identical 100%
+   goose     1.95x [1.95, 1.95]   tau 3.56   drafts 60.56   plain 0%   identical 100%
+   ours      1.29x [1.29, 1.29]   tau 1.55   drafts 24.30   plain 20%   identical 100%
+   ours_tr   1.42x [1.42, 1.42]   tau 1.82   drafts 38.00   plain 0%   identical 100%
+   ratio ours/goose: 0.663 [0.663, 0.663]
+   ratio ours/sssd64: 1.013 [1.013, 1.013]
+   ratio ours_tr/ours: 1.100 [1.100, 1.100]
+   ratio goose/tr: 1.179 [1.179, 1.179]
+SB|qa (1 prompts, specbench; plain reply in SB|qa script: n/a; mean prompt 43 tokens)
+   pld       1.06x [1.06, 1.06]   tau 1.00   drafts 1.62   plain 77%   identical 100%
+   sssd64    1.12x [1.12, 1.12]   tau 1.00   drafts 7.31   plain 77%   identical 100%
+   tr        1.47x [1.47, 1.47]   tau 1.44   drafts 42.67   plain 33%   identical 100%
+   goose     2.75x [2.75, 2.75]   tau 3.25   drafts 64.00   plain 0%   identical 100%
+   ours      1.07x [1.07, 1.07]   tau 1.00   drafts 5.69   plain 77%   identical 100%
+   ours_tr   2.17x [2.17, 2.17]   tau 2.17   drafts 57.00   plain 0%   identical 100%
+   ratio ours/goose: 0.390 [0.390, 0.390]
+   ratio ours/sssd64: 0.954 [0.954, 0.954]
+   ratio ours_tr/ours: 2.025 [2.025, 2.025]
+   ratio goose/tr: 1.869 [1.869, 1.869]
+SB|math_reasoning (1 prompts, specbench; plain reply in SB|math_reasoning script: n/a; mean prompt 88 tokens)
+   pld       1.33x [1.33, 1.33]   tau 1.41   drafts 4.45   plain 36%   identical 100%
+   sssd64    1.31x [1.31, 1.31]   tau 1.48   drafts 32.67   plain 38%   identical 100%
+   tr        2.02x [2.02, 2.02]   tau 2.38   drafts 59.08   plain 8%   identical 100%
+   goose     1.99x [1.99, 1.99]   tau 2.54   drafts 63.54   plain 0%   identical 100%
+   ours      1.37x [1.37, 1.37]   tau 1.48   drafts 19.90   plain 38%   identical 100%
+   ours_tr   1.90x [1.90, 1.90]   tau 2.21   drafts 43.57   plain 0%   identical 100%
+   ratio ours/goose: 0.686 [0.686, 0.686]
+   ratio ours/sssd64: 1.045 [1.045, 1.045]
+   ratio ours_tr/ours: 1.394 [1.394, 1.394]
+   ratio goose/tr: 0.984 [0.984, 0.984]
+SB|rag (1 prompts, specbench; plain reply in SB|rag script: n/a; mean prompt 675 tokens)
+   pld       1.24x [1.24, 1.24]   tau 1.35   drafts 4.57   plain 35%   identical 100%
+   sssd64    1.28x [1.28, 1.28]   tau 1.48   drafts 32.00   plain 38%   identical 100%
+   tr        1.92x [1.92, 1.92]   tau 3.20   drafts 64.00   plain 0%   identical 100%
+   goose     2.18x [2.18, 2.18]   tau 4.25   drafts 63.88   plain 0%   identical 100%
+   ours      1.30x [1.30, 1.30]   tau 1.41   drafts 21.09   plain 36%   identical 100%
+   ours_tr   1.70x [1.70, 1.70]   tau 2.54   drafts 48.00   plain 0%   identical 100%
+   ratio ours/goose: 0.596 [0.596, 0.596]
+   ratio ours/sssd64: 1.010 [1.010, 1.010]
+   ratio ours_tr/ours: 1.310 [1.310, 1.310]
+   ratio goose/tr: 1.133 [1.133, 1.133]
+
+OURS >= GOOSE (chat): ['Hindi'] (1 of 1, need 0) -> PASS
+TR FALLBACK HELPS ENGLISH (ours_tr 1.52x >= 1.02 x ours 1.30x) -> PASS
+TR FALLBACK NO HARM (chat, ours_tr >= 0.98 x ours): none (0 of 1, need 0) -> PASS
+OURS >= GOOSE (news, ours >= 0.98 x goose): none (0 of 1, need 0) -> PASS
+FLOOR: below 0.97x in ['specbench SB|writing pld', 'specbench SB|writing sssd64', 'specbench SB|translation pld', 'specbench SB|translation ours'] -> FAIL
+EXACT: 0/0 differing outputs first differ at a near-tie -> PASS
+GEOMEAN news over NE languages: pld 4.209x, sssd64 4.394x, tr 1.950x, goose 4.934x, ours 4.447x, ours_tr 4.420x
+GEOMEAN chat over NE languages: pld 2.520x, sssd64 5.968x, tr 2.105x, goose 3.216x, ours 6.054x, ours_tr 5.794x
+GEOMEAN romanized over NE languages: pld 1.997x, sssd64 2.248x, tr 1.931x, goose 2.899x, ours 2.154x, ours_tr 2.985x
+GEOMEAN specbench over all: pld 1.066x, sssd64 1.127x, tr 1.646x, goose 2.268x, ours 1.114x, ours_tr 1.882x

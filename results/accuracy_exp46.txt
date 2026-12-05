@@ -1,0 +1,31 @@
+== qwen3-4b: 400 bench outputs, 160 GSM8K/MGSM
+identical to plain: pld 381/400, goose_off 380/400, tr 377/400, L4 383/400, L4cap 383/400
+GOLD accuracy (last number, 160 problems): plain 105, pld 105, goose_off 105, tr 105, L4 105, L4cap 105; |diff| > 1: none
+math answers changed vs plain: pld 2, goose_off 2, tr 1, L4 0, L4cap 1  {'pld': [('MGSM|zh', 5), ('MGSM|te', 0)], 'goose_off': [('MGSM|zh', 5), ('MGSM|te', 0)], 'tr': [('MGSM|zh', 5)], 'L4': [], 'L4cap': [('MGSM|zh', 5)]}
+near-tie share (all methods, 199 differing): t=0.01 0.05, t=0.05 0.94, t=0.1 1.00, t=0.2 1.00
+near-tie share (L4+L4cap, 76 differing): t=0.01 0.03, t=0.05 0.95, t=0.1 1.00, t=0.2 1.00
+== qwen3-1.7b: 400 bench outputs, 160 GSM8K/MGSM
+identical to plain: pld 383/400, goose_off 377/400, tr 380/400, L4 383/400, L4cap 385/400
+GOLD accuracy (last number, 160 problems): plain 80, pld 80, goose_off 80, tr 80, L4 80, L4cap 79; |diff| > 1: none
+math answers changed vs plain: pld 0, goose_off 3, tr 1, L4 1, L4cap 2  {'pld': [], 'goose_off': [('MGSM|ja', 14), ('MGSM|te', 5), ('MGSM|te', 17)], 'tr': [('MGSM|ja', 14)], 'L4': [('MGSM|ja', 14)], 'L4cap': [('MGSM|ja', 14), ('MGSM|te', 9)]}
+near-tie share (all methods, 255 differing): t=0.01 0.20, t=0.05 0.95, t=0.1 0.98, t=0.2 0.98
+near-tie share (L4+L4cap, 96 differing): t=0.01 0.24, t=0.05 0.94, t=0.1 0.98, t=0.2 0.98
+== llama3.2-3b: 400 bench outputs, 160 GSM8K/MGSM
+identical to plain: pld 366/400, goose_off 376/400, tr 369/400, L4 375/400, L4cap 372/400
+GOLD accuracy (last number, 160 problems): plain 70, pld 69, goose_off 70, tr 69, L4 69, L4cap 70; |diff| > 1: none
+math answers changed vs plain: pld 8, goose_off 5, tr 10, L4 7, L4cap 5  {'pld': [('GSM8K', 4), ('GSM8K', 20), ('GSM8K', 28), ('GSM8K', 36), ('MGSM|ru', 4), ('MGSM|ru', 8), ('MGSM|te', 4), ('MGSM|te', 7)], 'goose_off': [('GSM8K', 4), ('MGSM|bn', 4), ('MGSM|ru', 4), ('MGSM|ru', 8), ('MGSM|te', 7)], 'tr': [('GSM8K', 20), ('GSM8K', 44), ('MGSM|bn', 19), ('MGSM|ru', 4), ('MGSM|ru', 8), ('MGSM|zh', 5), ('MGSM|ja', 2), ('MGSM|ja', 19), ('MGSM|te', 4), ('MGSM|te', 7)], 'L4': [('GSM8K', 4), ('GSM8K', 7), ('MGSM|ru', 4), ('MGSM|ru', 8), ('MGSM|ja', 2), ('MGSM|ja', 19), ('MGSM|te', 4)], 'L4cap': [('GSM8K', 44), ('MGSM|ru', 4), ('MGSM|ru', 8), ('MGSM|zh', 5), ('MGSM|ja', 2)]}
+near-tie share (all methods, 234 differing): t=0.01 0.48, t=0.05 1.00, t=0.1 1.00, t=0.2 1.00
+near-tie share (L4+L4cap, 90 differing): t=0.01 0.51, t=0.05 1.00, t=0.1 1.00, t=0.2 1.00
+== qwen3-8b: 365 bench outputs, 125 GSM8K/MGSM
+identical to plain: pld 349/365, goose_off 344/365, tr 345/365, L4 349/365, L4cap 347/365
+GOLD accuracy (last number, 125 problems): plain 82, pld 82, goose_off 82, tr 82, L4 82, L4cap 82; |diff| > 1: none
+math answers changed vs plain: pld 1, goose_off 0, tr 0, L4 1, L4cap 1  {'pld': [('MGSM|bn', 12)], 'goose_off': [], 'tr': [], 'L4': [('MGSM|ja', 13)], 'L4cap': [('MGSM|ja', 13)]}
+near-tie share (all methods, 174 differing): t=0.01 0.22, t=0.05 0.92, t=0.1 0.99, t=0.2 0.99
+near-tie share (L4+L4cap, 68 differing): t=0.01 0.22, t=0.05 0.91, t=0.1 0.99, t=0.2 0.99
+== mistral-nemo-12b: 365 bench outputs, 125 GSM8K/MGSM
+identical to plain: pld 329/365, goose_off 330/365, tr 336/365, L4 326/365, L4cap 334/365
+GOLD accuracy (last number, 125 problems): plain 67, pld 67, goose_off 67, tr 67, L4 67, L4cap 67; |diff| > 1: none
+math answers changed vs plain: pld 3, goose_off 2, tr 2, L4 2, L4cap 2  {'pld': [('MGSM|ru', 11), ('GSM8K', 7), ('GSM8K', 39)], 'goose_off': [('GSM8K', 7), ('GSM8K', 13)], 'tr': [('MGSM|ru', 11), ('GSM8K', 7)], 'L4': [('GSM8K', 7), ('GSM8K', 39)], 'L4cap': [('GSM8K', 7), ('GSM8K', 39)]}
+near-tie share (all methods, 217 differing): t=0.01 0.31, t=0.05 0.99, t=0.1 1.00, t=0.2 1.00
+near-tie share (L4+L4cap, 93 differing): t=0.01 0.34, t=0.05 0.98, t=0.1 0.99, t=0.2 0.99
+ACCURACY (gold accuracy within +-1 problem of plain, every model and method): PASS

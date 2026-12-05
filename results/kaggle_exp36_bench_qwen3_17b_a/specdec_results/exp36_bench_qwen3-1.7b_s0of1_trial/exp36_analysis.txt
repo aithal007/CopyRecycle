@@ -1,0 +1,37 @@
+Exp36 bench: folders ['/kaggle/working/specdec_results/exp36_bench_qwen3-1.7b_s0of1_trial']
+
+SB|writing (1 prompts, bench; plain reply in SB|writing script: n/a; mean prompt 55 tokens)
+   goose_off_keep 1.18x [1.18, 1.18]   tau 1.19   drafts 12.27   plain 0%   identical 100%
+   tr        1.69x [1.69, 1.69]   tau 1.72   drafts 39.11   plain 39%   identical 100%
+   ours_g_nc 1.08x [1.08, 1.08]   tau 1.15   drafts 22.89   plain 63%   identical 100%
+   ours_cal_nc 1.21x [1.21, 1.21]   tau 1.33   drafts 30.33   plain 50%   identical 100%
+   ratio ours_cal_nc/goose_off_keep: 1.029 [1.029, 1.029]
+   ratio ours_cal_nc/tr: 0.721 [0.721, 0.721]
+   ratio ours_cal_nc/ours_g_nc: 1.130 [1.130, 1.130]
+HumanEval (1 prompts, bench; plain reply in HumanEval script: n/a; mean prompt 167 tokens)
+   goose_off_keep 7.19x [7.19, 7.19]   tau 10.33   drafts 52.33   plain 0%   identical 100%
+   tr        2.54x [2.54, 2.54]   tau 2.82   drafts 64.00   plain 0%   identical 100%
+   ours_g_nc 9.63x [9.63, 9.63]   tau 25.00   drafts 62.00   plain 0%   identical 100%
+   ours_cal_nc 7.05x [7.05, 7.05]   tau 12.00   drafts 64.00   plain 0%   identical 100%
+   ratio ours_cal_nc/goose_off_keep: 0.980 [0.980, 0.980]
+   ratio ours_cal_nc/tr: 2.778 [2.778, 2.778]
+   ratio ours_cal_nc/ours_g_nc: 0.732 [0.732, 0.732]
+MGSM|te (1 prompts, bench; plain reply in MGSM|te script: n/a; mean prompt 495 tokens)
+   goose_off_keep 4.24x [4.24, 4.24]   tau 6.20   drafts 51.00   plain 0%   identical 100%
+   tr        2.42x [2.42, 2.42]   tau 3.18   drafts 58.18   plain 9%   identical 100%
+   ours_g_nc 4.69x [4.69, 4.69]   tau 11.00   drafts 45.75   plain 25%   identical 100%
+   ours_cal_nc 4.08x [4.08, 4.08]   tau 6.20   drafts 51.20   plain 20%   identical 100%
+   ratio ours_cal_nc/goose_off_keep: 0.961 [0.961, 0.961]
+   ratio ours_cal_nc/tr: 1.684 [1.684, 1.684]
+   ratio ours_cal_nc/ours_g_nc: 0.869 [0.869, 0.869]
+
+CAL FIXES SPEC-BENCH: ours_cal_nc 1.215x >= max(tr, goose_off_keep) 1.685x -> FAIL
+  HumanEval: ours_cal_nc 7.046x vs ours_g_nc 9.630x
+  MGSM: ours_cal_nc 4.076x vs ours_g_nc 4.688x
+CAL KEEPS REST: -> FAIL
+BEST OVERALL (geomean over 3 keys): goose_off_keep 3.302x, tr 2.179x, ours_g_nc 3.648x, ours_cal_nc 3.268x -> FAIL
+FLOOR: below 0.97x in none -> PASS
+EXACT: 0/0 differing outputs first differ at a near-tie -> PASS
+GEOMEAN Spec-Bench: goose_off_keep 1.180x, tr 1.685x, ours_g_nc 1.075x, ours_cal_nc 1.215x
+GEOMEAN MGSM non-English: goose_off_keep 4.240x, tr 2.421x, ours_g_nc 4.688x, ours_cal_nc 4.076x
+GEOMEAN all keys: goose_off_keep 3.302x, tr 2.179x, ours_g_nc 3.648x, ours_cal_nc 3.268x

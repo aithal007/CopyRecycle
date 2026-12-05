@@ -1,0 +1,9 @@
+tau per group (geomean over keys); ratio vs cr
+CHAT-EN   cr 1.504 | tronly 1.388 (x0.922) gate2 1.468 (x0.976) gate3 1.458 (x0.970)
+CHAT-XX   cr 2.383 | tronly 1.870 (x0.785) gate2 2.444 (x1.026) gate3 2.398 (x1.007)
+CODE      cr 2.086 | tronly 1.784 (x0.855) gate2 2.150 (x1.031) gate3 2.092 (x1.003)
+MATH      cr 3.007 | tronly 2.270 (x0.755) gate2 2.955 (x0.983) gate3 2.876 (x0.957)
+NEWS-EN   cr 1.707 | tronly 1.591 (x0.932) gate2 1.698 (x0.995) gate3 1.664 (x0.975)
+NEWS-XX   cr 4.584 | tronly 2.069 (x0.451) gate2 4.327 (x0.944) gate3 4.028 (x0.879)
+SB        cr 1.497 | tronly 1.465 (x0.979) gate2 1.502 (x1.004) gate3 1.499 (x1.001)
+TRANS-XX  cr 1.642 | tronly 1.637 (x0.997) gate2 1.700 (x1.035) gate3 1.706 (x1.039)

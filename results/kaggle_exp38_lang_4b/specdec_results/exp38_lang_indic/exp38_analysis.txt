@@ -1,0 +1,9 @@
+Exp38 lang: Qwen3-4B, geomean over non-English languages
+
+GEOMEAN indic news: ours_g 6.073x, ours_h 5.812x, ours_h_nc 5.600x
+GEOMEAN indic chat: ours_g 3.958x, ours_h 3.899x, ours_h_nc 3.178x
+H KEEPS COPY: ratios ours_h/ours_g [(('indic', 'news'), 0.957), (('indic', 'chat'), 0.985)] -> FAIL
+H HELPS -> FAIL
+FLOOR: below 0.97x in none -> PASS
+OFFICIAL EXACT: 0/0 differing outputs first differ at a near-tie -> PASS
+EXACT (ours): 28/28 differing outputs first differ at a near-tie -> PASS

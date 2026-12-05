@@ -1,0 +1,34 @@
+Exp17 (world): qwen3-4b fp16 on Tesla T4, max chain 7, greedy, 32 new tokens.
+[world] target Qwen/Qwen3-4B, head AngelSlim/Qwen3-4B_eagle3
+[world] training prompts per language (source counts): {'English': {'aya': 4, 'wiki': 0}, 'Russian': {'aya': 4, 'wiki': 2}, 'Arabic': {'aya': 4, 'wiki': 0}, 'Thai': {'aya': 4, 'wiki': 0}, 'Japanese': {'aya': 4, 'wiki': 0}, 'Korean': {'aya': 4, 'wiki': 0}, 'Vietnamese': {'aya': 4, 'wiki': 0}}
+[world] repaired head: 32385 rows (385 new), chosen from target answers
+DEV choice (pooled speedup over plain on dev prompts):
+   base_ad global: thr 0.0: 0.941x  thr 0.4: 0.943x  -> 0.4
+   English    big: fx:0.76 0.0:0.92 0.4:0.93 -> 0.4
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+English (1 prompts)  base_ad thr 0.4, big_pl 0.4
+   base_fx   1.21x [1.21, 1.21]   tau 1.94   drafts 7.00   plain 0%   identical 100%
+   base_ad   1.15x [1.15, 1.15]   tau 1.35   drafts 1.70   plain 65%   identical 100%
+   ngram_ad  1.13x [1.13, 1.13]   tau 1.19   drafts 1.58   plain 73%   identical 100%
+   big_fx    0.97x [0.97, 0.97]   tau 1.57   drafts 7.00   plain 0%   identical 100%
+   big_pl    1.10x [1.10, 1.10]   tau 1.24   drafts 0.88   plain 72%   identical 100%
+   ratio big_pl/base_ad: 0.962 [0.962, 0.962]
+   ratio big_pl/ngram_ad: 0.974 [0.974, 0.974]
+Russian (1 prompts)  base_ad thr 0.4, big_pl None
+   base_fx   0.72x [0.72, 0.72]   tau 1.07   drafts 7.00   plain 0%   identical 100%
+   base_ad   0.97x [0.97, 0.97]   tau 1.07   drafts 1.00   plain 80%   identical 100%
+   ngram_ad  1.00x [1.00, 1.00]   tau 1.00   drafts 0.25   plain 88%   identical 100%
+   big_fx    0.66x [0.66, 0.66]   tau 1.07   drafts 7.00   plain 0%   identical 100%
+   big_pl    0.72x [0.72, 0.72]   tau 1.07   drafts 7.00   plain 0%   identical 100%
+   ratio big_pl/base_ad: 0.743 [0.743, 0.743]
+   ratio big_pl/ngram_ad: 0.719 [0.719, 0.719]
+
+DIAGNOSIS: base_fx < 1.0x in ['Russian'] (need 1 of 1) -> PASS
+REPAIR: big_pl >= 1.10 x base_ad in none (need 1 of 1) -> FAIL
+ABOVE 1: big_pl lower bound > 1.0x in none (need 1 of 1) -> FAIL
+FLOOR: big_pl < 0.97x in ['Russian'] -> FAIL
+ENGLISH: big_pl / base_ad = 0.962 (need >= 0.97) -> FAIL
+VS NGRAM: big_pl > ngram_ad in none (need 1 of 1) -> FAIL
+EXACT: every output identical to plain greedy -> PASS

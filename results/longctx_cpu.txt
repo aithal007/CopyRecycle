@@ -1,0 +1,19 @@
+NEWS|English   ctx   512 tr     drafting   0.50 ms/round  tau 2.58
+NEWS|English   ctx   512 L4cap  drafting   0.93 ms/round  tau 2.79
+NEWS|English   ctx  2048 tr     drafting   0.51 ms/round  tau 2.58
+NEWS|English   ctx  2048 L4cap  drafting   3.38 ms/round  tau 2.74
+NEWS|English   ctx  8192 tr     drafting   0.48 ms/round  tau 2.58
+NEWS|English   ctx  8192 L4cap  drafting   1.97 ms/round  tau 2.74
+NEWS|Hindi     ctx   512 tr     drafting   0.53 ms/round  tau 2.75
+NEWS|Hindi     ctx   512 L4cap  drafting   0.90 ms/round  tau 7.82
+NEWS|Hindi     ctx  2048 tr     drafting   0.51 ms/round  tau 2.75
+NEWS|Hindi     ctx  2048 L4cap  drafting   1.16 ms/round  tau 6.96
+NEWS|Hindi     ctx  8192 tr     drafting   0.50 ms/round  tau 2.75
+NEWS|Hindi     ctx  8192 L4cap  drafting   1.76 ms/round  tau 6.35
+NEWS|Telugu    ctx   512 tr     drafting   0.54 ms/round  tau 3.12
+NEWS|Telugu    ctx   512 L4cap  drafting   0.82 ms/round  tau 7.26
+NEWS|Telugu    ctx  2048 tr     drafting   0.56 ms/round  tau 3.12
+NEWS|Telugu    ctx  2048 L4cap  drafting   0.99 ms/round  tau 6.86
+NEWS|Telugu    ctx  8192 tr     drafting   0.56 ms/round  tau 3.12
+NEWS|Telugu    ctx  8192 L4cap  drafting   1.49 ms/round  tau 6.77
+RULE L4cap drafting at 8192 <= 4.6 ms/round: worst 1.97 ms -> PASS; max growth 8192 vs 512 x2.12

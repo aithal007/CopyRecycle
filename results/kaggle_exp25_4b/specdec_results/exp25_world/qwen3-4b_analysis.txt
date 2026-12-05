@@ -1,0 +1,176 @@
+Exp25 (world): qwen3-4b fp16 on Tesla T4; word-aligned retrieval (WAR) vs SSSD-style token retrieval; greedy, 128 new tokens.
+[world] target Qwen/Qwen3-4B, head AngelSlim/Qwen3-4B_eagle3 (repaired, from /kaggle/input/datasets/kaggle-user/specdec-heads/4b/exp17_world) used only by ours_hf
+[world] corpus answers per language: {'English': 400, 'Russian': 400, 'Arabic': 400, 'Thai': 400, 'Japanese': 400, 'Korean': 400, 'Vietnamese': 400}; word vocabulary 26727
+rounds in which the head drafted (ours_hf): 347
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (40 prompts, XL-Sum; plain reply in English script: 100%; mean prompt 344 tokens)
+   pld       1.36x [1.30, 1.42]   tau 1.48   drafts 4.92   plain 30%   identical 95%
+   sssd      1.49x [1.43, 1.56]   tau 1.62   drafts 26.77   plain 14%   identical 95%
+   sssd64    1.45x [1.38, 1.52]   tau 1.65   drafts 45.00   plain 14%   identical 92%
+   war       1.43x [1.37, 1.50]   tau 1.57   drafts 23.22   plain 25%   identical 92%
+   ours      1.46x [1.40, 1.53]   tau 1.64   drafts 27.71   plain 14%   identical 92%
+   ours_hf   1.49x [1.43, 1.56]   tau 1.71   drafts 27.77   plain 7%   identical 98%
+   ratio war/sssd: 0.962 [0.949, 0.976]
+   ratio ours/sssd64: 1.011 [0.997, 1.024]
+   ratio ours_hf/ours: 1.021 [1.009, 1.034]
+   ratio ours/sssd: 0.981 [0.969, 0.991]
+Russian (40 prompts, XL-Sum; plain reply in Russian script: 99%; mean prompt 347 tokens)
+   pld       1.86x [1.77, 1.96]   tau 2.07   drafts 4.83   plain 31%   identical 98%
+   sssd      2.07x [1.97, 2.18]   tau 2.31   drafts 30.12   plain 3%   identical 95%
+   sssd64    1.98x [1.88, 2.09]   tau 2.41   drafts 52.23   plain 3%   identical 92%
+   war       1.87x [1.77, 1.97]   tau 2.11   drafts 20.94   plain 33%   identical 95%
+   ours      2.03x [1.93, 2.14]   tau 2.34   drafts 32.80   plain 3%   identical 95%
+   ours_hf   2.00x [1.90, 2.11]   tau 2.34   drafts 32.81   plain 2%   identical 95%
+   ratio war/sssd: 0.901 [0.884, 0.918]
+   ratio ours/sssd64: 1.025 [1.016, 1.034]
+   ratio ours_hf/ours: 0.985 [0.977, 0.993]
+   ratio ours/sssd: 0.981 [0.971, 0.991]
+Arabic (40 prompts, XL-Sum; plain reply in Arabic script: 100%; mean prompt 352 tokens)
+   pld       1.67x [1.58, 1.79]   tau 1.84   drafts 5.07   plain 27%   identical 82%
+   sssd      1.79x [1.70, 1.91]   tau 1.98   drafts 29.80   plain 3%   identical 90%
+   sssd64    1.71x [1.62, 1.83]   tau 2.05   drafts 51.41   plain 3%   identical 88%
+   war       1.68x [1.60, 1.80]   tau 1.86   drafts 21.76   plain 30%   identical 85%
+   ours      1.76x [1.67, 1.88]   tau 2.01   drafts 32.70   plain 3%   identical 88%
+   ours_hf   1.74x [1.66, 1.87]   tau 2.02   drafts 32.78   plain 2%   identical 88%
+   ratio war/sssd: 0.941 [0.929, 0.955]
+   ratio ours/sssd64: 1.030 [1.016, 1.042]
+   ratio ours_hf/ours: 0.992 [0.986, 0.999]
+   ratio ours/sssd: 0.984 [0.973, 0.996]
+Thai (40 prompts, XL-Sum; plain reply in Thai script: 99%; mean prompt 352 tokens)
+   pld       2.36x [2.23, 2.53]   tau 2.67   drafts 6.04   plain 14%   identical 92%
+   sssd      2.86x [2.72, 3.03]   tau 3.33   drafts 31.10   plain 0%   identical 92%
+   sssd64    2.78x [2.65, 2.95]   tau 3.49   drafts 51.78   plain 0%   identical 95%
+   war       1.19x [1.15, 1.23]   tau 1.23   drafts 3.48   plain 89%   identical 98%
+   ours      2.84x [2.71, 3.01]   tau 3.37   drafts 33.44   plain 0%   identical 92%
+   ours_hf   2.78x [2.65, 2.96]   tau 3.37   drafts 33.45   plain 0%   identical 92%
+   ratio war/sssd: 0.416 [0.394, 0.437]
+   ratio ours/sssd64: 1.021 [1.001, 1.039]
+   ratio ours_hf/ours: 0.978 [0.968, 0.986]
+   ratio ours/sssd: 0.995 [0.986, 1.003]
+Japanese (40 prompts, XL-Sum; plain reply in Japanese script: 99%; mean prompt 352 tokens)
+   pld       1.87x [1.78, 1.96]   tau 2.07   drafts 5.32   plain 24%   identical 90%
+   sssd      2.18x [2.07, 2.28]   tau 2.44   drafts 30.58   plain 2%   identical 88%
+   sssd64    2.04x [1.94, 2.14]   tau 2.52   drafts 52.08   plain 2%   identical 95%
+   war       0.99x [0.98, 1.00]   tau 1.00   drafts 0.12   plain 100%   identical 100%
+   ours      2.17x [2.07, 2.27]   tau 2.44   drafts 30.80   plain 2%   identical 90%
+   ours_hf   2.12x [2.02, 2.22]   tau 2.44   drafts 30.81   plain 1%   identical 90%
+   ratio war/sssd: 0.455 [0.434, 0.478]
+   ratio ours/sssd64: 1.065 [1.051, 1.077]
+   ratio ours_hf/ours: 0.978 [0.970, 0.984]
+   ratio ours/sssd: 0.997 [0.989, 1.004]
+Korean (40 prompts, XL-Sum; plain reply in Korean script: 99%; mean prompt 352 tokens)
+   pld       1.88x [1.77, 2.00]   tau 2.11   drafts 5.12   plain 27%   identical 90%
+   sssd      2.16x [2.04, 2.30]   tau 2.41   drafts 31.08   plain 0%   identical 92%
+   sssd64    2.11x [1.99, 2.24]   tau 2.53   drafts 52.97   plain 0%   identical 95%
+   war       1.96x [1.85, 2.08]   tau 2.21   drafts 21.27   plain 33%   identical 95%
+   ours      2.20x [2.07, 2.35]   tau 2.57   drafts 37.46   plain 0%   identical 95%
+   ours_hf   2.18x [2.04, 2.33]   tau 2.57   drafts 37.46   plain 0%   identical 95%
+   ratio war/sssd: 0.910 [0.885, 0.933]
+   ratio ours/sssd64: 1.042 [1.025, 1.061]
+   ratio ours_hf/ours: 0.989 [0.980, 0.997]
+   ratio ours/sssd: 1.020 [1.007, 1.034]
+Vietnamese (40 prompts, XL-Sum; plain reply in Vietnamese script: 100%; mean prompt 351 tokens)
+   pld       1.74x [1.66, 1.83]   tau 1.91   drafts 5.24   plain 25%   identical 90%
+   sssd      1.93x [1.86, 2.01]   tau 2.16   drafts 31.06   plain 1%   identical 90%
+   sssd64    1.83x [1.76, 1.90]   tau 2.24   drafts 54.42   plain 1%   identical 88%
+   war       1.87x [1.80, 1.95]   tau 2.11   drafts 28.61   plain 9%   identical 92%
+   ours      1.90x [1.82, 1.98]   tau 2.19   drafts 33.20   plain 1%   identical 95%
+   ours_hf   1.86x [1.79, 1.94]   tau 2.19   drafts 33.21   plain 0%   identical 95%
+   ratio war/sssd: 0.969 [0.954, 0.982]
+   ratio ours/sssd64: 1.039 [1.026, 1.053]
+   ratio ours_hf/ours: 0.982 [0.973, 0.992]
+   ratio ours/sssd: 0.982 [0.970, 0.992]
+
+PHASE B: in domain (Aya test prompts)
+English (34 prompts, Aya; plain reply in English script: n/a; mean prompt 54 tokens)
+   pld       1.09x [1.03, 1.17]   tau 1.18   drafts 2.63   plain 62%   identical 91%
+   sssd      1.37x [1.25, 1.54]   tau 1.48   drafts 23.30   plain 21%   identical 94%
+   sssd64    1.38x [1.26, 1.54]   tau 1.50   drafts 40.24   plain 22%   identical 94%
+   war       1.25x [1.15, 1.41]   tau 1.36   drafts 16.91   plain 42%   identical 97%
+   ours      1.35x [1.23, 1.51]   tau 1.49   drafts 24.26   plain 21%   identical 94%
+   ours_hf   1.45x [1.31, 1.62]   tau 1.62   drafts 24.20   plain 11%   identical 97%
+   ratio war/sssd: 0.912 [0.881, 0.945]
+   ratio ours/sssd64: 0.977 [0.964, 0.992]
+   ratio ours_hf/ours: 1.072 [1.044, 1.099]
+   ratio ours/sssd: 0.981 [0.967, 0.993]
+Russian (33 prompts, Aya; plain reply in Russian script: n/a; mean prompt 84 tokens)
+   pld       1.13x [1.06, 1.24]   tau 1.22   drafts 2.08   plain 70%   identical 100%
+   sssd      2.29x [1.79, 3.13]   tau 2.50   drafts 29.01   plain 4%   identical 97%
+   sssd64    2.32x [1.81, 3.19]   tau 2.63   drafts 51.29   plain 4%   identical 97%
+   war       2.12x [1.64, 2.94]   tau 2.32   drafts 17.26   plain 43%   identical 97%
+   ours      2.29x [1.78, 3.14]   tau 2.56   drafts 31.78   plain 4%   identical 100%
+   ours_hf   2.26x [1.75, 3.11]   tau 2.57   drafts 31.79   plain 3%   identical 100%
+   ratio war/sssd: 0.925 [0.903, 0.946]
+   ratio ours/sssd64: 0.987 [0.968, 1.011]
+   ratio ours_hf/ours: 0.988 [0.975, 1.001]
+   ratio ours/sssd: 0.999 [0.985, 1.015]
+Arabic (37 prompts, Aya; plain reply in Arabic script: n/a; mean prompt 64 tokens)
+   pld       1.26x [1.15, 1.41]   tau 1.36   drafts 2.40   plain 65%   identical 92%
+   sssd      2.11x [1.69, 2.68]   tau 2.34   drafts 27.99   plain 5%   identical 95%
+   sssd64    2.07x [1.64, 2.72]   tau 2.45   drafts 49.58   plain 4%   identical 89%
+   war       1.79x [1.53, 2.19]   tau 1.96   drafts 17.26   plain 42%   identical 95%
+   ours      2.12x [1.69, 2.70]   tau 2.39   drafts 31.54   plain 5%   identical 92%
+   ours_hf   2.09x [1.68, 2.67]   tau 2.41   drafts 31.65   plain 3%   identical 92%
+   ratio war/sssd: 0.850 [0.723, 0.947]
+   ratio ours/sssd64: 1.022 [0.795, 1.285]
+   ratio ours_hf/ours: 0.990 [0.981, 1.000]
+   ratio ours/sssd: 1.003 [0.990, 1.021]
+Thai (38 prompts, Aya; plain reply in Thai script: n/a; mean prompt 87 tokens)
+   pld       1.35x [1.24, 1.48]   tau 1.44   drafts 3.03   plain 56%   identical 92%
+   sssd      2.99x [2.53, 3.81]   tau 3.35   drafts 29.46   plain 3%   identical 97%
+   sssd64    2.93x [2.43, 3.77]   tau 3.52   drafts 51.02   plain 4%   identical 89%
+   war       1.63x [1.38, 2.12]   tau 1.70   drafts 4.73   plain 85%   identical 89%
+   ours      2.98x [2.49, 3.85]   tau 3.38   drafts 31.99   plain 3%   identical 89%
+   ours_hf   2.97x [2.49, 3.82]   tau 3.42   drafts 32.36   plain 1%   identical 89%
+   ratio war/sssd: 0.545 [0.497, 0.594]
+   ratio ours/sssd64: 1.017 [0.979, 1.045]
+   ratio ours_hf/ours: 0.998 [0.982, 1.014]
+   ratio ours/sssd: 0.997 [0.954, 1.033]
+Japanese (32 prompts, Aya; plain reply in Japanese script: n/a; mean prompt 105 tokens)
+   pld       1.29x [1.22, 1.39]   tau 1.39   drafts 3.40   plain 51%   identical 100%
+   sssd      1.88x [1.74, 2.03]   tau 2.03   drafts 29.43   plain 4%   identical 100%
+   sssd64    1.80x [1.67, 1.94]   tau 2.08   drafts 51.97   plain 4%   identical 100%
+   war       1.10x [1.03, 1.19]   tau 1.13   drafts 1.48   plain 95%   identical 97%
+   ours      1.85x [1.73, 2.00]   tau 2.03   drafts 30.28   plain 4%   identical 97%
+   ours_hf   1.84x [1.71, 1.99]   tau 2.04   drafts 30.31   plain 3%   identical 97%
+   ratio war/sssd: 0.588 [0.537, 0.634]
+   ratio ours/sssd64: 1.032 [1.008, 1.058]
+   ratio ours_hf/ours: 0.993 [0.982, 1.006]
+   ratio ours/sssd: 0.988 [0.973, 1.003]
+Korean (39 prompts, Aya; plain reply in Korean script: n/a; mean prompt 91 tokens)
+   pld       1.33x [1.23, 1.46]   tau 1.44   drafts 2.47   plain 64%   identical 90%
+   sssd      2.80x [2.28, 3.61]   tau 3.15   drafts 30.41   plain 1%   identical 90%
+   sssd64    2.80x [2.26, 3.68]   tau 3.39   drafts 52.86   plain 1%   identical 95%
+   war       2.57x [2.08, 3.34]   tau 2.87   drafts 19.53   plain 36%   identical 92%
+   ours      2.98x [2.37, 3.94]   tau 3.47   drafts 37.23   plain 1%   identical 92%
+   ours_hf   2.95x [2.35, 3.92]   tau 3.48   drafts 37.26   plain 1%   identical 92%
+   ratio war/sssd: 0.918 [0.887, 0.954]
+   ratio ours/sssd64: 1.062 [1.031, 1.107]
+   ratio ours_hf/ours: 0.991 [0.975, 1.005]
+   ratio ours/sssd: 1.064 [1.021, 1.124]
+Vietnamese (37 prompts, Aya; plain reply in Vietnamese script: n/a; mean prompt 71 tokens)
+   pld       1.19x [1.14, 1.26]   tau 1.28   drafts 2.33   plain 66%   identical 92%
+   sssd      1.72x [1.64, 1.80]   tau 1.83   drafts 29.98   plain 3%   identical 84%
+   sssd64    1.63x [1.54, 1.72]   tau 1.86   drafts 54.40   plain 3%   identical 95%
+   war       1.61x [1.53, 1.70]   tau 1.74   drafts 26.04   plain 16%   identical 95%
+   ours      1.68x [1.59, 1.78]   tau 1.86   drafts 32.69   plain 3%   identical 95%
+   ours_hf   1.67x [1.59, 1.77]   tau 1.86   drafts 32.74   plain 2%   identical 95%
+   ratio war/sssd: 0.937 [0.918, 0.957]
+   ratio ours/sssd64: 1.034 [1.019, 1.048]
+   ratio ours_hf/ours: 0.996 [0.989, 1.003]
+   ratio ours/sssd: 0.979 [0.963, 0.996]
+
+OURS > EQUAL BUDGET (IN) (ours > sssd64): ['Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (5 of 6, need 5) -> PASS
+OURS KEEPS NEWS (OOD) (ours >= 0.98 x sssd64): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+FALLBACK KEEPS ENGLISH (ours_hf 1.45x >= 1.02 x ours 1.35x) -> PASS
+FALLBACK NO HARM (OOD) (ours_hf >= 0.98 x ours): ['Russian', 'Arabic', 'Korean', 'Vietnamese'] (4 of 6, need 5) -> FAIL
+FALLBACK NO HARM (IN) (ours_hf >= 0.98 x ours): ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (6 of 6, need 5) -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT: 132/132 differing outputs first differ at a near-tie; median gap 0.016 -> PASS
+PER WORD A (target calls per word | ms per word): English plain 1.31|88 pld 0.87|65 sssd 0.80|59 sssd64 0.78|61 war 0.81|61 ours 0.79|60 ours_hf 0.75|59; Russian plain 2.62|175 pld 1.26|94 sssd 1.13|84 sssd64 1.09|88 war 1.24|94 ours 1.12|86 ours_hf 1.12|87; Arabic plain 2.27|151 pld 1.24|90 sssd 1.14|84 sssd64 1.10|89 war 1.22|90 ours 1.13|86 ours_hf 1.12|87; Thai plain 15.42|1026 pld 5.77|434 sssd 4.67|359 sssd64 4.43|368 war 12.49|863 ours 4.61|361 ours_hf 4.60|369; Japanese plain 103.83|6811 pld 49.71|3636 sssd 42.12|3126 sssd64 40.86|3342 war 102.69|6877 ours 42.17|3133 ours_hf 42.14|3205; Korean plain 3.05|208 pld 1.44|111 sssd 1.26|97 sssd64 1.20|99 war 1.38|106 ours 1.19|95 ours_hf 1.19|96; Vietnamese plain 1.30|87 pld 0.67|50 sssd 0.60|45 sssd64 0.58|48 war 0.61|46 ours 0.59|46 ours_hf 0.59|47
+GEOMEAN A over NE languages: pld 1.887x, sssd 2.139x, sssd64 2.049x, war 1.544x, ours 2.124x, ours_hf 2.090x
+PER WORD B (target calls per word | ms per word): English plain 1.54|100 pld 1.28|92 sssd 1.02|73 sssd64 1.01|73 war 1.11|80 ours 1.01|75 ours_hf 0.93|70; Russian plain 2.61|171 pld 2.11|151 sssd 1.03|74 sssd64 0.98|74 war 1.11|80 ours 1.01|75 ours_hf 1.00|75; Arabic plain 2.53|159 pld 1.80|125 sssd 1.08|76 sssd64 1.05|77 war 1.30|89 ours 1.07|76 ours_hf 1.06|77; Thai plain 11.71|738 pld 7.88|540 sssd 3.46|246 sssd64 3.31|251 war 6.62|441 ours 3.45|249 ours_hf 3.41|249; Japanese plain 15.47|1005 pld 10.96|778 sssd 7.53|536 sssd64 7.35|560 war 13.58|922 ours 7.55|546 ours_hf 7.53|550; Korean plain 2.98|190 pld 2.05|143 sssd 0.94|68 sssd64 0.88|68 war 1.03|74 ours 0.86|64 ours_hf 0.86|64; Vietnamese plain 1.36|87 pld 1.04|72 sssd 0.73|50 sssd64 0.72|54 war 0.77|54 ours 0.73|52 ours_hf 0.72|52
+GEOMEAN B over NE languages: pld 1.257x, sssd 2.252x, sssd64 2.206x, war 1.745x, ours 2.262x, ours_hf 2.245x

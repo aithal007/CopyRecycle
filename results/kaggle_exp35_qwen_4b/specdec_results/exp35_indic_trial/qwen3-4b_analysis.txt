@@ -1,0 +1,70 @@
+Exp35 (indic): qwen3-4b fp16 on Tesla T4; ours_g component ablation, own TR matrix per variant; greedy.
+[indic] target Qwen/Qwen3-4B; corpus answers per language: {'English': 400, 'Hindi': 400, 'Bengali': 400, 'Tamil': 400, 'Telugu': 400, 'Marathi': 400, 'Hinglish': 400}; variants ['ours_g', 'no_war', 'no_sssd', 'no_spine', 'no_branch', 'b32', 'b128']
+
+PHASE news
+English (1 prompts, news; plain reply in English script: n/a; mean prompt 352 tokens)
+   ours_g    2.34x [2.34, 2.34]   tau 3.44   drafts 56.22   plain 11%   identical 100%
+   no_war    2.46x [2.46, 2.46]   tau 3.44   drafts 56.22   plain 11%   identical 100%
+   no_sssd   2.26x [2.26, 2.26]   tau 3.10   drafts 57.00   plain 10%   identical 100%
+   no_spine  2.53x [2.53, 2.53]   tau 3.44   drafts 47.22   plain 11%   identical 100%
+   no_branch 1.95x [1.95, 1.95]   tau 2.38   drafts 28.38   plain 15%   identical 100%
+   b32       2.07x [2.07, 2.07]   tau 2.67   drafts 26.17   plain 17%   identical 100%
+   b128      1.64x [1.64, 1.64]   tau 2.91   drafts 115.55   plain 9%   identical 100%
+   ratio ours_g/no_war: 0.951 [0.951, 0.951]
+   ratio ours_g/no_sssd: 1.036 [1.036, 1.036]
+   ratio ours_g/no_spine: 0.926 [0.926, 0.926]
+   ratio ours_g/no_branch: 1.200 [1.200, 1.200]
+   ratio ours_g/b32: 1.132 [1.132, 1.132]
+   ratio ours_g/b128: 1.429 [1.429, 1.429]
+Hindi (1 prompts, news; plain reply in Hindi script: n/a; mean prompt 352 tokens)
+   ours_g    4.67x [4.67, 4.67]   tau 16.00   drafts 63.33   plain 0%   identical 100%
+   no_war    4.77x [4.77, 4.77]   tau 16.00   drafts 63.00   plain 0%   identical 100%
+   no_sssd   4.62x [4.62, 4.62]   tau 16.00   drafts 63.00   plain 0%   identical 100%
+   no_spine  3.62x [3.62, 3.62]   tau 6.40   drafts 60.20   plain 0%   identical 100%
+   no_branch 4.77x [4.77, 4.77]   tau 16.00   drafts 42.33   plain 0%   identical 100%
+   b32       4.85x [4.85, 4.85]   tau 16.00   drafts 31.67   plain 0%   identical 100%
+   b128      3.98x [3.98, 3.98]   tau 16.00   drafts 126.67   plain 0%   identical 100%
+   ratio ours_g/no_war: 0.979 [0.979, 0.979]
+   ratio ours_g/no_sssd: 1.009 [1.009, 1.009]
+   ratio ours_g/no_spine: 1.290 [1.290, 1.290]
+   ratio ours_g/no_branch: 0.979 [0.979, 0.979]
+   ratio ours_g/b32: 0.963 [0.963, 0.963]
+   ratio ours_g/b128: 1.172 [1.172, 1.172]
+
+PHASE chat
+English (1 prompts, chat; plain reply in English script: n/a; mean prompt 45 tokens)
+   ours_g    1.67x [1.67, 1.67]   tau 1.94   drafts 34.94   plain 18%   identical 100%
+   no_war    1.65x [1.65, 1.65]   tau 1.94   drafts 34.18   plain 18%   identical 100%
+   no_sssd   1.78x [1.78, 1.78]   tau 2.06   drafts 37.06   plain 12%   identical 100%
+   no_spine  1.53x [1.53, 1.53]   tau 1.68   drafts 31.16   plain 16%   identical 100%
+   no_branch 1.29x [1.29, 1.29]   tau 1.50   drafts 19.82   plain 14%   identical 100%
+   b32       1.46x [1.46, 1.46]   tau 1.65   drafts 19.25   plain 15%   identical 100%
+   b128      1.40x [1.40, 1.40]   tau 1.74   drafts 66.11   plain 16%   identical 100%
+   ratio ours_g/no_war: 1.014 [1.014, 1.014]
+   ratio ours_g/no_sssd: 0.939 [0.939, 0.939]
+   ratio ours_g/no_spine: 1.092 [1.092, 1.092]
+   ratio ours_g/no_branch: 1.291 [1.291, 1.291]
+   ratio ours_g/b32: 1.141 [1.141, 1.141]
+   ratio ours_g/b128: 1.195 [1.195, 1.195]
+Hindi (1 prompts, chat; plain reply in Hindi script: n/a; mean prompt 63 tokens)
+   ours_g    7.13x [7.13, 7.13]   tau 12.67   drafts 59.00   plain 0%   identical 100%
+   no_war    7.25x [7.25, 7.25]   tau 12.67   drafts 59.67   plain 0%   identical 100%
+   no_sssd   6.46x [6.46, 6.46]   tau 12.67   drafts 59.67   plain 0%   identical 100%
+   no_spine  5.68x [5.68, 5.68]   tau 9.50   drafts 59.75   plain 0%   identical 100%
+   no_branch 7.24x [7.24, 7.24]   tau 12.67   drafts 33.33   plain 0%   identical 100%
+   b32       5.81x [5.81, 5.81]   tau 8.50   drafts 30.00   plain 0%   identical 100%
+   b128      5.86x [5.86, 5.86]   tau 13.33   drafts 108.33   plain 0%   identical 100%
+   ratio ours_g/no_war: 0.984 [0.984, 0.984]
+   ratio ours_g/no_sssd: 1.103 [1.103, 1.103]
+   ratio ours_g/no_spine: 1.255 [1.255, 1.255]
+   ratio ours_g/no_branch: 0.985 [0.985, 0.985]
+   ratio ours_g/b32: 1.227 [1.227, 1.227]
+   ratio ours_g/b128: 1.216 [1.216, 1.216]
+
+GEOMEAN news: ours_g 4.667x, no_war 4.769x, no_sssd 4.624x, no_spine 3.617x, no_branch 4.766x, b32 4.848x, b128 3.983x
+RATIO news: ours_g/no_war 0.979, ours_g/no_sssd 1.009, ours_g/no_spine 1.290, ours_g/no_branch 0.979, ours_g/b32 0.963, ours_g/b128 1.172
+GEOMEAN chat: ours_g 7.132x, no_war 7.249x, no_sssd 6.464x, no_spine 5.682x, no_branch 7.240x, b32 5.811x, b128 5.864x
+RATIO chat: ours_g/no_war 0.984, ours_g/no_sssd 1.103, ours_g/no_spine 1.255, ours_g/no_branch 0.985, ours_g/b32 1.227, ours_g/b128 1.216
+FLOOR: below 0.97x in none -> PASS
+EXACT: 0/0 differing outputs first differ at a near-tie -> PASS
+(PART HELPS and BUDGET 64 are decided over both jobs: python code/exp35_ablate.py rules <indic.txt> <world.txt>)

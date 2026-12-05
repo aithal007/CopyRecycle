@@ -1,0 +1,80 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+A4 Russian   tokens native/latin 0.84  tau pld7 1.25 vs 1.25  LW 1.43 vs 1.60
+A4 Arabic    tokens native/latin 0.73  tau pld7 1.36 vs 1.50  LW 1.46 vs 1.82
+A4 Thai      tokens native/latin 0.99  tau pld7 1.50 vs 1.37  LW 2.09 vs 1.86
+A4 Japanese  tokens native/latin 0.69  tau pld7 1.44 vs 1.51  LW 1.64 vs 1.91
+A4 Korean    tokens native/latin 0.76  tau pld7 1.48 vs 1.51  LW 1.70 vs 1.95
+A4 FOLLOWS FERTILITY (pld7): 4 of 5 (need 4) -> PASS
+A4 LW FOLLOWS: 4 of 5 (need 4) -> PASS
+
+A5 replay tau vs real tau (exp22 4B PLD, XL-Sum):
+   English    replay 1.16  real 1.50  real/replay 1.29
+   Arabic     replay 1.36  real 1.84  real/replay 1.36
+   Russian    replay 1.25  real 2.08  real/replay 1.67
+   Japanese   replay 1.44  real 2.09  real/replay 1.45
+   Korean     replay 1.48  real 2.11  real/replay 1.43
+   Thai       replay 1.50  real 2.67  real/replay 1.78
+   Hindi      replay 1.54  real 3.42  real/replay 2.23
+   Marathi    replay 1.59  real 3.50  real/replay 2.20
+   Bengali    replay 1.80  real 4.04  real/replay 2.25
+   Tamil      replay 1.76  real 4.21  real/replay 2.39
+   Telugu     replay 1.71  real 4.72  real/replay 2.76
+A5 REPLAY VALID (Spearman >= 0.7 over 11 languages): +0.95 -> PASS
+
+A6 share of output tokens from rounds accepting >= 8 tokens (variant L vs tree3), exp23:
+   1.7b chat English    tree3 0.000  L 0.000
+   1.7b chat Hindi      tree3 0.000  L 0.031
+   1.7b chat Bengali    tree3 0.000  L 0.210
+   1.7b chat Tamil      tree3 0.000  L 0.363
+   1.7b chat Telugu     tree3 0.000  L 0.383
+   1.7b chat Marathi    tree3 0.000  L 0.155
+   1.7b chat Hinglish   tree3 0.000  L 0.000
+   1.7b news English    tree3 0.000  L 0.000
+   1.7b news Hindi      tree3 0.000  L 0.101
+   1.7b news Bengali    tree3 0.000  L 0.670
+   1.7b news Tamil      tree3 0.000  L 0.733
+   1.7b news Telugu     tree3 0.000  L 0.729
+   1.7b news Marathi    tree3 0.000  L 0.677
+   1.7b chat English    tree3 0.000  L 0.000
+   1.7b chat Russian    tree3 0.000  L 0.000
+   1.7b chat Arabic     tree3 0.000  L 0.000
+   1.7b chat Thai       tree3 0.000  L 0.070
+   1.7b chat Japanese   tree3 0.000  L 0.036
+   1.7b chat Korean     tree3 0.000  L 0.000
+   1.7b chat Vietnamese tree3 0.000  L 0.000
+   1.7b news English    tree3 0.000  L 0.000
+   1.7b news Russian    tree3 0.000  L 0.000
+   1.7b news Arabic     tree3 0.000  L 0.000
+   1.7b news Thai       tree3 0.000  L 0.397
+   1.7b news Japanese   tree3 0.000  L 0.178
+   1.7b news Korean     tree3 0.000  L 0.000
+   1.7b news Vietnamese tree3 0.000  L 0.000
+   4b   chat English    tree3 0.000  L 0.000
+   4b   chat Hindi      tree3 0.000  L 0.020
+   4b   chat Bengali    tree3 0.000  L 0.186
+   4b   chat Tamil      tree3 0.000  L 0.277
+   4b   chat Telugu     tree3 0.000  L 0.313
+   4b   chat Marathi    tree3 0.000  L 0.132
+   4b   chat Hinglish   tree3 0.000  L 0.000
+   4b   news English    tree3 0.000  L 0.000
+   4b   news Hindi      tree3 0.000  L 0.099
+   4b   news Bengali    tree3 0.000  L 0.649
+   4b   news Tamil      tree3 0.000  L 0.685
+   4b   news Telugu     tree3 0.000  L 0.765
+   4b   news Marathi    tree3 0.000  L 0.579
+   4b   chat English    tree3 0.000  L 0.000
+   4b   chat Russian    tree3 0.000  L 0.000
+   4b   chat Arabic     tree3 0.000  L 0.000
+   4b   chat Thai       tree3 0.000  L 0.051
+   4b   chat Japanese   tree3 0.000  L 0.031
+   4b   chat Korean     tree3 0.000  L 0.000
+   4b   chat Vietnamese tree3 0.000  L 0.000
+   4b   news English    tree3 0.000  L 0.000
+   4b   news Russian    tree3 0.000  L 0.000
+   4b   news Arabic     tree3 0.000  L 0.000
+   4b   news Thai       tree3 0.000  L 0.357
+   4b   news Japanese   tree3 0.000  L 0.177
+   4b   news Korean     tree3 0.000  L 0.000
+   4b   news Vietnamese tree3 0.000  L 0.000
+A6 CAP MECHANISM (rho(tokens/word, long-round share), 4B news, n=10): +0.94 -> PASS
+A6 INDIC USES IT (share >= 10% in >= 4 of 5 Indic, 4B news): 4 of 5 -> PASS

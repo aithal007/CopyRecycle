@@ -1,0 +1,20 @@
+Exp30 (8b): qwen3-8b fp16 on Tesla T4 x 2; greedy; no corpus.
+
+PHASE news
+English (1 prompts, XL-Sum; plain reply in English script: n/a; mean prompt 352 tokens)
+   pld       1.31x [1.31, 1.31]   tau 1.48   drafts 5.00   plain 29%   identical 100%
+   sssd64    1.33x [1.33, 1.33]   tau 1.63   drafts 38.63   plain 32%   identical 100%
+   tr        1.61x [1.61, 1.61]   tau 2.13   drafts 42.67   plain 33%   identical 100%
+   goose     1.72x [1.72, 1.72]   tau 2.46   drafts 63.15   plain 0%   identical 100%
+   ours      1.36x [1.36, 1.36]   tau 1.63   drafts 21.89   plain 32%   identical 100%
+Hindi (1 prompts, XL-Sum; plain reply in Hindi script: n/a; mean prompt 352 tokens)
+   pld       3.97x [3.97, 3.97]   tau 7.40   drafts 7.00   plain 0%   identical 100%
+   sssd64    5.95x [5.95, 5.95]   tau 31.00   drafts 48.00   plain 0%   identical 100%
+   tr        1.89x [1.89, 1.89]   tau 2.58   drafts 64.00   plain 0%   identical 100%
+   goose     4.89x [4.89, 4.89]   tau 18.00   drafts 62.67   plain 0%   identical 100%
+   ours      5.02x [5.02, 5.02]   tau 20.67   drafts 32.00   plain 0%   identical 100%
+
+OURS >= EQUAL BUDGET: [] (0 of 1, need 8) -> FAIL
+OURS >= GOOSE: ['Hindi'] (1 of 1, need 8) -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT: 0/0 differing outputs first differ at a near-tie -> PASS

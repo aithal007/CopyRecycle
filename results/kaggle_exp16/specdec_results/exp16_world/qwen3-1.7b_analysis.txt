@@ -1,0 +1,88 @@
+Exp16 (world): qwen3-1.7b fp16 on Tesla T4, max chain 7, greedy, 128 new tokens.
+[world] training prompts per language (source counts): {'English': {'aya': 600, 'wiki': 0}, 'Russian': {'aya': 312, 'wiki': 288}, 'Arabic': {'aya': 600, 'wiki': 0}, 'Thai': {'aya': 498, 'wiki': 102}, 'Japanese': {'aya': 600, 'wiki': 0}, 'Korean': {'aya': 235, 'wiki': 365}, 'Vietnamese': {'aya': 600, 'wiki': 0}}
+[world] reused 4200 of 4200 target answers from exp14
+[world] draft rows: 38331 (6331 new), same for every arm
+[world] exp14 rows NOT recoverable (38330 vs 38331): ours is retrained here with the exp14 recipe on this run's rows
+DEV choice for full / scratch (pooled speedup over plain on dev prompts):
+   English    full: fx:1.09 0.0:1.10 0.2:1.14 0.4:1.21 0.6:1.22 0.8:1.18 -> 0.6   scratch: fx:0.80 0.0:0.96 0.2:1.01 0.4:1.01 0.6:0.99 0.8:0.98 -> 0.4
+   Russian    full: fx:1.11 0.0:1.14 0.2:1.22 0.4:1.25 0.6:1.24 0.8:1.24 -> 0.4   scratch: fx:0.83 0.0:0.97 0.2:1.04 0.4:1.03 0.6:1.00 0.8:0.98 -> 0.2
+   Arabic     full: fx:1.16 0.0:1.14 0.2:1.18 0.4:1.27 0.6:1.29 0.8:1.28 -> 0.6   scratch: fx:0.80 0.0:0.98 0.2:1.01 0.4:0.99 0.6:0.98 0.8:0.95 -> 0.2
+   Thai       full: fx:1.37 0.0:1.25 0.2:1.35 0.4:1.45 0.6:1.50 0.8:1.45 -> 0.6   scratch: fx:0.95 0.0:1.00 0.2:1.08 0.4:1.12 0.6:1.05 0.8:1.00 -> 0.4
+   Japanese   full: fx:1.05 0.0:1.04 0.2:1.11 0.4:1.17 0.6:1.18 0.8:1.18 -> 0.6   scratch: fx:0.84 0.0:0.95 0.2:1.02 0.4:1.04 0.6:1.03 0.8:0.99 -> 0.4
+   Korean     full: fx:1.20 0.0:1.15 0.2:1.26 0.4:1.30 0.6:1.34 0.8:1.27 -> 0.6   scratch: fx:0.86 0.0:0.96 0.2:1.04 0.4:1.01 0.6:0.99 0.8:0.97 -> 0.2
+   Vietnamese full: fx:1.02 0.0:1.04 0.2:1.12 0.4:1.18 0.6:1.17 0.8:1.16 -> 0.4   scratch: fx:0.80 0.0:0.96 0.2:1.01 0.4:1.00 0.6:0.97 0.8:0.94 -> 0.2
+   ours: exp14's dev choice {'English': 0.6, 'Russian': 0.6, 'Arabic': 0.8, 'Thai': 0.4, 'Japanese': 0.6, 'Korean': 0.4, 'Vietnamese': 0.6}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+English (39 prompts)  settings: ours 0.6, full 0.6, scratch 0.4
+   ours_fx    1.31x [1.19, 1.45]   tau 2.02   drafts 7.00   plain 0%   identical 92%
+   ours_pl    1.33x [1.25, 1.44]   tau 1.49   drafts 0.75   plain 61%   identical 95%
+   full_fx    1.16x [1.08, 1.27]   tau 1.77   drafts 7.00   plain 0%   identical 92%
+   full_pl    1.26x [1.19, 1.34]   tau 1.40   drafts 0.67   plain 63%   identical 92%
+   scratch_fx 0.82x [0.80, 0.85]   tau 1.24   drafts 7.00   plain 0%   identical 92%
+   scratch_pl 1.01x [1.00, 1.03]   tau 1.08   drafts 0.28   plain 80%   identical 97%
+   ratio ours_pl/scratch_pl: 1.310 [1.230, 1.421]
+   ratio ours_pl/full_pl: 1.054 [0.992, 1.120]
+Russian (38 prompts)  settings: ours 0.6, full 0.4, scratch 0.2
+   ours_fx    1.13x [1.03, 1.26]   tau 1.71   drafts 7.00   plain 0%   identical 89%
+   ours_pl    1.25x [1.17, 1.37]   tau 1.38   drafts 0.79   plain 66%   identical 92%
+   full_fx    1.07x [0.98, 1.20]   tau 1.63   drafts 7.00   plain 0%   identical 89%
+   full_pl    1.22x [1.14, 1.34]   tau 1.36   drafts 0.95   plain 65%   identical 95%
+   scratch_fx 0.82x [0.79, 0.86]   tau 1.24   drafts 7.00   plain 0%   identical 89%
+   scratch_pl 1.03x [1.01, 1.05]   tau 1.09   drafts 0.41   plain 79%   identical 92%
+   ratio ours_pl/scratch_pl: 1.220 [1.145, 1.319]
+   ratio ours_pl/full_pl: 1.026 [0.995, 1.056]
+Arabic (39 prompts)  settings: ours 0.8, full 0.6, scratch 0.2
+   ours_fx    1.02x [0.97, 1.09]   tau 1.55   drafts 7.00   plain 0%   identical 92%
+   ours_pl    1.16x [1.12, 1.22]   tau 1.26   drafts 0.43   plain 74%   identical 90%
+   full_fx    0.99x [0.94, 1.06]   tau 1.51   drafts 7.00   plain 0%   identical 92%
+   full_pl    1.16x [1.11, 1.22]   tau 1.27   drafts 0.53   plain 73%   identical 92%
+   scratch_fx 0.82x [0.80, 0.86]   tau 1.24   drafts 7.00   plain 0%   identical 92%
+   scratch_pl 1.01x [1.00, 1.03]   tau 1.07   drafts 0.35   plain 81%   identical 92%
+   ratio ours_pl/scratch_pl: 1.143 [1.107, 1.187]
+   ratio ours_pl/full_pl: 0.999 [0.969, 1.030]
+Thai (38 prompts)  settings: ours 0.4, full 0.6, scratch 0.4
+   ours_fx    1.34x [1.26, 1.43]   tau 2.04   drafts 7.00   plain 0%   identical 97%
+   ours_pl    1.38x [1.30, 1.48]   tau 1.57   drafts 1.26   plain 58%   identical 89%
+   full_fx    1.30x [1.22, 1.38]   tau 1.99   drafts 7.00   plain 0%   identical 97%
+   full_pl    1.42x [1.35, 1.49]   tau 1.59   drafts 0.87   plain 57%   identical 92%
+   scratch_fx 0.94x [0.92, 0.97]   tau 1.43   drafts 7.00   plain 0%   identical 97%
+   scratch_pl 1.09x [1.07, 1.11]   tau 1.18   drafts 0.32   plain 77%   identical 89%
+   ratio ours_pl/scratch_pl: 1.271 [1.208, 1.353]
+   ratio ours_pl/full_pl: 0.976 [0.929, 1.026]
+Japanese (39 prompts)  settings: ours 0.6, full 0.6, scratch 0.4
+   ours_fx    1.08x [1.02, 1.15]   tau 1.64   drafts 7.00   plain 0%   identical 92%
+   ours_pl    1.18x [1.13, 1.24]   tau 1.30   drafts 0.67   plain 68%   identical 90%
+   full_fx    1.08x [1.02, 1.16]   tau 1.64   drafts 7.00   plain 0%   identical 92%
+   full_pl    1.20x [1.14, 1.27]   tau 1.32   drafts 0.69   plain 68%   identical 95%
+   scratch_fx 0.86x [0.83, 0.90]   tau 1.30   drafts 7.00   plain 0%   identical 92%
+   scratch_pl 1.04x [1.02, 1.06]   tau 1.11   drafts 0.30   plain 82%   identical 95%
+   ratio ours_pl/scratch_pl: 1.141 [1.101, 1.191]
+   ratio ours_pl/full_pl: 0.987 [0.943, 1.035]
+Korean (39 prompts)  settings: ours 0.4, full 0.6, scratch 0.2
+   ours_fx    1.15x [1.10, 1.23]   tau 1.76   drafts 7.00   plain 0%   identical 97%
+   ours_pl    1.24x [1.19, 1.31]   tau 1.37   drafts 0.85   plain 64%   identical 87%
+   full_fx    1.20x [1.12, 1.29]   tau 1.83   drafts 7.00   plain 0%   identical 97%
+   full_pl    1.28x [1.22, 1.34]   tau 1.42   drafts 0.64   plain 65%   identical 90%
+   scratch_fx 0.85x [0.82, 0.88]   tau 1.28   drafts 7.00   plain 0%   identical 97%
+   scratch_pl 1.03x [1.01, 1.04]   tau 1.09   drafts 0.35   plain 80%   identical 87%
+   ratio ours_pl/scratch_pl: 1.209 [1.162, 1.270]
+   ratio ours_pl/full_pl: 0.970 [0.941, 1.003]
+Vietnamese (40 prompts)  settings: ours 0.6, full 0.4, scratch 0.2
+   ours_fx    0.99x [0.95, 1.03]   tau 1.49   drafts 7.00   plain 0%   identical 95%
+   ours_pl    1.14x [1.11, 1.18]   tau 1.23   drafts 0.48   plain 71%   identical 98%
+   full_fx    0.98x [0.95, 1.02]   tau 1.49   drafts 7.00   plain 0%   identical 95%
+   full_pl    1.12x [1.09, 1.15]   tau 1.22   drafts 0.60   plain 70%   identical 92%
+   scratch_fx 0.80x [0.79, 0.81]   tau 1.20   drafts 7.00   plain 0%   identical 95%
+   scratch_pl 1.00x [0.99, 1.01]   tau 1.05   drafts 0.28   plain 83%   identical 100%
+   ratio ours_pl/scratch_pl: 1.141 [1.110, 1.177]
+   ratio ours_pl/full_pl: 1.019 [0.994, 1.046]
+
+VS SCRATCH: ours_pl >= 1.10 x scratch_pl in ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (need 5 of 6) -> PASS
+VS FULL: ours_pl >= 0.97 x full_pl in ['Russian', 'Arabic', 'Thai', 'Japanese', 'Korean', 'Vietnamese'] (need 5 of 6) -> PASS
+ENGLISH: ours_pl / full_pl = 1.054, ours_pl / scratch_pl = 1.310 (need both >= 0.97) -> PASS
+EXACT: 76/78 differing outputs first differ at a near-tie; median gap 0.016 -> PASS
+FULL BETTER (descriptive): full_pl > 1.03 x ours_pl in ['Korean 1.28 vs 1.24']
+SCRATCH SLOW (descriptive): scratch_pl < 1.0x in none
+REPLICATE (descriptive): ours_pl differs from exp14 big_pl by > 0.10x in none

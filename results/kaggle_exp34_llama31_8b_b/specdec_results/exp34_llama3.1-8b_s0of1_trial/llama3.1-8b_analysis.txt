@@ -1,0 +1,36 @@
+Exp34 llama3.1-8b: standard benchmarks, 256 new tokens, greedy; official Goose c5c8bb3 vs ours_g_nc; shards ['/kaggle/working/specdec_results/exp34_llama3.1-8b_s0of1_trial']
+
+SB|writing (1 prompts, bench; plain reply in SB|writing script: n/a; mean prompt 73 tokens)
+   goose_off 0.97x [0.97, 0.97]   tau 1.07   drafts 10.28   plain 0%   identical 100%
+   goose_off_keep 0.96x [0.96, 0.96]   tau 1.07   drafts 11.86   plain 0%   identical 100%
+   pld       0.94x [0.94, 0.94]   tau 1.00   drafts 2.03   plain 71%   identical 100%
+   ours_g_nc 1.03x [1.03, 1.03]   tau 1.19   drafts 20.92   plain 65%   identical 100%
+   ratio ours_g_nc/goose_off: 1.062 [1.062, 1.062]
+   ratio ours_g_nc/goose_off_keep: 1.066 [1.066, 1.066]
+   ratio ours_g_nc/pld: 1.094 [1.094, 1.094]
+HumanEval (1 prompts, bench; plain reply in HumanEval script: n/a; mean prompt 185 tokens)
+   goose_off 3.85x [3.85, 3.85]   tau 6.20   drafts 41.80   plain 0%   identical 100%
+   goose_off_keep 3.81x [3.81, 3.81]   tau 6.20   drafts 43.60   plain 0%   identical 100%
+   pld       4.37x [4.37, 4.37]   tau 6.40   drafts 7.00   plain 0%   identical 100%
+   ours_g_nc 5.03x [5.03, 5.03]   tau 11.00   drafts 61.67   plain 0%   identical 100%
+   ratio ours_g_nc/goose_off: 1.306 [1.306, 1.306]
+   ratio ours_g_nc/goose_off_keep: 1.319 [1.319, 1.319]
+   ratio ours_g_nc/pld: 1.151 [1.151, 1.151]
+MGSM|te (1 prompts, bench; plain reply in MGSM|te script: n/a; mean prompt 596 tokens)
+   goose_off 3.33x [3.33, 3.33]   tau 10.33   drafts 90.33   plain 0%   identical 100%
+   goose_off_keep 3.29x [3.29, 3.29]   tau 10.33   drafts 90.33   plain 0%   identical 100%
+   pld       2.89x [2.89, 2.89]   tau 5.67   drafts 7.00   plain 0%   identical 100%
+   ours_g_nc 3.81x [3.81, 3.81]   tau 21.50   drafts 63.50   plain 0%   identical 100%
+   ratio ours_g_nc/goose_off: 1.142 [1.142, 1.142]
+   ratio ours_g_nc/goose_off_keep: 1.156 [1.156, 1.156]
+   ratio ours_g_nc/pld: 1.320 [1.320, 1.320]
+
+SPEC-BENCH (1 categories): ours_g_nc 1.028x >= best_off 0.968x -> PASS
+CODE (HumanEval): ours_g_nc 5.026x >= 0.95 x best_off 3.849x -> PASS
+MGSM: ['MGSM|te'] (1 of 1, need 0) -> PASS
+BEATS PLD/TR (geomean over 3 keys): goose_off 2.316x, goose_off_keep 2.296x, pld 2.279x, ours_g_nc 2.699x -> PASS
+FLOOR: below 0.97x in ['SB|writing goose_off', 'SB|writing goose_off_keep', 'SB|writing pld'] -> FAIL
+EXACT: 0/0 differing outputs first differ at a near-tie -> PASS
+GEOMEAN Spec-Bench: goose_off 0.968x, goose_off_keep 0.964x, pld 0.940x, ours_g_nc 1.028x, best_off 0.968x
+GEOMEAN MGSM non-English: goose_off 3.335x, goose_off_keep 3.293x, pld 2.886x, ours_g_nc 3.808x, best_off 3.335x
+GEOMEAN all keys: goose_off 2.316x, goose_off_keep 2.296x, pld 2.279x, ours_g_nc 2.699x, best_off 2.316x

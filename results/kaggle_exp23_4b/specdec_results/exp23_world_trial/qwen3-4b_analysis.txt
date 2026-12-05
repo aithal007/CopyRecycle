@@ -1,0 +1,75 @@
+Exp23 (world): qwen3-4b fp16 on Tesla T4; fertility-aware draft tree (L long copy, W PPM n-gram tree G=8, S cost-gated sources); greedy, 32 new tokens.
+[world] target Qwen/Qwen3-4B, head AngelSlim/Qwen3-4B_eagle3, repaired head from /kaggle/input/datasets/kaggle-user/specdec-heads/4b/exp17_world
+[world] calibration: t_step 60.2 ms, forward times q=1: 60.2 ms, q=8: 57.8 ms, q=32: 62.1 ms, LAMBDA 0.0010 steps per tree token
+copy cap per language (first prompt): {'English': 7, 'Russian': 7}
+rounds with a source gated out: {'LWS_True': {'head': 24, 'pld': 13, 'ngram': 8}, 'LWS_False': {}}
+head settings: {'English': 0.6, 'Russian': 0.6, 'Arabic': 0.4, 'Thai': 0.4, 'Japanese': 0.6, 'Korean': 0.4, 'Vietnamese': 0.4}
+
+per language: speedup over plain [95% CI] | tokens per target call | mean drafts per round | plain-step share | identical
+
+PHASE A: out of domain (XL-Sum news summarisation)
+English (1 prompts, XL-Sum; plain reply in English script: 99%; mean prompt 352 tokens)
+   pld       1.89x [1.89, 1.89]   tau 2.21   drafts 6.00   plain 14%   identical 100%
+   unispec   2.12x [2.12, 2.12]   tau 2.38   drafts 6.62   plain 15%   identical 100%
+   tree3     1.94x [1.94, 1.94]   tau 2.58   drafts 6.67   plain 0%   identical 100%
+   L         1.92x [1.92, 1.92]   tau 2.58   drafts 6.67   plain 0%   identical 100%
+   LW        2.04x [2.04, 2.04]   tau 2.91   drafts 10.27   plain 0%   identical 100%
+   LWS       1.99x [1.99, 1.99]   tau 2.91   drafts 10.27   plain 0%   identical 100%
+   ratio L/tree3: 0.987 [0.987, 0.987]
+   ratio LW/L: 1.065 [1.065, 1.065]
+   ratio LWS/LW: 0.976 [0.976, 0.976]
+   ratio LWS/unispec: 0.940 [0.940, 0.940]
+   ratio LWS/pld: 1.056 [1.056, 1.056]
+Russian (1 prompts, XL-Sum; plain reply in Russian script: 100%; mean prompt 352 tokens)
+   pld       2.70x [2.70, 2.70]   tau 3.44   drafts 5.44   plain 22%   identical 100%
+   unispec   2.64x [2.64, 2.64]   tau 3.10   drafts 6.00   plain 20%   identical 100%
+   tree3     2.53x [2.53, 2.53]   tau 3.44   drafts 5.67   plain 22%   identical 100%
+   L         2.51x [2.51, 2.51]   tau 3.44   drafts 5.67   plain 22%   identical 100%
+   LW        2.55x [2.55, 2.55]   tau 3.44   drafts 12.56   plain 0%   identical 100%
+   LWS       2.45x [2.45, 2.45]   tau 3.44   drafts 12.56   plain 0%   identical 100%
+   ratio L/tree3: 0.995 [0.995, 0.995]
+   ratio LW/L: 1.014 [1.014, 1.014]
+   ratio LWS/LW: 0.962 [0.962, 0.962]
+   ratio LWS/unispec: 0.930 [0.930, 0.930]
+   ratio LWS/pld: 0.907 [0.907, 0.907]
+
+PHASE B: in domain (Aya test prompts)
+English (1 prompts, Aya; plain reply in English script: n/a; mean prompt 45 tokens)
+   pld       1.13x [1.13, 1.13]   tau 1.27   drafts 1.85   plain 73%   identical 100%
+   unispec   1.20x [1.20, 1.20]   tau 1.27   drafts 1.92   plain 73%   identical 100%
+   tree3     1.53x [1.53, 1.53]   tau 1.72   drafts 2.17   plain 61%   identical 100%
+   L         1.47x [1.47, 1.47]   tau 1.72   drafts 2.17   plain 61%   identical 100%
+   LW        1.60x [1.60, 1.60]   tau 1.82   drafts 8.06   plain 18%   identical 100%
+   LWS       1.42x [1.42, 1.42]   tau 1.65   drafts 7.70   plain 15%   identical 100%
+   ratio L/tree3: 0.958 [0.958, 0.958]
+   ratio LW/L: 1.089 [1.089, 1.089]
+   ratio LWS/LW: 0.888 [0.888, 0.888]
+   ratio LWS/unispec: 1.188 [1.188, 1.188]
+   ratio LWS/pld: 1.262 [1.262, 1.262]
+Russian (1 prompts, Aya; plain reply in Russian script: n/a; mean prompt 48 tokens)
+   pld       0.93x [0.93, 0.93]   tau 1.00   drafts 0.88   plain 88%   identical 100%
+   unispec   1.01x [1.01, 1.01]   tau 1.00   drafts 1.00   plain 88%   identical 100%
+   tree3     1.04x [1.04, 1.04]   tau 1.14   drafts 3.00   plain 57%   identical 100%
+   L         1.01x [1.01, 1.01]   tau 1.14   drafts 3.00   plain 57%   identical 100%
+   LW        1.30x [1.30, 1.30]   tau 1.45   drafts 9.36   plain 0%   identical 100%
+   LWS       1.01x [1.01, 1.01]   tau 1.14   drafts 4.36   plain 57%   identical 100%
+   ratio L/tree3: 0.979 [0.979, 0.979]
+   ratio LW/L: 1.279 [1.279, 1.279]
+   ratio LWS/LW: 0.778 [0.778, 0.778]
+   ratio LWS/unispec: 0.998 [0.998, 0.998]
+   ratio LWS/pld: 1.080 [1.080, 1.080]
+
+LONG NO HARM (OOD) (L >= 0.98 x tree3): ['English', 'Russian'] (2 of 2, need 1) -> PASS
+LONG NO HARM (IN) (L >= 0.98 x tree3): none (0 of 2, need 1) -> FAIL
+WIDE GAIN (OOD) (LW >= 1.02 x L): none (0 of 1, need 0) -> PASS
+GATE NO HARM (OOD) (LWS >= 0.98 x LW): none (0 of 2, need 1) -> FAIL
+GATE NO HARM (IN) (LWS >= 0.98 x LW): none (0 of 2, need 1) -> FAIL
+NEWS FIX (OOD) (LWS >= 0.98 x max(pld, unispec)): none (0 of 1, need 0) -> PASS
+CHAT KEEP (IN) (LWS >= 0.98 x tree3): none (0 of 1, need 0) -> PASS
+VS UNISPEC (IN) (LWS > unispec): none (0 of 1, need 0) -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT: every output identical to plain greedy -> PASS
+GAINS A (descriptive): English L/tree3 0.99 [0.99, 0.99], LW/L 1.06 [1.06, 1.06], LWS/LW 0.98 [0.98, 0.98], LWS/unispec 0.94 [0.94, 0.94]; Russian L/tree3 0.99 [0.99, 0.99], LW/L 1.01 [1.01, 1.01], LWS/LW 0.96 [0.96, 0.96], LWS/unispec 0.93 [0.93, 0.93]
+GEOMEAN A over NE languages: pld 2.704x, unispec 2.637x, tree3 2.527x, L 2.513x, LW 2.549x, LWS 2.454x
+GAINS B (descriptive): English L/tree3 0.96 [0.96, 0.96], LW/L 1.09 [1.09, 1.09], LWS/LW 0.89 [0.89, 0.89], LWS/unispec 1.19 [1.19, 1.19]; Russian L/tree3 0.98 [0.98, 0.98], LW/L 1.28 [1.28, 1.28], LWS/LW 0.78 [0.78, 0.78], LWS/unispec 1.00 [1.00, 1.00]
+GEOMEAN B over NE languages: pld 0.933x, unispec 1.010x, tree3 1.035x, L 1.013x, LW 1.296x, LWS 1.008x

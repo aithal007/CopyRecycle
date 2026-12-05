@@ -1,0 +1,9 @@
+Exp36 lang: Qwen3-4B, geomean over non-English languages
+
+GEOMEAN indic news: goose_off_keep 4.924x, ours_g 5.930x, ours_cal 5.561x, ours_cal_nc 5.358x
+GEOMEAN indic chat: goose_off_keep 2.760x, ours_g 3.853x, ours_cal 3.765x, ours_cal_nc 3.156x
+CAL KEEPS INDIC -> FAIL
+CAL HELPS WORLD: ratios [] -> FAIL
+CAL >= OFFICIAL -> PASS
+FLOOR: below 0.97x in none -> PASS
+EXACT: 45/45 differing outputs first differ at a near-tie -> PASS
